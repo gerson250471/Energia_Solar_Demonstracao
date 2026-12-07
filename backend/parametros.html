@@ -1,0 +1,402 @@
+<div id="view-parametros" class="page-view hidden">
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold text-slate-800">Parâmetros do Sistema</h2>
+    <p class="text-slate-500">
+      Configure as taxas e custos base para os cálculos de precificação e
+      rentabilidade.
+    </p>
+  </div>
+
+  <div
+    class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 max-w-4xl"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div>
+        <h3
+          class="text-lg font-bold text-blue-800 mb-4 flex items-center gap-2 border-b pb-2"
+        >
+          <i data-lucide="percent" class="w-5 h-5"></i> Taxas Operacionais (%)
+        </h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-600 mb-1"
+              >Comissão (%)</label
+            >
+            <input
+              type="number"
+              step="0.01"
+              id="param-comissao"
+              class="input-field bg-slate-50"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-600 mb-1"
+              >Impostos (%)</label
+            >
+            <input
+              type="number"
+              step="0.01"
+              id="param-imposto"
+              class="input-field bg-slate-50"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-600 mb-1"
+              >Custos Diretos (%)</label
+            >
+            <input
+              type="number"
+              step="0.01"
+              id="param-custodireto"
+              class="input-field bg-slate-50"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3
+          class="text-lg font-bold text-emerald-800 mb-4 flex items-center gap-2 border-b pb-2"
+        >
+          <i data-lucide="dollar-sign" class="w-5 h-5"></i> Custos Fixos (R$)
+        </h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-600 mb-1"
+              >Mão de Obra (Acima 20.000) R$</label
+            >
+            <input
+              type="number"
+              step="0.01"
+              id="param-kitacima"
+              class="input-field bg-slate-50"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-600 mb-1"
+              >Mão de Obra (Abaixo 20.000) R$</label
+            >
+            <input
+              type="number"
+              step="0.01"
+              id="param-kitabaixo"
+              class="input-field bg-slate-50"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-600 mb-1"
+              >Frete (R$)</label
+            >
+            <input
+              type="number"
+              step="0.01"
+              id="param-frete"
+              class="input-field bg-slate-50"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:col-span-2 mt-8">
+      <h3
+        class="text-lg font-bold text-amber-600 mb-4 flex items-center gap-2 border-b pb-2"
+      >
+        <i data-lucide="credit-card" class="w-5 h-5"></i> Taxas da Maquininha e
+        Simulador (%)
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-600 mb-1"
+            >Margem Padrão (%)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-margem"
+            class="input-field bg-amber-50 border-amber-200"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-slate-600 mb-1"
+            >PIX / À Vista (%)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-pix"
+            class="input-field bg-slate-50"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-slate-600 mb-1"
+            >Financiamento (%)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-financiamento"
+            class="input-field bg-slate-50"
+          />
+        </div>
+        <div class="hidden md:block"></div>
+
+        <div>
+          <label class="block text-sm font-bold text-blue-700 mb-1"
+            >Cartão 6x (%)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-cartao6x"
+            class="input-field bg-blue-50/40 border-blue-200"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-blue-700 mb-1"
+            >Cartão 12x (%)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-cartao12x"
+            class="input-field bg-blue-50/40 border-blue-200"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-blue-700 mb-1"
+            >Cartão 18x (%)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-cartao18x"
+            class="input-field bg-blue-50/40 border-blue-200"
+          />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-blue-700 mb-1"
+            >Cartão 21x (%)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-cartao21x"
+            class="input-field bg-blue-50/40 border-blue-200"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO DE CADASTRO DE DIÁRIAS DOS PROFISSIONAIS -->
+    <div class="finance-card mt-8 bg-slate-50/50">
+      <h3
+        class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 flex items-center gap-2"
+      >
+        <i data-lucide="hard-hat" class="w-5 h-5 text-amber-500"></i>
+        Tabela de Diárias & Engenharia (Custo Base)
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+            >Engenharia (Fixo R$)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-engenharia"
+            class="input-field bg-white"
+            placeholder="400.00"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+            >Diária Eletricista (R$)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-diaria-eletricista"
+            class="input-field bg-white"
+            placeholder="150.00"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+            >Diária Instalador (R$)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-diaria-instalador"
+            class="input-field bg-white"
+            placeholder="120.00"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+            >Diária Pedreiro (R$)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-diaria-pedreiro"
+            class="input-field bg-white"
+            placeholder="150.00"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+            >Diária Ajudante (R$)</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="param-diaria-ajudante"
+            class="input-field bg-white"
+            placeholder="80.00"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 border-t pt-6 flex justify-end">
+      <button
+        onclick="salvarParametrosUI()"
+        id="btn-salvar-parametros"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold shadow-md transition-all flex items-center gap-2"
+      >
+        <i data-lucide="save" class="w-5 h-5"></i> Salvar Parâmetros
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function carregarTelaParametros() {
+    mostrarToast("Carregando parâmetros...", "info");
+    google.script.run
+      .withSuccessHandler((res) => {
+        if (res.sucesso) {
+          document.getElementById("param-comissao").value = (
+            res.comissao * 100
+          ).toFixed(2);
+          document.getElementById("param-imposto").value = (
+            res.imposto * 100
+          ).toFixed(2);
+          document.getElementById("param-custodireto").value = (
+            res.custoDireto * 100
+          ).toFixed(2);
+
+          document.getElementById("param-kitacima").value =
+            res.custoAcima20k.toFixed(2);
+          document.getElementById("param-kitabaixo").value =
+            res.custoAbaixo20k.toFixed(2);
+          document.getElementById("param-frete").value = res.frete.toFixed(2);
+
+          document.getElementById("param-margem").value = (
+            res.margemPadrao * 100
+          ).toFixed(2);
+          document.getElementById("param-pix").value = (
+            res.taxaPix * 100
+          ).toFixed(2);
+          document.getElementById("param-financiamento").value = (
+            res.taxaFinanciamento * 100
+          ).toFixed(2);
+
+          document.getElementById("param-cartao6x").value = (
+            (res.taxaCartao6x || 0) * 100
+          ).toFixed(2);
+          document.getElementById("param-cartao12x").value = (
+            (res.taxaCartao12x || 0) * 100
+          ).toFixed(2);
+          document.getElementById("param-cartao18x").value = (
+            (res.taxaCartao18x || 0) * 100
+          ).toFixed(2);
+          document.getElementById("param-cartao21x").value = (
+            (res.taxaCartao21x || 0) * 100
+          ).toFixed(2);
+
+          // CARREGA OS NOVOS VALORES DE ENGENHARIA E DIÁRIAS
+          document.getElementById("param-engenharia").value = (
+            res.valorEngenharia || 400
+          ).toFixed(2);
+          document.getElementById("param-diaria-eletricista").value = (
+            res.diariaEletricista || 150
+          ).toFixed(2);
+          document.getElementById("param-diaria-instalador").value = (
+            res.diariaInstalador || 120
+          ).toFixed(2);
+          document.getElementById("param-diaria-pedreiro").value = (
+            res.diariaPedreiro || 150
+          ).toFixed(2);
+          document.getElementById("param-diaria-ajudante").value = (
+            res.diariaAjudante || 80
+          ).toFixed(2);
+        }
+      })
+      .obterParametrosProjetos();
+  }
+
+  function salvarParametrosUI() {
+    const obj = {
+      comissao:
+        parseFloat(document.getElementById("param-comissao").value) || 0,
+      imposto: parseFloat(document.getElementById("param-imposto").value) || 0,
+      custoDireto:
+        parseFloat(document.getElementById("param-custodireto").value) || 0,
+      custoAcima20k:
+        parseFloat(document.getElementById("param-kitacima").value) || 0,
+      custoAbaixo20k:
+        parseFloat(document.getElementById("param-kitabaixo").value) || 0,
+      frete: parseFloat(document.getElementById("param-frete").value) || 0,
+      margemPadrao:
+        parseFloat(document.getElementById("param-margem").value) || 0,
+      taxaPix: parseFloat(document.getElementById("param-pix").value) || 0,
+      taxaFinanciamento:
+        parseFloat(document.getElementById("param-financiamento").value) || 0,
+      taxaCartao6x:
+        parseFloat(document.getElementById("param-cartao6x").value) || 0,
+      taxaCartao12x:
+        parseFloat(document.getElementById("param-cartao12x").value) || 0,
+      taxaCartao18x:
+        parseFloat(document.getElementById("param-cartao18x").value) || 0,
+      taxaCartao21x:
+        parseFloat(document.getElementById("param-cartao21x").value) || 0,
+
+      // ENVIA OS NOVOS VALORES DE ENGENHARIA E DIÁRIAS PARA O SERVIDOR
+      valorEngenharia:
+        parseFloat(document.getElementById("param-engenharia").value) || 0,
+      diariaEletricista:
+        parseFloat(document.getElementById("param-diaria-eletricista").value) ||
+        0,
+      diariaInstalador:
+        parseFloat(document.getElementById("param-diaria-instalador").value) ||
+        0,
+      diariaPedreiro:
+        parseFloat(document.getElementById("param-diaria-pedreiro").value) || 0,
+      diariaAjudante:
+        parseFloat(document.getElementById("param-diaria-ajudante").value) || 0,
+    };
+
+    const btn = document.getElementById("btn-salvar-parametros");
+    btn.innerHTML = "Salvando...";
+    btn.disabled = true;
+
+    google.script.run
+      .withSuccessHandler((res) => {
+        btn.innerHTML =
+          '<i data-lucide="save" class="w-5 h-5"></i> Salvar Parâmetros';
+        btn.disabled = false;
+        lucide.createIcons();
+
+        if (res.sucesso) {
+          mostrarToast("Parâmetros atualizados com sucesso!", "sucesso");
+          carregarParametrosProjetos();
+        } else {
+          mostrarToast("Erro: " + res.mensagem, "erro");
+        }
+      })
+      .salvarParametrosNoServidor(obj);
+  }
+</script>

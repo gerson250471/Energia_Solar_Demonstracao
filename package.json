@@ -1,0 +1,18 @@
+{
+  "name": "Controle_Financeiro",
+  "version": "1.21.0",
+  "description": "CRM Gestão da Empresa",
+  "main": "codigo,js",
+  "author": "Gerson Bernardo",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.14.0",
+    "eslint-plugin-html": "^8.2.1",
+    "globals": "^17.14.0"
+  },
+  "scripts": {
+    "lint": "eslint \"**/*.html\"",
+    "deploy": "clasp push"
+  }
+}

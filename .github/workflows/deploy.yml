@@ -1,0 +1,78 @@
+name: Deploy MAJB CRM (Homologação)
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  # 1. Envia APENAS o Frontend para a Hostinger (MANTIDO INTACTO)
+  deploy-hostinger-homologacao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: 📂 Sync files (Deploy Hostinger)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USER_HOMOLOG }}
+          password: ${{ secrets.FTP_PASS_HOMOLOG }}
+          timeout: 600000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            readme.md
+          local-dir: ./frontend/
+          server-dir: /public_html/homologacao/
+
+  # 2. Envia APENAS o Backend para o Google Apps Script (ATUALIZADO COM LINT)
+  deploy-google-homologacao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "yarn" # NOVO: Ativa o cache do Yarn para acelerar o processo
+
+      - name: 📦 Instalar Dependências (Yarn)
+        run: yarn install --frozen-lockfile
+
+      - name: 🛡️ Análise Estática de Código (ESLint)
+        run: yarn lint
+        # Se houver erros de variáveis ou sintaxe, o GitHub para aqui e não faz o deploy!
+
+      - name: Instalar Clasp
+        run: npm install -g @google/clasp
+
+      - name: Autenticar Clasp
+        run: |
+          echo '${{ secrets.CLASP_TOKEN }}' > ~/.clasprc.json
+
+      - name: Deploy para Apps Script (Homologação)
+        run: |
+          cd backend
+          # Injeta o ID do projeto de testes e envia o código
+          echo '{"scriptId":"${{ secrets.SCRIPT_ID_HOMOLOG }}"}' > .clasp.json
+          clasp push --force
+
+      - name: Executar Bateria de Testes TDD via API
+        run: |
+          # Faz a chamada para a Web App e guarda a resposta
+          RES=$(curl -s -L "https://script.google.com/macros/s/AKfycbyqJU3cwz6zYOiudBMNlr11YbtUVPmBV1zYvCYiTsOkvl-PLMC22GXqGJHMynKnUn7m/exec")
+          echo "Resposta do servidor: $RES"
+
+          # Verifica se a palavra "false" está na resposta JSON
+          if [[ "$RES" == *"\"sucesso\":false"* ]]; then
+            echo "⛔ PIPELINE INTERROMPIDO: Os testes falharam!"
+            exit 1
+          else
+            echo "✅ SUCESSO: Todos os testes passaram. Deploy finalizado."
+          fi

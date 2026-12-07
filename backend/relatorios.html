@@ -1,0 +1,189 @@
+<section id="view-relatorios" class="page-view">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-8">
+      <h2 class="text-2xl font-bold text-slate-800">Central de Relatórios</h2>
+      <p class="text-slate-500">
+        Gerencie e exporte os dados financeiros da Resplendor Solar.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div
+        class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col hover:shadow-md transition-all border-l-4 border-l-blue-600"
+      >
+        <div class="flex-1">
+          <div
+            class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4"
+          >
+            <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2">
+            Valores a Receber
+          </h3>
+          <p class="text-sm text-slate-500 mb-4">
+            Lista de parcelas pendentes com base no período de vencimento.
+          </p>
+
+          <div class="mb-6">
+            <label class="text-xs font-bold text-slate-400 uppercase mb-1 block"
+              >Período de Vencimento</label
+            >
+            <div class="flex gap-2">
+              <input
+                type="date"
+                id="data-inicio-aberto"
+                class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 outline-none"
+              />
+              <input
+                type="date"
+                id="data-fim-aberto"
+                class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button
+          onclick="gerarRelatorioVendasEmAberto()"
+          class="w-full bg-slate-800 text-white font-bold py-2.5 px-4 rounded-lg hover:bg-slate-900 transition-colors flex items-center justify-center gap-2"
+        >
+          <i data-lucide="download" class="w-4 h-4"></i> Gerar Relatório PDF
+        </button>
+      </div>
+
+      <div
+        class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col hover:shadow-md transition-all border-l-4 border-l-emerald-500"
+      >
+        <div class="flex-1">
+          <div
+            class="w-12 h-12 bg-emerald-50 rounded-lg flex items-center justify-center mb-4"
+          >
+            <i data-lucide="hand-coins" class="w-6 h-6 text-emerald-600"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2">
+            Recebidos no Período
+          </h3>
+          <p class="text-sm text-slate-500 mb-4">
+            Consulte todas as parcelas que foram pagas dentro de um intervalo de
+            datas específico.
+          </p>
+
+          <div class="mb-6">
+            <label class="text-xs font-bold text-slate-400 uppercase mb-1 block"
+              >Período de Recebimento</label
+            >
+            <div class="flex gap-2">
+              <input
+                type="date"
+                id="data-inicio-recebidos"
+                class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm text-slate-700 font-bold focus:ring-2 focus:ring-emerald-500 outline-none"
+              />
+              <input
+                type="date"
+                id="data-fim-recebidos"
+                class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm text-slate-700 font-bold focus:ring-2 focus:ring-emerald-500 outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button
+          onclick="gerarRelatorioRecebidosMes()"
+          class="w-full bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-lg hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2"
+        >
+          <i data-lucide="download" class="w-4 h-4"></i> Gerar PDF Recebidos
+        </button>
+      </div>
+      <div
+        class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col hover:shadow-md transition-all border-l-4 border-l-purple-500"
+      >
+        <div class="flex-1">
+          <div
+            class="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center mb-4"
+          >
+            <i data-lucide="shopping-cart" class="w-6 h-6 text-purple-600"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2">
+            Vendas Realizadas
+          </h3>
+          <p class="text-sm text-slate-500 mb-4">
+            Relatório completo de contratos fechados em um período específico.
+          </p>
+
+          <div class="mb-6">
+            <label class="text-xs font-bold text-slate-400 uppercase mb-1 block"
+              >Período da Venda</label
+            >
+            <div class="flex gap-2">
+              <input
+                type="date"
+                id="data-inicio-vendas"
+                class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm text-slate-700 font-bold focus:ring-2 focus:ring-purple-500 outline-none"
+              />
+              <input
+                type="date"
+                id="data-fim-vendas"
+                class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm text-slate-700 font-bold focus:ring-2 focus:ring-purple-500 outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button
+          onclick="gerarRelatorioVendasPeriodo()"
+          class="w-full bg-purple-600 text-white font-bold py-2.5 px-4 rounded-lg hover:bg-purple-700 transition-colors flex items-center justify-center gap-2"
+        >
+          <i data-lucide="download" class="w-4 h-4"></i> Gerar PDF Vendas
+        </button>
+      </div>
+
+      <!-- NOVO: EXTRATO DO CLIENTE -->
+      <div
+        class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col hover:shadow-md transition-all border-l-4 border-l-orange-500"
+      >
+        <div class="flex-1">
+          <div
+            class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4"
+          >
+            <i data-lucide="user-check" class="w-6 h-6 text-orange-600"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2">
+            Extrato do Cliente
+          </h3>
+          <p class="text-sm text-slate-500 mb-4">
+            Gere um comprovante de pagamentos e saldos pendentes para um cliente
+            específico.
+          </p>
+
+          <div class="mb-6">
+            <label class="text-xs font-bold text-slate-400 uppercase mb-1 block"
+              >Buscar Cliente</label
+            >
+            <input
+              type="text"
+              id="filtro-cliente-relatorio"
+              list="clientes-list"
+              autocomplete="off"
+              class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm text-slate-700 font-bold uppercase focus:ring-2 focus:ring-orange-500 outline-none"
+              placeholder="Digite o nome do cliente..."
+            />
+          </div>
+        </div>
+        <!--  -->
+        <button
+          onclick="gerarRelatorioCliente()"
+          class="w-full bg-orange-500 text-white font-bold py-2.5 px-4 rounded-lg hover:bg-orange-600 transition-colors flex items-center justify-center gap-2"
+        >
+          <i data-lucide="printer" class="w-4 h-4"></i> Imprimir Extrato
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Garante que os ícones do Lucide sejam carregados nesta página
+  if (typeof lucide !== "undefined") {
+    lucide.createIcons();
+  }
+</script>

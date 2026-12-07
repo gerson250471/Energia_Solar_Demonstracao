@@ -1,0 +1,342 @@
+<div id="view-simulador" class="page-view hidden">
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold text-slate-800">Simulador de Precificação</h2>
+    <p class="text-slate-500">
+      Calcule o preço de venda e a margem de lucro em tempo real.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+      <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+        <i data-lucide="edit-3" class="w-5 h-5 text-blue-600"></i> Parâmetros de
+        Custo
+      </h3>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1"
+            >Custo Produto (R$)</label
+          >
+          <input
+            type="text"
+            id="sim-custo-kit"
+            onkeyup="
+              formatarMoedaInput(this);
+              calcularSimulador();
+            "
+            class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
+            placeholder="R$ 0,00"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1"
+            >Mão de Obra (R$)</label
+          >
+          <input
+            type="text"
+            id="sim-custo-instalacao"
+            readonly
+            class="w-full p-2 bg-slate-100 border border-slate-300 rounded cursor-not-allowed outline-none text-slate-500 font-medium"
+            placeholder="Calculado automaticamente..."
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1"
+              >Margem Desejada (%)</label
+            >
+            <input
+              type="number"
+              id="sim-margem"
+              onkeyup="calcularSimulador()"
+              onchange="calcularSimulador()"
+              class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
+              value="30"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1"
+              >ISS (%)</label
+            >
+            <input
+              type="number"
+              id="sim-imposto"
+              onkeyup="calcularSimulador()"
+              onchange="calcularSimulador()"
+              class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
+              value="6"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1"
+            >Forma de Pagamento (Taxas da Maquininha/Banco)</label
+          >
+          <select
+            id="sim-forma-pagamento"
+            onchange="calcularSimulador()"
+            class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
+          >
+            <option value="0">À Vista / PIX (0%)</option>
+            <option value="2.5">Cartão de Crédito - 12x (2.5%)</option>
+            <option value="5.8">Cartão de Crédito - 18x (5.8%)</option>
+            <option value="3.0">Financiamento Bancário (3.0%)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="bg-slate-900 p-6 rounded-xl shadow-lg text-white flex flex-col justify-between"
+    >
+      <!-- Análise de Rentabilidade (Painel Escuro) -->
+      <div
+        class="bg-slate-900 rounded-xl p-6 shadow-xl flex flex-col justify-between"
+      >
+        <div>
+          <div class="flex items-center gap-2 mb-6">
+            <i data-lucide="pie-chart" class="w-5 h-5 text-emerald-400"></i>
+            <h3 class="text-lg font-bold text-white">
+              Análise de Custos e Formação
+            </h3>
+          </div>
+
+          <!-- NOVA LISTA DETALHADA -->
+          <div class="space-y-4 mb-8">
+            <div
+              class="flex justify-between items-center pb-3 border-b border-slate-800"
+            >
+              <span class="text-slate-400 text-sm">Custo Produto (CP):</span>
+              <span id="res-cp" class="font-bold text-white">R$ 0,00</span>
+            </div>
+
+            <div
+              class="flex justify-between items-center pb-3 border-b border-slate-800"
+            >
+              <span class="text-slate-400 text-sm">Custos Diretos (CD):</span>
+              <span id="res-cd" class="font-bold text-white">R$ 0,00</span>
+            </div>
+
+            <div
+              class="flex justify-between items-center pb-3 border-b border-slate-800"
+            >
+              <span class="text-slate-400 text-sm">Frete R$ (fixo):</span>
+              <span id="res-frete" class="font-bold text-white">R$ 0,00</span>
+            </div>
+
+            <div
+              class="flex justify-between items-center pb-3 border-b border-slate-800"
+            >
+              <span class="text-slate-400 text-sm">Mão-de-obra (fixo):</span>
+              <span id="res-mao-obra" class="font-bold text-white"
+                >R$ 0,00</span
+              >
+            </div>
+
+            <div
+              class="flex justify-between items-center pb-3 border-b border-slate-800"
+            >
+              <span class="text-red-400 text-sm italic font-bold"
+                >Dedução ISS:</span
+              >
+              <span id="res-deducao-iss" class="font-bold text-red-400"
+                >- R$ 0,00</span
+              >
+            </div>
+
+            <div
+              class="flex justify-between items-center pb-3 border-b border-slate-800"
+            >
+              <span class="text-sm font-bold text-amber-500"
+                >Custo Total (CT):</span
+              >
+              <span id="res-ct" class="font-bold text-amber-500">R$ 0,00</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-slate-800/50 border border-slate-700 p-6 rounded-xl text-center mt-auto"
+        >
+          <p class="text-slate-400 text-sm mb-1">
+            Preço Final de Venda Sugerido
+          </p>
+          <p id="res-preco-venda" class="text-4xl font-black text-blue-400">
+            R$ 0,00
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Variável global para guardar as regras do jogo enquanto o usuário simula
+    let regrasGlobais = null;
+
+    // Esta função deve ser chamada quando você clica no menu para abrir o simulador
+    function carregarDadosSimulador() {
+      mostrarToast("Sincronizando taxas oficiais...", "info");
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res.sucesso) {
+            regrasGlobais = res;
+
+            // 1. Preenche os campos automáticos
+            document.getElementById("sim-margem").value = (
+              res.margemPadrao * 100
+            ).toFixed(2);
+            document.getElementById("sim-imposto").value = (
+              res.imposto * 100
+            ).toFixed(2);
+
+            // 2. Constrói o Select de Pagamento com 6x, 12x, 18x e 21x
+            const select = document.getElementById("sim-forma-pagamento");
+            select.options.length = 0;
+
+            select.options.add(
+              new Option(
+                `À Vista / PIX (${((res.taxaPix || 0) * 100).toFixed(2)}%)`,
+                (res.taxaPix || 0) * 100,
+              ),
+            );
+            select.options.add(
+              new Option(
+                `Cartão de Crédito - 6x (${((res.taxaCartao6x || 0) * 100).toFixed(2)}%)`,
+                (res.taxaCartao6x || 0) * 100,
+              ),
+            );
+            select.options.add(
+              new Option(
+                `Cartão de Crédito - 12x (${((res.taxaCartao12x || 0) * 100).toFixed(2)}%)`,
+                (res.taxaCartao12x || 0) * 100,
+              ),
+            );
+            select.options.add(
+              new Option(
+                `Cartão de Crédito - 18x (${((res.taxaCartao18x || 0) * 100).toFixed(2)}%)`,
+                (res.taxaCartao18x || 0) * 100,
+              ),
+            );
+            select.options.add(
+              new Option(
+                `Cartão de Crédito - 21x (${((res.taxaCartao21x || 0) * 100).toFixed(2)}%)`,
+                (res.taxaCartao21x || 0) * 100,
+              ),
+            );
+            select.options.add(
+              new Option(
+                `Financiamento Bancário (${((res.taxaFinanciamento || 0) * 100).toFixed(2)}%)`,
+                (res.taxaFinanciamento || 0) * 100,
+              ),
+            );
+
+            // Roda o cálculo inicial
+            calcularSimulador();
+          }
+        })
+        .obterParametrosProjetos();
+    }
+
+    // Função auxiliar para converter texto em número
+    function converterMoedaParaNumero(valorString) {
+      if (!valorString) return 0;
+      let numero = valorString.replace(/\./g, "").replace(",", ".");
+      return parseFloat(numero) || 0;
+    }
+
+    // O Motor de Cálculo Matemático
+    function calcularSimulador() {
+      if (!regrasGlobais) return;
+
+      const CP = converterMoedaParaNumero(
+        document.getElementById("sim-custo-kit").value,
+      );
+
+      const formatoMoeda = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+
+      // 1. Mão de Obra
+      let MaoDeObra = 0;
+      if (CP > 20000) {
+        MaoDeObra = regrasGlobais.custoAcima20k;
+      } else if (CP > 0) {
+        MaoDeObra = regrasGlobais.custoAbaixo20k;
+      }
+
+      // Mostra a mão de obra no input da esquerda
+      document.getElementById("sim-custo-instalacao").value =
+        MaoDeObra > 0
+          ? MaoDeObra.toLocaleString("pt-BR", { minimumFractionDigits: 2 })
+          : "";
+
+      // Limpeza se o valor do kit for zero
+      if (CP === 0) {
+        document.getElementById("res-cp").innerText = formatoMoeda.format(0);
+        document.getElementById("res-cd").innerText = formatoMoeda.format(0);
+        document.getElementById("res-frete").innerText = formatoMoeda.format(0);
+        document.getElementById("res-mao-obra").innerText =
+          formatoMoeda.format(0);
+        document.getElementById("res-deducao-iss").innerText =
+          "- " + formatoMoeda.format(0);
+        document.getElementById("res-ct").innerText = formatoMoeda.format(0);
+        document.getElementById("res-preco-venda").innerText =
+          formatoMoeda.format(0);
+        return;
+      }
+
+      // Variáveis das taxas
+      const margem =
+        parseFloat(document.getElementById("sim-margem").value) || 0;
+      const iss = parseFloat(document.getElementById("sim-imposto").value) || 0;
+      const taxaPagamento =
+        parseFloat(document.getElementById("sim-forma-pagamento").value) || 0;
+
+      // --- CÁLCULOS DO FLUXOGRAMA ---
+      const CD = CP * regrasGlobais.custoDireto;
+      const Frete = regrasGlobais.frete;
+      const DeducaoISS = (CP + CD) * (iss / 100);
+      const CT = CP + CD + Frete + MaoDeObra - DeducaoISS;
+
+      // CORREÇÃO APLICADA AQUI: Adição do - regrasGlobais.comissao
+      const divisor =
+        1 -
+        margem / 100 -
+        iss / 100 -
+        taxaPagamento / 100 -
+        regrasGlobais.comissao;
+
+      let precoVenda = 0;
+      if (divisor > 0) {
+        precoVenda = CT / divisor;
+      }
+
+      // Injeção dos valores no Painel Escuro à direita
+      document.getElementById("res-cp").innerText = formatoMoeda.format(CP);
+      document.getElementById("res-cd").innerText = formatoMoeda.format(CD);
+      document.getElementById("res-frete").innerText =
+        formatoMoeda.format(Frete);
+      document.getElementById("res-mao-obra").innerText =
+        formatoMoeda.format(MaoDeObra);
+      document.getElementById("res-deducao-iss").innerText =
+        "- " + formatoMoeda.format(DeducaoISS);
+      document.getElementById("res-ct").innerText = formatoMoeda.format(CT);
+      document.getElementById("res-preco-venda").innerText =
+        formatoMoeda.format(precoVenda);
+    }
+
+    // Máscara de R$ enquanto digita
+    function formatarMoedaInput(elemento) {
+      let valor = elemento.value.replace(/\D/g, "");
+      valor = (valor / 100).toFixed(2) + "";
+      valor = valor.replace(".", ",");
+      valor = valor.replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+      elemento.value = valor;
+    }
+  </script>
+</div>

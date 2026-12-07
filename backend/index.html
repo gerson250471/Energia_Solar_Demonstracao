@@ -1,0 +1,4220 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resplendor Solar - Master</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script
+      type="text/javascript"
+      src="https://www.gstatic.com/charts/loader.js"
+    ></script>
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+      }
+      .page-view {
+        display: none;
+      }
+      .page-view.active {
+        display: block;
+        animation: fadeIn 0.3s ease-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      #login-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0f172a;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .input-field {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        outline: none;
+        transition: all 0.2s;
+        font-size: 0.9rem;
+      }
+      .finance-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        padding: 24px;
+      }
+    </style>
+  </head>
+  <body class="flex flex-col md:flex-row h-screen overflow-hidden relative">
+    <? if (config.isDev) { ?>
+    <div
+      style="
+        background-color: #fef3c7;
+        color: #92400e;
+        text-align: center;
+        padding: 8px;
+        font-weight: bold;
+        border-bottom: 2px solid #f59e0b;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 10000;
+      "
+    >
+      <?= config.ambiente ?>
+    </div>
+    <? } ?>
+
+    <div id="login-overlay">
+      <div
+        class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md text-center"
+      >
+        <div
+          class="bg-blue-600 w-16 h-16 rounded-xl flex items-center justify-center text-white font-bold text-2xl mx-auto mb-6 shadow-lg"
+        >
+          MAJB
+        </div>
+        <h2 class="text-2xl font-bold mb-2 text-slate-800">Resplendor Solar</h2>
+        <p class="text-slate-500 mb-8 text-sm italic">
+          Ambiente de Gestão Centralizada
+        </p>
+
+        <div class="text-left space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+              >Utilizador</label
+            >
+            <input
+              type="text"
+              id="user-login"
+              class="input-field"
+              placeholder="Ex: gerson"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+              >Senha</label
+            >
+            <input
+              type="password"
+              id="pass-login"
+              class="input-field"
+              placeholder="••••••••"
+            />
+          </div>
+          <button
+            onclick="fazerLogin()"
+            class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-all shadow-md mt-2"
+          >
+            ACESSAR SISTEMA
+          </button>
+          <button
+            onclick="abrirModalRecuperarSenha()"
+            class="text-sm font-medium text-slate-500 hover:text-blue-600 transition-colors mt-4 mx-auto block"
+          >
+            Esqueci a minha senha
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Menu Lateral para celular -->
+    <div
+      class="md:hidden w-full flex items-center justify-between bg-slate-900 text-white p-4 shrink-0 z-40"
+    >
+      <span class="font-bold">Resplendor Solar</span>
+      <button onclick="toggleMenu()" class="p-2 bg-slate-800 rounded">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+    <!--  -->
+    <aside
+      id="menu-lateral"
+      class="w-64 bg-slate-900 text-white h-screen fixed md:relative top-0 left-0 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 shrink-0"
+    >
+      <button
+        onclick="toggleMenu()"
+        class="md:hidden absolute top-4 right-4 p-2 text-slate-400 hover:text-white"
+      >
+        <i data-lucide="x"></i>
+      </button>
+      <div class="p-6">
+        <h1 class="text-xl font-bold text-blue-400">MAJB CRM</h1>
+        <!-- VERSÃO DO SISTEMA -->
+        <p class="text-xs text-slate-500 mt-1">V 1.21.0 Modular</p>
+      </div>
+      <nav class="flex-1 px-4 space-y-1">
+        <button
+          onclick="navegarPara('clientes')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="users" class="w-4 h-4 text-green-400"></i> Clientes
+        </button>
+
+        <button
+          onclick="navegarPara('projetos')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="sun" class="w-4 h-4 text-orange-400"></i> Vendas
+        </button>
+
+        <button
+          onclick="navegarPara('execucao')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="hard-hat" class="w-4 h-4 text-amber-400"></i> Execução
+          de Obra
+        </button>
+
+        <button
+          onclick="navegarPara('tarefas')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="trello" class="w-4 h-4 text-purple-400"></i> Quadro
+          (Kanban)
+        </button>
+
+        <button
+          onclick="navegarPara('simulador')"
+          class="w-full flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-lg transition-colors group text-left text-sm font-medium"
+        >
+          <i
+            data-lucide="calculator"
+            class="w-4 h-4 text-slate-400 group-hover:text-amber-500 transition-colors"
+          ></i>
+          Simulador de Preços
+        </button>
+
+        <button
+          id="btn-menu-dashboard"
+          onclick="navegarPara('dashboard')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium mt-4 border-t border-slate-800 pt-4"
+        >
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-blue-400"></i>
+          Dashboard
+        </button>
+
+        <button
+          id="btn-menu-financeiro"
+          onclick="navegarPara('financeiro')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i
+            data-lucide="circle-dollar-sign"
+            class="w-4 h-4 text-yellow-400"
+          ></i>
+          Lançamentos
+        </button>
+
+        <button
+          id="btn-menu-pagamentos"
+          onclick="navegarPara('pagamentos')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+          Baixas
+        </button>
+
+        <button
+          id="btn-menu-relatorios"
+          onclick="navegarPara('relatorios')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="file-bar-chart" class="w-4 h-4 text-blue-400"></i>
+          Relatórios
+        </button>
+
+        <button
+          id="btn-menu-usuario"
+          onclick="navegarPara('usuarios')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="user-cog" class="w-4 h-4 text-purple-400"></i>
+          Usuários
+        </button>
+
+        <button
+          id="btn-menu-estoque"
+          onclick="navegarPara('estoque')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="package" class="w-4 h-4 text-cyan-400"></i> Estoque
+        </button>
+
+        <button
+          id="btn-menu-parametros"
+          onclick="navegarPara('parametros')"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>
+          Parâmetros
+        </button>
+      </nav>
+
+      <div class="p-4 mt-auto border-t border-slate-800">
+        <button
+          onclick="fazerLogoff()"
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-red-500/10 text-red-400 transition-colors text-left text-sm font-medium"
+        >
+          <i data-lucide="log-out" class="w-4 h-4"></i> Sair do Sistema
+        </button>
+      </div>
+    </aside>
+    <!-- MODAL DE RECUPERAÇÃO DE SENHA -->
+    <div
+      id="modal-recuperar-senha"
+      class="fixed inset-0 bg-slate-900/90 z-[10005] hidden flex items-center justify-center backdrop-blur-sm"
+    >
+      <div
+        class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm text-center"
+      >
+        <div
+          class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <i data-lucide="mail" class="w-6 h-6 text-blue-600"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Recuperar Acesso</h3>
+        <p class="text-sm text-slate-500 mb-6">
+          Digite seu Utilizador. Enviaremos uma senha provisória para o seu
+          e-mail cadastrado.
+        </p>
+
+        <div class="text-left mb-6">
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+            >Utilizador</label
+          >
+          <input
+            type="text"
+            id="recuperar-login"
+            class="input-field"
+            placeholder="Ex: gerson"
+          />
+        </div>
+
+        <div class="flex gap-3">
+          <button
+            onclick="fecharModalRecuperarSenha()"
+            class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-200 transition-colors text-sm"
+          >
+            Cancelar
+          </button>
+          <button
+            id="btn-enviar-recuperacao"
+            onclick="enviarRecuperacaoSenha()"
+            class="flex-1 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 shadow-md transition-colors text-sm"
+          >
+            Enviar E-mail
+          </button>
+        </div>
+      </div>
+    </div>
+    <main class="flex-1 overflow-y-auto p-6 md:p-10">
+      <?!= include('dashboard'); ?> <?!= include('clientes'); ?> <?!=
+      include('financeiro'); ?> <?!= include('pagamentos'); ?><?!=
+      include('usuario'); ?><?!= include('projetos'); ?><?!=
+      include('relatorios'); ?><?!= include('simulador'); ?><?!=
+      include('parametros'); ?><?!= include('tarefas'); ?><?!=
+      include('estoque'); ?>;<?!= include('execucao') ?>
+
+      <!-- TELA DE ESPERA PARA USUÁRIOS SEM PERMISSÃO -->
+      <section id="view-boas-vindas" class="page-view active">
+        <div
+          class="flex flex-col items-center justify-center h-full text-center p-6 mt-20"
+        >
+          <div
+            class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mb-6 shadow-sm border border-slate-200"
+          >
+            <i data-lucide="shield-alert" class="w-12 h-12 text-slate-400"></i>
+          </div>
+          <h2 class="text-3xl font-bold text-slate-800 mb-4">
+            Bem-vindo ao MAJB CRM
+          </h2>
+          <p class="text-slate-500 max-w-md text-lg leading-relaxed">
+            O seu perfil foi autenticado, mas a sua conta ainda
+            <strong>não possui acessos atribuídos</strong> aos módulos do
+            sistema.
+          </p>
+          <p
+            class="text-blue-600 max-w-md mt-6 font-medium bg-blue-50 p-4 rounded-lg border border-blue-100"
+          >
+            Por favor, contacte o Administrador (Renan) para que ele configure
+            as permissões do seu perfil.
+          </p>
+        </div>
+      </section>
+
+      <!--  -->
+      <section id="view-troca-senha" class="page-view">
+        <div class="finance-card max-w-md mx-auto mt-10">
+          <h2 class="text-2xl font-bold text-slate-800 mb-2 text-center">
+            Nova Senha
+          </h2>
+          <p class="text-slate-500 text-sm text-center mb-6 italic">
+            Primeiro acesso detectado. Por segurança corporativa, escolha uma
+            senha definitiva.
+          </p>
+
+          <div class="space-y-4 text-left">
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Nova Senha</label
+              >
+              <input
+                type="password"
+                id="nova-senha"
+                class="input-field"
+                placeholder="Mínimo 4 caracteres"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Confirmar Senha</label
+              >
+              <input
+                type="password"
+                id="confirma-senha"
+                class="input-field"
+                placeholder="Repita a nova senha"
+              />
+            </div>
+            <button
+              onclick="salvarNovaSenha()"
+              class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition-all shadow-lg"
+            >
+              ATUALIZAR E ENTRAR
+            </button>
+          </div>
+        </div>
+      </section>
+      <datalist id="clientes-list"></datalist>
+      <datalist id="materiais-list"></datalist>
+    </main>
+
+    <div
+      id="modal-baixa"
+      class="fixed inset-0 bg-slate-900/80 z-[10000] hidden flex items-center justify-center backdrop-blur-sm transition-all"
+    >
+      <div
+        class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-sm transform transition-all"
+      >
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-bold text-slate-800">
+            Registro de Pagamento
+          </h3>
+          <button
+            onclick="fecharModalBaixa()"
+            class="text-slate-400 hover:text-red-500 transition-colors"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <p class="text-sm text-slate-500 mb-6 border-b pb-4">
+          Informe o valor pago pelo cliente. Se for menor que o total, o sistema
+          gerará uma parcela com o restante para o próximo mês.
+        </p>
+
+        <input type="hidden" id="modal-linha-planilha" />
+
+        <div class="mb-6">
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+            >Valor Recebido (R$)</label
+          >
+          <input
+            type="text"
+            id="modal-valor-pago"
+            class="input-field text-xl font-bold text-emerald-700 text-center"
+          />
+        </div>
+
+        <div class="flex gap-3">
+          <button
+            onclick="fecharModalBaixa()"
+            class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-200 transition-colors text-sm"
+          >
+            Cancelar
+          </button>
+          <button
+            onclick="confirmarBaixaModal()"
+            class="flex-1 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 shadow-md transition-colors text-sm"
+          >
+            Confirmar Baixa
+          </button>
+        </div>
+      </div>
+    </div>
+    <!--  -->
+    <div
+      id="modal-estorno"
+      class="fixed inset-0 bg-slate-900/80 z-[10000] hidden flex items-center justify-center backdrop-blur-sm transition-all"
+    >
+      <div
+        class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-sm text-center"
+      >
+        <div
+          class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <i data-lucide="rotate-ccw" class="w-8 h-8 text-amber-600"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">
+          Estornar Pagamento?
+        </h3>
+        <p class="text-sm text-slate-500 mb-6" id="texto-modal-estorno">
+          A parcela voltará para pendente e o valor será somado novamente ao
+          saldo devedor da venda.
+        </p>
+        <input type="hidden" id="modal-estorno-linha" />
+        <div class="flex gap-3">
+          <button
+            onclick="fecharModalEstorno()"
+            class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-200 transition-colors text-sm"
+          >
+            Cancelar
+          </button>
+          <button
+            onclick="confirmarEstornoModal()"
+            class="flex-1 bg-amber-600 text-white font-bold py-3 rounded-lg hover:bg-amber-700 shadow-md transition-colors text-sm"
+          >
+            Sim, Estornar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="modal-exclusao"
+      class="fixed inset-0 bg-slate-900/80 z-[10000] hidden flex items-center justify-center backdrop-blur-sm transition-all"
+    >
+      <div
+        class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-sm transform transition-all text-center"
+      >
+        <div
+          class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <i data-lucide="alert-triangle" class="w-8 h-8 text-red-600"></i>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-800 mb-2">
+          Confirmar Exclusão
+        </h3>
+
+        <p class="text-sm text-slate-500 mb-6" id="texto-modal-exclusao">
+          Tem certeza que deseja excluir o cliente?
+        </p>
+
+        <input type="hidden" id="modal-exclusao-id" />
+
+        <div class="flex gap-3">
+          <button
+            onclick="fecharModalExclusao()"
+            class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-200 transition-colors text-sm"
+          >
+            Cancelar
+          </button>
+          <button
+            onclick="executarExclusaoModal()"
+            class="flex-1 bg-red-600 text-white font-bold py-3 rounded-lg hover:bg-red-700 shadow-md transition-colors text-sm"
+          >
+            Sim, Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="modal-exclusao-projeto"
+      class="fixed inset-0 bg-slate-900/80 z-[10000] hidden flex items-center justify-center backdrop-blur-sm transition-all"
+    >
+      <div
+        class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-sm transform transition-all text-center"
+      >
+        <div
+          class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <i data-lucide="alert-triangle" class="w-8 h-8 text-red-600"></i>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-800 mb-2">
+          Confirmar Exclusão
+        </h3>
+
+        <p class="text-sm text-slate-500 mb-6">
+          Tem certeza que deseja excluir esta Venda permanentemente?
+        </p>
+
+        <input type="hidden" id="modal-projeto-linha" />
+
+        <div class="flex gap-3">
+          <button
+            onclick="fecharModalExclusaoProjeto()"
+            class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-200 transition-colors text-sm"
+          >
+            Cancelar
+          </button>
+          <button
+            onclick="executarExclusaoProjetoModal()"
+            class="flex-1 bg-red-600 text-white font-bold py-3 rounded-lg hover:bg-red-700 shadow-md transition-colors text-sm"
+          >
+            Sim, Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="toast-container"
+      class="fixed top-6 right-6 z-[99999] flex flex-col gap-3"
+    ></div>
+
+    <div
+      id="modal-excluir-lancamento"
+      class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center z-50"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-2xl p-6 w-11/12 max-w-md transform transition-all"
+      >
+        <div
+          class="flex items-center justify-center w-12 h-12 rounded-full bg-red-100 mb-4 mx-auto"
+        >
+          <svg
+            class="w-6 h-6 text-red-600"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            ></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-center text-slate-800 mb-2">
+          Excluir Lançamento?
+        </h3>
+        <p class="text-center text-slate-600 mb-6">
+          Esta ação apagará a venda
+          <strong id="venda-id-display" class="text-red-600"></strong> e
+          <strong>todas as suas parcelas</strong>. Esta ação não pode ser
+          desfeita.
+        </p>
+        <div class="flex gap-3">
+          <button
+            onclick="fecharModalExcluirLancamento()"
+            class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl transition-colors"
+          >
+            Cancelar
+          </button>
+          <button
+            onclick="efetivarExclusaoLancamento()"
+            id="btn-confirmar-exclusao"
+            class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded-xl transition-colors flex justify-center items-center"
+          >
+            Sim, Excluir Tudo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE PERMISSÕES GRANULARES (RBAC)      -->
+    <!-- ========================================== -->
+    <div
+      id="modal-permissoes"
+      class="fixed inset-0 bg-slate-900/80 z-[10005] hidden flex items-center justify-center backdrop-blur-sm transition-all"
+    >
+      <div
+        class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-lg transform transition-all flex flex-col max-h-[90vh]"
+      >
+        <div class="flex justify-between items-center mb-4 border-b pb-3">
+          <div>
+            <h3 class="text-xl font-bold text-slate-800">
+              Controlo de Acessos
+            </h3>
+            <p class="text-sm text-blue-600 font-medium" id="perm-nome-display">
+              Colaborador: Selecione...
+            </p>
+          </div>
+          <button
+            onclick="fecharModalPermissoes()"
+            class="text-slate-400 hover:text-red-500 transition-colors"
+          >
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+        <input type="hidden" id="perm-login" />
+        <div class="overflow-y-auto flex-1 pr-2 custom-scrollbar space-y-6">
+          <!-- SEÇÃO 1: MÓDULOS E TELAS -->
+          <div>
+            <h4
+              class="text-sm font-bold text-slate-500 uppercase mb-3 flex items-center gap-2"
+            >
+              <i data-lucide="layout" class="w-4 h-4 text-blue-500"></i> Telas
+              Liberadas
+            </h4>
+            <div class="grid grid-cols-2 gap-3">
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-slate-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-tela-dashboard"
+                  class="w-4 h-4 text-blue-600 rounded"
+                />
+                Dashboard
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-slate-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-tela-clientes"
+                  class="w-4 h-4 text-blue-600 rounded"
+                />
+                Clientes
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-slate-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-tela-vendas"
+                  class="w-4 h-4 text-blue-600 rounded"
+                />
+                Vendas
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-slate-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-tela-financeiro"
+                  class="w-4 h-4 text-blue-600 rounded"
+                />
+                Financeiro
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-slate-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-tela-pagamentos"
+                  class="w-4 h-4 text-blue-600 rounded"
+                />
+                Baixas
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-slate-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-tela-estoque"
+                  class="w-4 h-4 text-blue-600 rounded"
+                />
+                Estoque
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-slate-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-tela-relatorios"
+                  class="w-4 h-4 text-blue-600 rounded"
+                />
+                Relatórios
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-slate-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-tela-simulador"
+                  class="w-4 h-4 text-blue-600 rounded"
+                />
+                Simulador
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-slate-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-tela-execucao"
+                  class="w-4 h-4 text-blue-600 rounded"
+                />
+                Execução de Obra
+              </label>
+            </div>
+          </div>
+
+          <!-- SEÇÃO 2: KANBAN -->
+          <div>
+            <h4
+              class="text-sm font-bold text-slate-500 uppercase mb-3 flex items-center gap-2"
+            >
+              <i data-lucide="trello" class="w-4 h-4 text-purple-500"></i>
+              Quadros Kanban
+            </h4>
+            <div class="grid grid-cols-1 gap-3">
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-purple-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-kanban-comercial"
+                  class="w-4 h-4 text-purple-600 rounded"
+                />
+                Quadro Comercial (Pré-Venda)
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-purple-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-kanban-obras"
+                  class="w-4 h-4 text-purple-600 rounded"
+                />
+                Quadro de Instalação / Obras
+              </label>
+            </div>
+          </div>
+
+          <!-- SEÇÃO 3: PERMISSÕES ESPECIAIS -->
+          <div>
+            <h4
+              class="text-sm font-bold text-slate-500 uppercase mb-3 flex items-center gap-2"
+            >
+              <i data-lucide="shield-alert" class="w-4 h-4 text-amber-500"></i>
+              Privilégios Especiais
+            </h4>
+            <div class="grid grid-cols-1 gap-3">
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-amber-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-esp-excluir"
+                  class="w-4 h-4 text-amber-600 rounded"
+                />
+                Pode excluir registos
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-amber-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-esp-editar"
+                  class="w-4 h-4 text-amber-600 rounded"
+                />
+                Pode editar registros
+              </label>
+              <label
+                class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 hover:bg-amber-50 p-2.5 rounded-lg border border-slate-200"
+              >
+                <input
+                  type="checkbox"
+                  id="chk-esp-ver-lucro"
+                  class="w-4 h-4 text-amber-600 rounded"
+                />
+                Pode ver Lucro Líquido
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-6 pt-4 border-t border-slate-200">
+          <button
+            onclick="fecharModalPermissoes()"
+            class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-200 transition-colors text-sm"
+          >
+            Cancelar
+          </button>
+          <button
+            id="btn-salvar-permissoes"
+            onclick="salvarPermissoesAtuais()"
+            type="button"
+            class="flex-1 bg-slate-800 text-white font-bold py-3 rounded-lg hover:bg-slate-900 shadow-md transition-colors text-sm flex justify-center items-center gap-2"
+          >
+            <i data-lucide="save" class="w-4 h-4"></i> Salvar Acessos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Variável global para saber quem está a usar o sistema agora
+      var perfilUsuarioAtual = "ADMIN";
+
+      lucide.createIcons();
+      google.charts.load("current", { packages: ["corechart"] });
+
+      /**
+       * ============================================================================
+       * 1. NAVEGAÇÃO E MENSAGENS DO SISTEMA
+       * ============================================================================
+       */
+
+      function mostrarToast(msg, tipo = "sucesso") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+
+        let corDeFundo = "bg-emerald-600";
+        if (tipo === "erro") corDeFundo = "bg-red-600";
+        if (tipo === "info") corDeFundo = "bg-blue-600";
+
+        toast.className = `p-4 text-white rounded-xl shadow-2xl font-semibold text-sm ${corDeFundo} animate-bounce transition-all`;
+        toast.innerText = msg;
+
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 4000);
+      }
+
+      function navegarPara(tela) {
+        // Fecha o menu no celular automaticamente
+        const menu = document.getElementById("menu-lateral");
+        if (menu) menu.classList.add("-translate-x-full");
+
+        // ==================================================
+        // NOVA TRAVA DE SEGURANÇA BASEADA NO RBAC (JSON)
+        // ==================================================
+        const isGestor =
+          perfilUsuarioAtual === "ADMIN" ||
+          perfilUsuarioAtual === "ADMINISTRADOR" ||
+          perfilUsuarioAtual === "PROGRAMADOR";
+
+        if (!isGestor) {
+          // Telas absolutamente proibidas para colaboradores
+          if (tela === "usuarios" || tela === "parametros") {
+            mostrarToast("Área restrita à Direção.", "erro");
+            return;
+          }
+
+          // Verifica se a tela solicitada está no pacote de permissões dele!
+          const telasControladas = [
+            "dashboard",
+            "clientes",
+            "projetos",
+            "financeiro",
+            "pagamentos",
+            "estoque",
+            "relatorios",
+            "simulador",
+            "execucao",
+          ];
+          if (telasControladas.includes(tela)) {
+            let temAcesso = false;
+            if (
+              window.permissoesGlobaisAtivas &&
+              window.permissoesGlobaisAtivas.telas
+            ) {
+              temAcesso = window.permissoesGlobaisAtivas.telas.includes(tela);
+            }
+            if (!temAcesso) {
+              mostrarToast(
+                "O seu perfil não tem acesso a este módulo.",
+                "erro",
+              );
+              return;
+            }
+          }
+        }
+        // ==================================================
+
+        // Esconde todas as telas
+        document
+          .querySelectorAll(".page-view")
+          .forEach((el) => el.classList.remove("active"));
+
+        // Mostra apenas a tela clicada
+        const view = document.getElementById(`view-${tela}`);
+        if (view) view.classList.add("active");
+
+        // Dispara os carregamentos de dados
+        if (tela === "dashboard") carregarDashboard();
+        if (tela === "clientes") {
+          carregarProximoIdCliente();
+          carregarListaClientes();
+        }
+        if (tela === "financeiro") {
+          carregarDadosFinanceiro();
+          carregarListaClientes();
+        }
+        if (tela === "pagamentos") carregarParcelasPendentes();
+        if (tela === "usuarios") carregarListaUsuarios();
+        if (tela === "projetos") {
+          carregarListaProjetos();
+          carregarParametrosProjetos();
+          carregarListaClientes();
+          carregarCatalogoMateriais();
+        }
+        if (tela === "estoque") carregarCatalogoMateriais();
+        if (tela === "parametros") carregarTelaParametros();
+        if (tela === "simulador") carregarDadosSimulador();
+        if (tela === "tarefas") carregarQuadroKanban();
+        if (tela === "relatorios") {
+          carregarListaClientes();
+        }
+        if (tela === "execucao") carregarTelaExecucao();
+
+        lucide.createIcons();
+      }
+
+      /**
+       * ============================================================================
+       * 2. LÓGICA DE LOGIN E SEGURANÇA
+       * ============================================================================
+       */
+
+      function fazerLogin() {
+        const usuario = document.getElementById("user-login").value;
+        const senha = document.getElementById("pass-login").value;
+
+        if (!usuario || !senha) {
+          mostrarToast("Preencha todos os campos", "erro");
+          return;
+        }
+
+        mostrarToast("Validando acesso no banco de dados...", "info");
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              document.getElementById("login-overlay").style.display = "none";
+
+              // Injeta o JSON lido do banco de dados na trava de segurança
+              aplicarPermissoes(res.nivel, res.permissoesJson);
+
+              if (res.precisaTrocar) {
+                navegarPara("troca-senha");
+                mostrarToast(
+                  "Alerta de Segurança: Altere sua senha inicial.",
+                  "info",
+                );
+              } else {
+                // === LÓGICA DE REDIRECIONAMENTO INTELIGENTE ===
+                let telaDestino = "boas-vindas"; // Cai aqui se não tiver permissão a nada
+                const isGestor =
+                  res.nivel === "ADMIN" ||
+                  res.nivel === "ADMINISTRADOR" ||
+                  res.nivel === "PROGRAMADOR";
+
+                if (isGestor) {
+                  telaDestino = "dashboard"; // Chefia vai sempre para o painel principal
+                } else {
+                  // Se for Colaborador, vai para a PRIMEIRA tela que o Renan lhe libertou
+                  if (
+                    window.permissoesGlobaisAtivas &&
+                    window.permissoesGlobaisAtivas.telas &&
+                    window.permissoesGlobaisAtivas.telas.length > 0
+                  ) {
+                    telaDestino = window.permissoesGlobaisAtivas.telas[0];
+                  }
+                }
+
+                navegarPara(telaDestino);
+                mostrarToast("Bem-vindo, " + res.nome);
+              }
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .validarAcesso(usuario, senha);
+      }
+
+      function salvarNovaSenha() {
+        const nova = document.getElementById("nova-senha").value;
+        const confirma = document.getElementById("confirma-senha").value;
+        // Lê o utilizador diretamente do campo de login que ficou preenchido no fundo
+        const usuario = document.getElementById("user-login").value;
+
+        if (nova.length < 4) {
+          mostrarToast("A senha deve ter no mínimo 4 caracteres.", "erro");
+          return;
+        }
+        if (nova !== confirma) {
+          mostrarToast("As senhas digitadas não coincidem.", "erro");
+          return;
+        }
+
+        mostrarToast("Atualizando segurança...", "info");
+
+        google.script.run
+          .withSuccessHandler((sucesso) => {
+            if (sucesso) {
+              // Condição corrigida!
+              mostrarToast("Senha atualizada com segurança!", "sucesso");
+
+              // DIRECIONAMENTO SEGURO PÓS-TROCA
+              if (perfilUsuarioAtual === "COLABORADOR") {
+                navegarPara("clientes");
+              } else {
+                navegarPara("dashboard");
+              }
+            } else {
+              mostrarToast("Erro ao atualizar a senha.", "erro");
+            } // Chave que faltava está aqui fechada de forma segura!
+          })
+          .atualizarSenhaDefinitiva(usuario, nova);
+      }
+
+      /**
+       * ============================================================================
+       * 3. LÓGICA DO DASHBOARD E GRÁFICOS
+       * ============================================================================
+       */
+
+      function carregarDashboard() {
+        document.getElementById("dash-total").innerText = "Processando...";
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              document.getElementById("dash-total").innerText =
+                "R$ " + res.dados.total;
+              document.getElementById("dash-vendas").innerText =
+                res.dados.vendasMes;
+              document.getElementById("dash-aberto").innerText =
+                res.dados.aberto;
+              document.getElementById("dash-urgente").innerText =
+                res.dados.urgente;
+              document.getElementById("dash-atraso").innerText =
+                res.dados.atraso;
+
+              if (
+                google.visualization &&
+                google.visualization.arrayToDataTable
+              ) {
+                const dataPagas = google.visualization.arrayToDataTable(
+                  res.graficos.pagas,
+                );
+                const chartPagas = new google.visualization.ColumnChart(
+                  document.getElementById("grafico_pagas"),
+                );
+                chartPagas.draw(dataPagas, {
+                  legend: "none",
+                  animation: { startup: true, duration: 1000, easing: "out" },
+                });
+
+                const dataReceber = google.visualization.arrayToDataTable(
+                  res.graficos.receber,
+                );
+                const chartReceber = new google.visualization.ColumnChart(
+                  document.getElementById("grafico_receber"),
+                );
+                chartReceber.draw(dataReceber, {
+                  legend: "none",
+                  animation: { startup: true, duration: 1000, easing: "out" },
+                });
+              }
+            }
+          })
+          .getResumoFinanceiro();
+      }
+
+      // Calcula o preço automático quando escolhe o material ou muda a quantidade na Venda!
+      window.aoMudarMaterialOuQtd = function (inputEl) {
+        const linha = inputEl.closest(".linha-material");
+        if (!linha) return;
+
+        const descDigitada = linha
+          .querySelector(".mat-desc")
+          .value.trim()
+          .toUpperCase();
+        const qtd = parseFloat(linha.querySelector(".mat-qtd").value) || 0;
+        const campoValor = linha.querySelector(".mat-valor");
+
+        // Procura o material no catálogo carregado do Estoque
+        const itemCatalogo = catalogoMateriaisGlobais.find(
+          (m) => m.descricao.toUpperCase() === descDigitada,
+        );
+
+        // Se achou no catálogo e tem preço cadastrado, multiplica (Qtd * Preço Unitário) automaticamente!
+        if (itemCatalogo && itemCatalogo.valorUnitario > 0) {
+          campoValor.value = (qtd * itemCatalogo.valorUnitario).toFixed(2);
+        }
+
+        calcularTotalMateriais();
+      };
+
+      // Novas Linhas de Materiais com Preenchimento Automático de Preço
+      window.adicionarLinhaMaterial = function (
+        descricao = "",
+        qtd = 1,
+        valor = "",
+      ) {
+        const container = document.getElementById("lista-materiais-obra");
+        const div = document.createElement("div");
+        div.className = "linha-material grid grid-cols-12 gap-2 items-center";
+
+        div.innerHTML = `
+            <div class="col-span-6">
+              <input type="text" class="mat-desc input-field text-xs py-1.5 font-bold uppercase text-slate-700" list="materiais-list" autocomplete="off" placeholder="Buscar material..." value="${descricao}" oninput="aoMudarMaterialOuQtd(this)" />
+            </div>
+            <div class="col-span-2">
+              <input type="number" class="mat-qtd input-field text-xs py-1.5 text-center font-bold" value="${qtd}" min="1" oninput="aoMudarMaterialOuQtd(this)" />
+            </div>
+            <div class="col-span-3">
+              <input type="number" step="0.01" class="mat-valor input-field text-xs py-1.5 text-right font-bold text-blue-700" placeholder="0.00" value="${valor}" oninput="calcularTotalMateriais()" />
+            </div>
+            <div class="col-span-1 text-center">
+              <button type="button" onclick="removerLinhaMaterial(this)" class="text-slate-300 hover:text-red-500 transition-colors">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        container.appendChild(div);
+        lucide.createIcons();
+      };
+
+      window.removerLinhaMaterial = function (btn) {
+        btn.closest(".linha-material").remove();
+        calcularTotalMateriais();
+      };
+
+      window.calcularTotalMateriais = function () {
+        let total = 0;
+        // Percorre todas as linhas criadas e soma o valor
+        document.querySelectorAll(".mat-valor").forEach((input) => {
+          total += parseFloat(input.value) || 0;
+        });
+
+        // Atualiza a visualização e guarda o valor para o Saldo Líquido
+        document.getElementById("proj-materiais").value = total;
+        document.getElementById("total-materiais-display").innerText =
+          "R$ " + total.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+
+        // Dispara o cálculo final de rentabilidade da aba financeira
+        calcularRentabilidade();
+      };
+
+      window.abrirFiltroStatus = function (status) {
+        navegarPara("pagamentos");
+        setTimeout(() => {
+          const combo = document.getElementById("filtro-status-pagamentos");
+          if (combo) {
+            combo.value = status;
+            renderizarTabelaPagamentos();
+          }
+        }, 150);
+      };
+
+      /**
+       * ============================================================================
+       * 4. LÓGICA DE CADASTRO DE CLIENTES
+       * ============================================================================
+       */
+
+      let clientesGlobais = [];
+      let catalogoMateriaisGlobais = [];
+
+      function carregarCatalogoMateriais() {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              catalogoMateriaisGlobais = res.dados;
+              const dataList = document.getElementById("materiais-list");
+              if (dataList) {
+                dataList.innerHTML = "";
+                catalogoMateriaisGlobais.forEach((m) => {
+                  dataList.innerHTML += `<option value="${m.descricao}">`;
+                });
+              }
+              renderizarTabelaEstoque();
+              carregarHistoricoCompras();
+            }
+          })
+          .obterCatalogoMateriais();
+      }
+
+      function renderizarTabelaEstoque() {
+        const tbody = document.getElementById("tabela-estoque-body");
+        if (!tbody) return;
+
+        const filtro = (
+          document.getElementById("filtro-estoque")?.value || ""
+        ).toUpperCase();
+        tbody.innerHTML = "";
+
+        const filtrados = catalogoMateriaisGlobais.filter((m) => {
+          return (
+            m.descricao.includes(filtro) || m.id.toUpperCase().includes(filtro)
+          );
+        });
+
+        const podeEditar = temPermissaoEspecial("editar");
+        const podeExcluir = temPermissaoEspecial("excluir");
+
+        filtrados.forEach((m) => {
+          const alertaBaixo = m.estoqueAtual <= m.estoqueMinimo;
+          const corSaldo = alertaBaixo
+            ? "bg-red-100 text-red-700 border border-red-200"
+            : "bg-emerald-50 text-emerald-700 border border-emerald-200";
+
+          const btnEditar = podeEditar
+            ? `<button onclick="prepararEdicaoEstoque('${m.id}')" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded" title="Editar ou Lançar Compra"><i data-lucide="edit-3" class="w-4 h-4"></i></button>`
+            : "";
+
+          const btnExcluir = podeExcluir
+            ? `<button onclick="removerItemEstoque('${m.id}')" class="text-red-500 hover:bg-red-50 p-1.5 rounded" title="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
+            : "";
+
+          tbody.innerHTML += `
+              <tr class="border-b hover:bg-slate-50 transition-colors">
+                <td class="p-3 text-xs font-mono font-bold text-slate-500">${m.id}</td>
+                <td class="p-3 text-xs font-bold text-slate-800 uppercase">${m.descricao}</td>
+                <td class="p-3 text-xs font-bold text-blue-700 text-right">R$ ${m.valorUnitario.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} <span class="text-[10px] text-slate-400 font-normal">/ ${m.unidade}</span></td>
+                <td class="p-3 text-center">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${corSaldo}">
+                    ${m.estoqueAtual} ${m.unidade}
+                  </span>
+                </td>
+                <td class="p-3 text-center flex justify-center gap-2">
+                  ${btnEditar}
+                  ${btnExcluir}
+                </td>
+              </tr>
+            `;
+        });
+        lucide.createIcons();
+      }
+
+      window.alternarLabelSomaEstoque = function () {
+        const somar = document.getElementById("est-somar-entrada").checked;
+        const label = document.getElementById("label-est-qtd");
+        const inputQtd = document.getElementById("est-qtd");
+        if (somar) {
+          label.innerText = "Qtd. Comprada (+ Entrada)";
+          inputQtd.value = "";
+          inputQtd.placeholder = "Ex: 50";
+        } else {
+          label.innerText = "Saldo em Estoque";
+        }
+      };
+
+      window.prepararEdicaoEstoque = function (id) {
+        const item = catalogoMateriaisGlobais.find((m) => m.id === id);
+        if (!item) return;
+
+        document.getElementById("est-id").value = item.id;
+        document.getElementById("est-descricao").value = item.descricao;
+        document.getElementById("est-unidade").value = item.unidade;
+        document.getElementById("est-valor").value = item.valorUnitario;
+        document.getElementById("est-qtd").value = item.estoqueAtual;
+        document.getElementById("est-minimo").value = item.estoqueMinimo;
+
+        document.getElementById("est-somar-entrada").checked = false;
+        document.getElementById("label-est-qtd").innerText = "Saldo em Estoque";
+        document.getElementById("box-somar-compra").classList.remove("hidden");
+        document
+          .getElementById("btn-cancelar-estoque")
+          .classList.remove("hidden");
+        document.getElementById("titulo-form-estoque").innerHTML =
+          `<i data-lucide="edit" class="w-5 h-5 text-amber-500"></i> Editando: ${item.id}`;
+        lucide.createIcons();
+      };
+
+      window.limparFormularioEstoque = function () {
+        document.getElementById("est-id").value = "";
+        document.getElementById("est-descricao").value = "";
+        document.getElementById("est-valor").value = "";
+        document.getElementById("est-qtd").value = "";
+        document.getElementById("est-minimo").value = "5";
+        document.getElementById("est-somar-entrada").checked = false;
+        document.getElementById("label-est-qtd").innerText = "Saldo em Estoque";
+        document.getElementById("box-somar-compra").classList.add("hidden");
+        document.getElementById("btn-cancelar-estoque").classList.add("hidden");
+        document.getElementById("titulo-form-estoque").innerHTML =
+          `<i data-lucide="package-plus" class="w-5 h-5 text-blue-600"></i> Cadastrar / Atualizar Item`;
+        lucide.createIcons();
+      };
+
+      window.salvarItemEstoque = function () {
+        const desc = document.getElementById("est-descricao").value.trim();
+        if (!desc) {
+          mostrarToast("Informe a descrição do material.", "erro");
+          return;
+        }
+
+        const obj = {
+          id: document.getElementById("est-id").value,
+          descricao: desc,
+          unidade: document.getElementById("est-unidade").value,
+          valorUnitario: document.getElementById("est-valor").value,
+          quantidade: document.getElementById("est-qtd").value,
+          estoqueMinimo: document.getElementById("est-minimo").value,
+          somarEntrada: document.getElementById("est-somar-entrada").checked,
+        };
+
+        mostrarToast("Gravando no estoque...", "info");
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              mostrarToast(res.mensagem);
+              limparFormularioEstoque();
+              carregarCatalogoMateriais();
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .salvarMaterialEstoque(obj);
+      };
+
+      window.removerItemEstoque = function (id) {
+        if (!confirm(`Deseja remover o item ${id} do catálogo?`)) return;
+        mostrarToast("Removendo item...", "info");
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              mostrarToast(res.mensagem);
+              carregarCatalogoMateriais();
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .excluirMaterialEstoque(id);
+      };
+
+      // --- LÓGICA DE LANÇAMENTO DE COMPRAS (ENTRADA DE MERCADORIAS) ---
+
+      window.abrirModalCompraEstoque = function () {
+        const hojeISO = new Date().toISOString().split("T")[0];
+        document.getElementById("cmp-data").value = hojeISO;
+        document.getElementById("cmp-fornecedor").value = "";
+        document.getElementById("lista-itens-compra").innerHTML = "";
+        document.getElementById("cmp-total-display").innerText = "R$ 0,00";
+
+        adicionarLinhaCompra();
+        document
+          .getElementById("modal-compra-estoque")
+          .classList.remove("hidden");
+        lucide.createIcons();
+      };
+
+      window.fecharModalCompraEstoque = function () {
+        document.getElementById("modal-compra-estoque").classList.add("hidden");
+      };
+
+      window.adicionarLinhaCompra = function () {
+        const container = document.getElementById("lista-itens-compra");
+        const div = document.createElement("div");
+        div.className = "linha-compra grid grid-cols-12 gap-2 items-center";
+
+        div.innerHTML = `
+            <div class="col-span-5">
+              <input type="text" class="cmp-desc input-field text-xs py-1.5 font-bold uppercase text-slate-700" list="materiais-list" placeholder="Escolher ou digitar..." oninput="aoSelecionarItemCompra(this)" />
+            </div>
+            <div class="col-span-2">
+              <input type="number" step="0.01" class="cmp-qtd input-field text-xs py-1.5 text-center font-bold" value="1" min="0.01" oninput="calcularLinhaCompra(this, 'unit')" />
+            </div>
+            <div class="col-span-2">
+              <input type="number" step="0.01" class="cmp-unit input-field text-xs py-1.5 text-right font-bold text-blue-700" placeholder="0.00" oninput="calcularLinhaCompra(this, 'unit')" />
+            </div>
+            <div class="col-span-2">
+              <input type="number" step="0.01" class="cmp-subtotal input-field text-xs py-1.5 text-right font-bold text-emerald-700 bg-emerald-50/40" placeholder="0.00" oninput="calcularLinhaCompra(this, 'total')" />
+            </div>
+            <div class="col-span-1 text-center">
+              <button type="button" onclick="this.closest('.linha-compra').remove(); calcularTotalGeralCompra();" class="text-slate-300 hover:text-red-500 transition-colors">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        container.appendChild(div);
+        lucide.createIcons();
+      };
+
+      window.aoSelecionarItemCompra = function (inputEl) {
+        const linha = inputEl.closest(".linha-compra");
+        const desc = inputEl.value.trim().toUpperCase();
+        const item = catalogoMateriaisGlobais.find(
+          (m) => m.descricao.toUpperCase() === desc,
+        );
+
+        // Se o item já existe no catálogo, sugere o último custo unitário automaticamente
+        if (item && item.valorUnitario > 0) {
+          const campoUnit = linha.querySelector(".cmp-unit");
+          if (!campoUnit.value) {
+            campoUnit.value = item.valorUnitario.toFixed(2);
+            calcularLinhaCompra(campoUnit, "unit");
+          }
+        }
+      };
+
+      // Permite digitar tanto o Custo Unitário (calcula o Subtotal) quanto o Subtotal da Nota (calcula o Unitário sozinho!)
+      window.calcularLinhaCompra = function (inputEl, origem) {
+        const linha = inputEl.closest(".linha-compra");
+        const qtd = parseFloat(linha.querySelector(".cmp-qtd").value) || 0;
+        const campoUnit = linha.querySelector(".cmp-unit");
+        const campoSub = linha.querySelector(".cmp-subtotal");
+
+        if (origem === "unit") {
+          const unit = parseFloat(campoUnit.value) || 0;
+          campoSub.value = (qtd * unit).toFixed(2);
+        } else if (origem === "total" && qtd > 0) {
+          const sub = parseFloat(campoSub.value) || 0;
+          campoUnit.value = (sub / qtd).toFixed(2);
+        }
+
+        calcularTotalGeralCompra();
+      };
+
+      window.calcularTotalGeralCompra = function () {
+        let total = 0;
+        document.querySelectorAll(".cmp-subtotal").forEach((el) => {
+          total += parseFloat(el.value) || 0;
+        });
+        document.getElementById("cmp-total-display").innerText =
+          "R$ " + total.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+      };
+
+      window.confirmarLancamentoCompra = function () {
+        const data = document.getElementById("cmp-data").value;
+        const fornecedor = document
+          .getElementById("cmp-fornecedor")
+          .value.trim();
+        const linhasDOM = document.querySelectorAll(".linha-compra");
+        const itens = [];
+
+        linhasDOM.forEach((linha) => {
+          const desc = linha.querySelector(".cmp-desc").value.trim();
+          const qtd = parseFloat(linha.querySelector(".cmp-qtd").value) || 0;
+          const unit = parseFloat(linha.querySelector(".cmp-unit").value) || 0;
+          const sub =
+            parseFloat(linha.querySelector(".cmp-subtotal").value) || 0;
+
+          if (desc !== "" && qtd > 0) {
+            itens.push({
+              descricao: desc,
+              quantidade: qtd,
+              valorUnitario: unit,
+              valorTotal: sub,
+            });
+          }
+        });
+
+        if (itens.length === 0) {
+          mostrarToast(
+            "Adicione pelo menos 1 material com quantidade válida.",
+            "erro",
+          );
+          return;
+        }
+
+        const btn = document.getElementById("btn-confirmar-compra");
+        btn.innerHTML = "A processar entrada...";
+        btn.disabled = true;
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.innerHTML =
+              '<i data-lucide="check-circle" class="w-5 h-5"></i> Confirmar Entrada no Estoque';
+            btn.disabled = false;
+            lucide.createIcons();
+
+            if (res.sucesso) {
+              mostrarToast(res.mensagem, "sucesso");
+              fecharModalCompraEstoque();
+              carregarCatalogoMateriais();
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .registrarCompraEstoque({
+            data: data,
+            fornecedor: fornecedor,
+            itens: itens,
+          });
+      };
+
+      function carregarHistoricoCompras() {
+        google.script.run
+          .withSuccessHandler((res) => {
+            const tbody = document.getElementById(
+              "tabela-historico-compras-body",
+            );
+            if (!tbody || !res.sucesso) return;
+
+            if (res.dados.length === 0) {
+              tbody.innerHTML =
+                '<tr><td colspan="7" class="p-4 text-center text-xs text-slate-400">Nenhuma compra registada ainda.</td></tr>';
+              return;
+            }
+
+            tbody.innerHTML = "";
+            res.dados.slice(0, 30).forEach((c) => {
+              tbody.innerHTML += `
+                  <tr class="border-b hover:bg-slate-50 text-xs">
+                    <td class="p-2.5 text-slate-600">${c.data}</td>
+                    <td class="p-2.5 font-mono font-bold text-slate-500">${c.idCompra}</td>
+                    <td class="p-2.5 font-semibold text-slate-700 uppercase">${c.fornecedor}</td>
+                    <td class="p-2.5 font-bold text-slate-800 uppercase">${c.material}</td>
+                    <td class="p-2.5 text-center font-bold text-emerald-700">+${c.quantidade}</td>
+                    <td class="p-2.5 text-right text-blue-700 font-semibold">R$ ${c.valorUnitario.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                    <td class="p-2.5 text-right font-bold text-slate-800">R$ ${c.valorTotal.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                  </tr>
+                `;
+            });
+          })
+          .obterHistoricoCompras();
+      }
+
+      function carregarListaClientes() {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              clientesGlobais = res.dados;
+              renderizarTabelaClientes();
+              atualizarDatalistClientes();
+            }
+          })
+          .carregarListaClientes();
+      }
+
+      function salvarNovoCliente() {
+        const clienteObj = {
+          id: document.getElementById("cli-id").value,
+          nome: document.getElementById("cli-nome").value,
+          cpf: document.getElementById("cli-cpf")
+            ? document.getElementById("cli-cpf").value
+            : "", // Nova linha
+          celular: document.getElementById("cli-celular").value,
+          cidade: document.getElementById("cli-cidade").value,
+          bairro: document.getElementById("cli-bairro").value,
+          endereco: document.getElementById("cli-endereco").value,
+        };
+
+        if (!clienteObj.nome) {
+          mostrarToast("O Nome é obrigatório", "erro");
+          return;
+        }
+
+        mostrarToast("Salvando cliente...", "info");
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              mostrarToast("Cliente salvo com sucesso!");
+              limparFormularioCliente();
+              carregarListaClientes();
+            }
+          })
+          .salvarClienteNoServidor(clienteObj);
+      }
+
+      function renderizarTabelaClientes() {
+        const tabela = document.getElementById("tabela-cli");
+        const filtro = document
+          .getElementById("filtro-cli")
+          .value.toUpperCase();
+
+        if (!tabela) return;
+        tabela.innerHTML = "";
+
+        // NOVA LÓGICA DE FILTRO: Busca por Nome, ID, CPF ou Cidade!
+        const filtrados = clientesGlobais.filter((c) => {
+          const nomeTexto = String(c.nome || "").toUpperCase();
+          const idTexto = String(c.id || "").toUpperCase();
+          const cpfTexto = String(c.cpf || "").toUpperCase();
+          const cidadeTexto = String(c.cidade || "").toUpperCase();
+
+          return (
+            nomeTexto.includes(filtro) ||
+            idTexto.includes(filtro) ||
+            cpfTexto.includes(filtro) ||
+            cidadeTexto.includes(filtro)
+          );
+        });
+
+        filtrados.forEach((c) => {
+          tabela.innerHTML += `
+                    <tr class="border-b hover:bg-slate-50 transition-colors">
+                      <td class="p-3 text-sm font-mono font-bold text-blue-600">${c.id}</td>
+                      <td class="p-3 text-sm uppercase font-medium text-slate-700">${c.nome}</td>
+                      <td class="p-3 text-sm text-slate-500">${c.cidade || "---"}</td>
+                      <td class="p-3 text-center">
+                        <button
+                          onclick="editarCliente('${c.id}')"
+                          class="bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white border border-blue-200 px-3 py-1.5 rounded-md text-xs font-bold transition-all shadow-sm"
+                        >
+                          Ver Detalhes
+                        </button>
+                      </td>
+                    </tr>
+                  `;
+        });
+      }
+
+      function limparFormularioCliente() {
+        document
+          .querySelectorAll("#view-clientes input")
+          .forEach((input) => (input.value = ""));
+      }
+
+      window.filtrarClientes = () => renderizarTabelaClientes();
+
+      /**
+       * ============================================================================
+       * 5. LÓGICA DE LANÇAMENTOS FINANCEIROS (VENDAS)
+       * ============================================================================
+       */
+
+      function carregarDadosFinanceiro() {
+        google.script.run
+          .withSuccessHandler((idGerado) => {
+            document.getElementById("fin-idVenda").value = idGerado;
+          })
+          .obterProximoIdVenda();
+
+        atualizarDatalistClientes();
+      }
+
+      // 1. Atualiza a lista inteligente para mostrar "NOME - CPF"
+      function atualizarDatalistClientes() {
+        const dataList = document.getElementById("clientes-list");
+        if (!dataList) return;
+
+        dataList.innerHTML = "";
+        clientesGlobais.forEach((c) => {
+          const textoBusca = c.cpf ? `${c.nome} - ${c.cpf}` : c.nome;
+          dataList.innerHTML += `<option value="${textoBusca}">`;
+        });
+      }
+
+      // 2. Atualiza a trava da Venda para aceitar a estrutura nova e retro-compatibilidade
+
+      function gerarParcelas() {
+        const total =
+          parseFloat(document.getElementById("fin-valor").value) || 0;
+        const qtdParcelas = parseInt(
+          document.getElementById("fin-parcelas").value,
+        );
+        const dataInicial = document.getElementById(
+          "fin-data-primeiro-venc",
+        ).value;
+        const listaHtml = document.getElementById("lista-parcelas");
+
+        if (!total || !dataInicial) return;
+
+        listaHtml.innerHTML = "";
+
+        // Cálculo de Arredondamento Bancário
+        const valorBase = Math.floor((total / qtdParcelas) * 100) / 100;
+        const resto = parseFloat((total - valorBase * qtdParcelas).toFixed(2));
+
+        let dataProvisoria = new Date(dataInicial + "T12:00:00");
+
+        for (let i = 1; i <= qtdParcelas; i++) {
+          let valorDestaParcela = i === 1 ? valorBase + resto : valorBase;
+
+          listaHtml.innerHTML += `
+                        <tr class="border-b">
+                          <td class="py-2 text-slate-500">${i}º</td>
+                          <td class="text-slate-800 font-medium">${dataProvisoria.toLocaleDateString("pt-BR")}</td>
+                          <td class="text-right font-bold text-emerald-700">R$ ${valorDestaParcela.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                        </tr>
+                      `;
+
+          dataProvisoria.setMonth(dataProvisoria.getMonth() + 1);
+        }
+      }
+
+      function salvarVenda() {
+        const venda = {
+          id: document.getElementById("fin-idVenda").value,
+          cliente: document.getElementById("fin-cliente").value,
+          valor: document.getElementById("fin-valor").value,
+          data: new Date().toLocaleDateString("pt-BR"),
+          metodo: document.getElementById("fin-metodo").value,
+        };
+
+        const qtdParcelas = parseInt(
+          document.getElementById("fin-parcelas").value,
+        );
+        const dataInicial = document.getElementById(
+          "fin-data-primeiro-venc",
+        ).value;
+
+        if (!venda.valor || !venda.cliente || !dataInicial) {
+          mostrarToast("Preencha o cliente, valor e o 1º vencimento.", "erro");
+          return;
+        }
+
+        mostrarToast("Gravando lançamento no servidor...", "info");
+
+        let arrayDeParcelas = [];
+        let dataLoop = new Date(dataInicial + "T12:00:00");
+        const valorBase = Math.floor((venda.valor / qtdParcelas) * 100) / 100;
+        const restoCentavos = parseFloat(
+          (venda.valor - valorBase * qtdParcelas).toFixed(2),
+        );
+
+        for (let i = 1; i <= qtdParcelas; i++) {
+          arrayDeParcelas.push({
+            vencimento: new Date(dataLoop).toLocaleDateString("pt-BR"),
+            valor: i === 1 ? valorBase + restoCentavos : valorBase,
+          });
+          dataLoop.setMonth(dataLoop.getMonth() + 1);
+        }
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              mostrarToast("Venda e Parcelas gravadas com sucesso!");
+              limparFormularioFinanceiro(); // <-- NOVA LINHA QUE LIMPA O ECRÃ
+              navegarPara("dashboard");
+            } else {
+              mostrarToast("Erro ao gravar: " + res.mensagem, "erro");
+            }
+          })
+          .salvarVendaNoServidor(venda, arrayDeParcelas);
+      }
+
+      /**
+       * ============================================================================
+       * 6. LÓGICA DE BAIXAS E PAGAMENTOS
+       * ============================================================================
+       */
+
+      let parcelasGlobais = [];
+
+      function carregarParcelasPendentes() {
+        const tabela = document.getElementById("tabela-pagamentos");
+        if (tabela) {
+          tabela.innerHTML =
+            '<tr><td colspan="6" class="p-4 text-center text-slate-500 font-medium animate-pulse">Consultando banco de dados...</td></tr>';
+        }
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              parcelasGlobais = res.dados;
+              renderizarTabelaPagamentos();
+            }
+          })
+          .obterListaParcelas();
+      }
+
+      window.mudarStatusCombobox = () => renderizarTabelaPagamentos();
+      window.filtrarPagamentos = () => renderizarTabelaPagamentos();
+
+      function renderizarTabelaPagamentos() {
+        const tabela = document.getElementById("tabela-pagamentos");
+        const filtroSelect = document
+          .getElementById("filtro-status-pagamentos")
+          .value.toUpperCase();
+        const filtroTexto = document
+          .getElementById("filtro-pagamentos")
+          .value.toUpperCase();
+
+        if (!tabela) return;
+        tabela.innerHTML = "";
+
+        const filtradas = parcelasGlobais.filter((p) => {
+          const matchStatus =
+            filtroSelect === ""
+              ? p.status !== "PAGO"
+              : p.status === filtroSelect;
+          const clienteTexto = String(p.cliente).toUpperCase();
+          const idTexto = String(p.idVenda).toUpperCase();
+          const matchTexto =
+            clienteTexto.includes(filtroTexto) || idTexto.includes(filtroTexto);
+
+          return matchStatus && matchTexto;
+        });
+
+        // =======================================================
+        // NOVO: CALCULAR A SOMA DOS VALORES FILTRADOS
+        // =======================================================
+        let somaTotal = 0;
+        filtradas.forEach((p) => {
+          // Transforma a string "571,48" em número real 571.48 para o cálculo
+          const valorNumerico = parseFloat(
+            String(p.valor).replace(/\./g, "").replace(",", "."),
+          );
+          if (!isNaN(valorNumerico)) somaTotal += valorNumerico;
+        });
+
+        // Atualiza o valor na tela
+        const displaySoma = document.getElementById("valor-total-filtrado");
+        if (displaySoma) {
+          displaySoma.innerText =
+            "R$ " +
+            somaTotal.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+        }
+        // =======================================================
+
+        if (filtradas.length === 0) {
+          // Ajustei o colspan para 7 por causa da nova coluna
+          tabela.innerHTML =
+            '<tr><td colspan="7" class="p-4 text-center text-slate-500">Nenhuma parcela pendente encontrada.</td></tr>';
+          return;
+        }
+
+        filtradas.forEach((p) => {
+          const tr = document.createElement("tr");
+          tr.className = "border-b hover:bg-slate-50 transition-colors";
+
+          const isGestor = window.permissoesGlobaisAtivas === "ALL";
+          const isPago = p.status === "PAGO";
+
+          let corStatus = "text-emerald-600 font-bold";
+          if (p.status === "EM ATRASO") corStatus = "text-red-600 font-bold";
+          if (p.status === "URGENTE") corStatus = "text-amber-600 font-bold";
+          if (isPago) corStatus = "text-blue-600 font-bold";
+
+          const btnAcaoPrincipal = isPago
+            ? isGestor
+              ? `<button onclick="iniciarEstorno(${p.linha}, '${p.cliente}', '${p.parcela}', '${p.valor}')" class="bg-amber-500 text-white px-3 py-1 rounded text-xs font-bold hover:bg-amber-600 shadow-md transition-colors">ESTORNAR</button>`
+              : `<span class="text-xs text-slate-400 font-medium">Liquidada</span>`
+            : `<button onclick="iniciarBaixa(${p.linha}, '${p.valor}')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold hover:bg-blue-700 shadow-md transition-colors">BAIXAR</button>`;
+
+          const btnExcluir = temPermissaoEspecial("excluir")
+            ? `<button onclick="abrirModalExcluirLancamento('${p.idVenda}')" class="bg-red-600 text-white px-3 py-1 rounded text-xs font-bold hover:bg-red-700 shadow-md transition-colors">Excluir</button>`
+            : "";
+
+          // NOVO: HTML da linha com a coluna Parcela exibindo número e a nova coluna de Status
+          tr.innerHTML = `
+                  <td class="p-3 text-sm font-mono">${p.idVenda}</td>
+                  <td class="p-3 text-sm uppercase font-medium text-slate-700">${p.cliente}</td>
+                  <td class="p-3 text-sm font-bold text-slate-500 text-center">${p.parcela}º</td>
+                  <td class="p-3 text-sm text-center">
+                    <span class="${corStatus} bg-slate-100 px-2 py-1 rounded-full text-[10px] tracking-wide">${p.status}</span>
+                  </td>
+                  <td class="p-3 text-sm text-center">${p.vencimento}</td>
+                  <td class="p-3 text-sm font-bold text-right">R$ ${p.valor}</td>
+                  <td class="p-3 text-center flex items-center justify-center gap-2">
+                    ${btnAcaoPrincipal}
+                    ${btnExcluir}
+                  </td>
+                `;
+          tabela.appendChild(tr);
+        });
+      }
+
+      // --- LÓGICA DO MODAL DE BAIXA DE PARCELAS ---
+
+      // 1. Abre o modal e preenche com os dados da parcela clicada
+      window.iniciarBaixa = function (linhaPlanilha, valorOriginalString) {
+        document.getElementById("modal-linha-planilha").value = linhaPlanilha;
+        document.getElementById("modal-valor-pago").value = valorOriginalString;
+
+        // Remove a classe 'hidden' para o modal aparecer na tela
+        document.getElementById("modal-baixa").classList.remove("hidden");
+
+        // Recarrega os ícones Lucide para o 'X' aparecer
+        lucide.createIcons();
+      };
+
+      // 2. Fecha o modal
+      window.fecharModalBaixa = function () {
+        document.getElementById("modal-baixa").classList.add("hidden");
+      };
+
+      // 3. Executa a gravação quando clica em "Confirmar"
+      window.confirmarBaixaModal = function () {
+        const linhaPlanilha = document.getElementById(
+          "modal-linha-planilha",
+        ).value;
+        const inputValor = document.getElementById("modal-valor-pago").value;
+
+        if (!inputValor || inputValor.trim() === "") {
+          mostrarToast("Informe o valor recebido.", "erro");
+          return;
+        }
+
+        // Converte a string "1.250,00" para número real do computador: 1250.00
+        let valorPago = parseFloat(
+          inputValor.replace(/\./g, "").replace(",", "."),
+        );
+
+        if (isNaN(valorPago) || valorPago <= 0) {
+          mostrarToast("Valor inválido. Operação cancelada.", "erro");
+          return;
+        }
+
+        // Fecha o modal antes de começar a processar
+        fecharModalBaixa();
+        mostrarToast("A processar pagamento no banco de dados...", "info");
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              if (res.parcial) {
+                mostrarToast(
+                  "Baixa parcial efetuada! Nova parcela para o próximo mês.",
+                  "info",
+                );
+              } else {
+                mostrarToast("Parcela liquidada integralmente!");
+              }
+              carregarParcelasPendentes(); // Atualiza a tabela
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .withFailureHandler((err) => {
+            mostrarToast("Erro de comunicação: " + err.message, "erro");
+          })
+          .registrarBaixaParcela(linhaPlanilha, valorPago);
+      };
+      // ----------------
+      window.iniciarEstorno = function (
+        linhaPlanilha,
+        cliente,
+        parcela,
+        valor,
+      ) {
+        document.getElementById("modal-estorno-linha").value = linhaPlanilha;
+        document.getElementById("texto-modal-estorno").innerText =
+          `Deseja estornar a ${parcela}ª parcela de ${cliente} (R$ ${valor})? O valor voltará para o saldo devedor.`;
+        document.getElementById("modal-estorno").classList.remove("hidden");
+        lucide.createIcons();
+      };
+
+      window.fecharModalEstorno = function () {
+        document.getElementById("modal-estorno").classList.add("hidden");
+      };
+
+      window.confirmarEstornoModal = function () {
+        const linhaPlanilha = document.getElementById(
+          "modal-estorno-linha",
+        ).value;
+        fecharModalEstorno();
+        mostrarToast("Estornando pagamento...", "info");
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              mostrarToast(res.mensagem, "sucesso");
+              carregarParcelasPendentes();
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .withFailureHandler((err) => {
+            mostrarToast("Erro de comunicação: " + err.message, "erro");
+          })
+          .estornarBaixaParcela(linhaPlanilha);
+      };
+      // ----------------
+
+      // 1. Ao clicar na Lupa
+
+      window.editarCliente = function (id) {
+        const cliente = clientesGlobais.find((c) => c.id === id);
+        if (!cliente) return;
+
+        document.getElementById("cli-id").value = cliente.id;
+        document.getElementById("cli-nome").value = cliente.nome;
+        // Se o campo do CPF já existir no HTML, preenche-o
+        if (document.getElementById("cli-cpf"))
+          document.getElementById("cli-cpf").value = cliente.cpf || "";
+        document.getElementById("cli-celular").value = cliente.celular;
+        document.getElementById("cli-cidade").value = cliente.cidade;
+        document.getElementById("cli-bairro").value = cliente.bairro;
+        document.getElementById("cli-endereco").value = cliente.endereco;
+
+        document.getElementById("cli-id").readOnly = true;
+        document
+          .getElementById("botoes-cliente-standard")
+          .classList.add("hidden");
+        document
+          .getElementById("botoes-cliente-edicao")
+          .classList.remove("hidden");
+
+        document.getElementById("cli-nome").focus();
+        lucide.createIcons();
+      };
+
+      window.confirmarSalvarCliente = function () {
+        const isEdicao = !document
+          .getElementById("botoes-cliente-edicao")
+          .classList.contains("hidden");
+        if (isEdicao && !temPermissaoEspecial("editar")) {
+          mostrarToast("Sem permissão para editar clientes.", "erro");
+          return;
+        }
+        const obj = {
+          id: document.getElementById("cli-id").value.trim(),
+          nome: document.getElementById("cli-nome").value.trim(),
+          cpf: document.getElementById("cli-cpf")
+            ? document.getElementById("cli-cpf").value.trim()
+            : "",
+          celular: document.getElementById("cli-celular").value.trim(),
+          cidade: document.getElementById("cli-cidade").value.trim(),
+          bairro: document.getElementById("cli-bairro").value.trim(),
+          endereco: document.getElementById("cli-endereco").value.trim(),
+        };
+
+        if (!obj.id || !obj.nome) {
+          mostrarToast("ID e Nome são obrigatórios!", "erro");
+          return;
+        }
+
+        mostrarToast("A salvar dados...", "info");
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              mostrarToast(res.mensagem);
+              cancelarEdicaoCliente();
+              carregarListaClientes();
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .salvarCliente(obj);
+      };
+
+      window.cancelarEdicaoCliente = function () {
+        document.getElementById("cli-nome").value = "";
+        if (document.getElementById("cli-cpf"))
+          document.getElementById("cli-cpf").value = "";
+        document.getElementById("cli-celular").value = "";
+        document.getElementById("cli-cidade").value = "";
+        document.getElementById("cli-bairro").value = "";
+        document.getElementById("cli-endereco").value = "";
+
+        carregarProximoIdCliente();
+
+        document
+          .getElementById("botoes-cliente-standard")
+          .classList.remove("hidden");
+        document
+          .getElementById("botoes-cliente-edicao")
+          .classList.add("hidden");
+        lucide.createIcons();
+      };
+
+      function carregarProximoIdCliente() {
+        google.script.run
+          .withSuccessHandler((novoId) => {
+            document.getElementById("cli-id").value = novoId;
+            document.getElementById("cli-id").readOnly = true; // Evita que o usuário altere manualmente
+          })
+          .gerarProximoIdCliente();
+      }
+
+      // --- LÓGICA DO MODAL DE EXCLUSÃO DE CLIENTES ---
+
+      // 1. Abre o modal de confirmação
+      window.confirmarExclusaoCliente = function () {
+        if (!temPermissaoEspecial("excluir")) {
+          mostrarToast("Sem permissão para excluir clientes.", "erro");
+          return;
+        }
+        const id = document.getElementById("cli-id").value;
+        const nome = document.getElementById("cli-nome").value;
+
+        // Preenche os dados no modal
+        document.getElementById("modal-exclusao-id").value = id;
+        document.getElementById("texto-modal-exclusao").innerText =
+          `Tem certeza que deseja excluir o cliente ${nome} (ID: ${id})? Esta ação não poderá ser desfeita.`;
+
+        // Mostra o modal
+        document.getElementById("modal-exclusao").classList.remove("hidden");
+        lucide.createIcons();
+      };
+
+      // 2. Fecha o modal se o usuário desistir
+      window.fecharModalExclusao = function () {
+        document.getElementById("modal-exclusao").classList.add("hidden");
+      };
+
+      // 3. Executa a exclusão no servidor se confirmar
+      window.executarExclusaoModal = function () {
+        const id = document.getElementById("modal-exclusao-id").value;
+
+        // Esconde o modal imediatamente
+        fecharModalExclusao();
+        mostrarToast("A excluir cliente...", "info");
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              mostrarToast(res.mensagem);
+              cancelarEdicaoCliente(); // Limpa o formulário e volta os botões
+              carregarListaClientes(); // Atualiza a tabela
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .withFailureHandler((err) => {
+            mostrarToast("Erro de comunicação: " + err.message, "erro");
+          })
+          .excluirCliente(id);
+      };
+
+      // Limpa o formulário de Lançamentos Financeiros após gravar
+      function limparFormularioFinanceiro() {
+        document.getElementById("fin-cliente").value = "";
+        document.getElementById("fin-valor").value = "";
+        document.getElementById("fin-data-primeiro-venc").value = "";
+
+        // Volta os selects para a primeira opção
+        document.getElementById("fin-metodo").selectedIndex = 0;
+        document.getElementById("fin-parcelas").value = "1";
+
+        // Reseta a tabela de previsão
+        document.getElementById("lista-parcelas").innerHTML = `
+                      <tr>
+                        <td colspan="3" class="pt-2 text-center text-slate-400">
+                          Informe o valor total para calcular.
+                        </td>
+                      </tr>
+                    `;
+      }
+
+      // Função para ser chamada no botão de excluir lançamento
+      window.confirmarExclusaoLancamento = function (idVenda) {
+        if (
+          confirm(
+            `Tem certeza que deseja EXCLUIR TOTALMENTE o lançamento ${idVenda} e todas as suas parcelas?`,
+          )
+        ) {
+          mostrarToast("A excluir lançamento e parcelas...", "info");
+
+          google.script.run
+            .withSuccessHandler((res) => {
+              if (res.sucesso) {
+                mostrarToast(res.mensagem);
+                // Chame aqui a sua função que recarrega a tabela na tela
+                // Exemplo: carregarListaParcelas();
+              } else {
+                mostrarToast(res.mensagem, "erro");
+              }
+            })
+            .excluirLancamentoFinanceiro(idVenda);
+        }
+      };
+
+      // Variável global para guardar qual lançamento estamos apagando
+      let idLancamentoParaExcluir = null;
+
+      function abrirModalExcluirLancamento(idVenda) {
+        idLancamentoParaExcluir = idVenda;
+        document.getElementById("venda-id-display").innerText = idVenda;
+        document
+          .getElementById("modal-excluir-lancamento")
+          .classList.remove("hidden");
+      }
+
+      function fecharModalExcluirLancamento() {
+        idLancamentoParaExcluir = null;
+        document
+          .getElementById("modal-excluir-lancamento")
+          .classList.add("hidden");
+      }
+
+      function efetivarExclusaoLancamento() {
+        if (!idLancamentoParaExcluir) return;
+
+        const btn = document.getElementById("btn-confirmar-exclusao");
+        btn.innerHTML = "A processar...";
+        btn.disabled = true;
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.innerHTML = "Sim, Excluir Tudo";
+            btn.disabled = false;
+            fecharModalExcluirLancamento();
+
+            if (res.sucesso) {
+              // 1. Usa o Toast elegante em vez do alert()
+              mostrarToast(res.mensagem);
+
+              // 2. Chama a SUA função com o nome correto para atualizar a tabela
+              carregarParcelasPendentes();
+            } else {
+              // Usa o Toast vermelho para erro
+              mostrarToast("Erro: " + res.mensagem, "erro");
+            }
+          })
+          .excluirLancamentoFinanceiro(idLancamentoParaExcluir);
+      }
+
+      let listaUsuariosGlobais = [];
+
+      function carregarListaUsuarios() {
+        google.script.run
+          .withSuccessHandler((res) => {
+            listaUsuariosGlobais = res;
+            renderizarTabelaUsuarios();
+          })
+          .obterUsuarios();
+      }
+
+      function renderizarTabelaUsuarios() {
+        const tbody = document.getElementById("tabela-usuarios-body");
+        tbody.innerHTML = "";
+
+        listaUsuariosGlobais.forEach((u) => {
+          const corNivel =
+            u.nivel === "ADMIN"
+              ? "text-blue-600 bg-blue-50"
+              : "text-slate-600 bg-slate-50";
+          tbody.innerHTML += `
+                  <tr class="border-b hover:bg-slate-50 transition-colors">
+                    <td class="p-3 text-sm font-medium text-slate-700">${u.nome}</td>
+                    <td class="p-3 text-sm font-mono">${u.login}</td>
+                    <td class="p-3 text-xs"><span class="${corNivel} px-2 py-1 rounded-full font-bold">${u.nivel}</span></td>
+                    <td class="p-3 text-sm">${u.trocar ? "✅ Sim" : "❌ Não"}</td>
+                    <td class="p-3 text-center flex justify-center gap-2">
+                    <button onclick="abrirModalPermissoes('${u.login}', '${u.nome}')" class="text-amber-500 p-1.5 hover:bg-amber-100 rounded transition-colors" title="Configurar Acessos">
+                      <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="editarUsuario('${u.login}')" class="text-blue-600 p-1.5 hover:bg-blue-100 rounded transition-colors" title="Editar Perfil">
+                      <i data-lucide="edit-3" class="w-4 h-4"></i>
+                    </button>
+                  </td>
+                  </tr>
+                `;
+        });
+        lucide.createIcons();
+      }
+
+      // Funções de abrir/fechar modal e salvar...
+      function abrirModalUsuario() {
+        // 1. Reseta o título e desbloqueia o campo de login
+        document.getElementById("modal-usuario-titulo").innerText =
+          "Novo Usuário";
+        document.getElementById("usu-login").readOnly = false;
+
+        // 2. Limpa todos os campos para um cadastro limpo
+        document.getElementById("usu-nome").value = "";
+        document.getElementById("usu-login").value = "";
+        document.getElementById("usu-email").value = ""; // <-- Limpa o Email
+        document.getElementById("usu-senha").value = "";
+        document.getElementById("usu-senha").placeholder = "••••••••";
+        document.getElementById("usu-nivel").value = "COLABORADOR";
+        document.getElementById("usu-trocar-senha").checked = true;
+
+        // 3. Mostra o modal na tela
+        document.getElementById("modal-usuario").classList.remove("hidden");
+      }
+
+      function fecharModalUsuario() {
+        document.getElementById("modal-usuario").classList.add("hidden");
+      }
+
+      function salvarUsuario() {
+        const obj = {
+          nome: document.getElementById("usu-nome").value,
+          login: document.getElementById("usu-login").value,
+          email: document.getElementById("usu-email").value, // <-- Puxa o Email
+          senha: document.getElementById("usu-senha").value,
+          nivel: document.getElementById("usu-nivel").value,
+          trocar: document.getElementById("usu-trocar-senha").checked,
+        };
+
+        mostrarToast("Salvando usuário...", "info");
+        google.script.run
+          .withSuccessHandler((res) => {
+            mostrarToast(res.mensagem);
+            fecharModalUsuario();
+            carregarListaUsuarios();
+          })
+          .gerenciarUsuario(obj);
+      }
+
+      window.editarUsuario = function (login) {
+        // Busca o usuário na lista global
+        const u = listaUsuariosGlobais.find((user) => user.login === login);
+        if (!u) return;
+
+        // Preenche o modal com os dados existentes
+        document.getElementById("usu-nome").value = u.nome;
+        document.getElementById("usu-login").value = u.login;
+        document.getElementById("usu-login").readOnly = true; // Bloqueia o login
+        document.getElementById("usu-email").value = u.email || ""; // <-- Preenche o Email
+        document.getElementById("usu-nivel").value = u.nivel;
+        document.getElementById("usu-trocar-senha").checked = u.trocar;
+
+        // Limpa apenas o campo de senha para não aparecer a hash
+        const inputSenha = document.getElementById("usu-senha");
+        inputSenha.value = "";
+        inputSenha.placeholder = "Deixe vazio para não alterar";
+
+        // Muda o título
+        document.getElementById("modal-usuario-titulo").innerText =
+          "Editar Usuário";
+
+        // MOSTRA O MODAL DIRETAMENTE (Sem chamar a função de limpar)
+        document.getElementById("modal-usuario").classList.remove("hidden");
+      };
+
+      // --- LÓGICA DE VENDAS E FILTRO ---
+      let projetosGlobais = []; // Variável para armazenar dados localmente
+
+      function carregarListaProjetos() {
+        google.script.run
+          .withSuccessHandler((res) => {
+            projetosGlobais = res;
+            renderizarTabelaProjetos();
+          })
+          .obterListaProjetos();
+      }
+
+      window.filtrarProjetos = function () {
+        renderizarTabelaProjetos();
+      };
+
+      function renderizarTabelaProjetos() {
+        const tbody = document.getElementById("tabela-projetos-body");
+        const filtroTexto = (
+          document.getElementById("filtro-projetos")?.value || ""
+        ).toUpperCase();
+        tbody.innerHTML = "";
+
+        const filtrados = projetosGlobais.filter((p) => {
+          const clienteStr = String(p.cliente || "").toUpperCase();
+          const statusStr = String(p.status || "").toUpperCase();
+          return (
+            clienteStr.includes(filtroTexto) || statusStr.includes(filtroTexto)
+          );
+        });
+
+        const podeEditar = temPermissaoEspecial("editar");
+        const podeExcluir = temPermissaoEspecial("excluir");
+        const podeVerLucro = temPermissaoEspecial("lucro");
+
+        filtrados.forEach((p) => {
+          const valorLiquidoHtml = podeVerLucro
+            ? typeof p.liquido === "number"
+              ? "R$ " +
+                p.liquido.toLocaleString("pt-BR", { minimumFractionDigits: 2 })
+              : p.liquido
+            : '<span class="text-slate-400 font-normal">---</span>';
+
+          const btnEditar = podeEditar
+            ? `<button onclick="editarProjeto(${p.linha})" class="text-blue-600 hover:bg-blue-50 p-2 rounded transition-colors" title="Editar"><i data-lucide="edit" class="w-4 h-4"></i></button>`
+            : "";
+
+          const btnImprimir = podeVerLucro
+            ? `<button onclick="imprimirFechoObra(${p.linha})" class="text-emerald-600 hover:bg-emerald-50 p-2 rounded transition-colors" title="Relatório de Fecho de Obra"><i data-lucide="printer" class="w-4 h-4"></i></button>`
+            : "";
+
+          const btnExcluir = podeExcluir
+            ? `<button onclick="confirmarExclusaoProjeto(${p.linha})" class="text-red-500 hover:bg-red-50 p-2 rounded transition-colors" title="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
+            : "";
+
+          tbody.innerHTML += `
+                        <tr class="border-b hover:bg-slate-50 transition-colors">
+                          <td class="p-3 text-sm">${p.dataBR}</td>
+                          <td class="p-3 text-sm font-medium uppercase">${p.cliente}</td>
+                          <td class="p-3 text-sm font-bold">R$ ${p.total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                          <td class="p-3 text-sm text-emerald-600 font-bold">${valorLiquidoHtml}</td>
+                          <td class="p-3 text-xs hidden"><span class="bg-slate-100 px-2 py-1 rounded-full font-bold uppercase text-slate-600">${p.status}</span></td>
+                          <td class="p-3 text-center">
+                             ${btnEditar}
+                             ${btnImprimir}
+                             ${btnExcluir}
+                          </td>
+                        </tr>
+                      `;
+        });
+        lucide.createIcons();
+      }
+
+      window.imprimirFechoObra = function (linha) {
+        const p = projetosGlobais.find((x) => x.linha === linha);
+        if (!p) return;
+
+        // Descompactar as métricas guardadas
+        let eq = {};
+        try {
+          eq = JSON.parse(p.equipeJson || "{}");
+        } catch (e) {
+          /* Mantém o objeto vazio se falhar */
+        }
+        let matUsados = [];
+        try {
+          matUsados = JSON.parse(p.materiaisJson || "[]");
+        } catch (e) {
+          /* Mantém o array vazio se falhar */
+        }
+
+        const margemPct =
+          p.total > 0 ? ((p.liquido / p.total) * 100).toFixed(1) : "0.0";
+        const areaPlacas = eq.areaTotalM2 ? eq.areaTotalM2 + " m²" : "0.00 m²";
+        const qtdPlacas = eq.qtdPlacas || 0;
+        const diasObra = eq.dias || 1;
+
+        let htmlMateriais = "";
+        if (matUsados.length > 0) {
+          matUsados.forEach((m) => {
+            htmlMateriais += `
+                <tr>
+                  <td style="padding: 6px; border-bottom: 1px solid #eee;">${m.descricao}</td>
+                  <td style="padding: 6px; border-bottom: 1px solid #eee; text-align: center;">${m.quantidade}</td>
+                  <td style="padding: 6px; border-bottom: 1px solid #eee; text-align: right;">R$ ${parseFloat(m.valorTotal).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                </tr>
+              `;
+          });
+        } else {
+          htmlMateriais = `<tr><td colspan="3" style="padding: 6px; text-align: center; color: #999;">Nenhum material de estoque registado.</td></tr>`;
+        }
+
+        const totalItens = matUsados.reduce(
+          (acc, m) => acc + (parseFloat(m.valorTotal) || 0),
+          0,
+        );
+        const totalCustosOperacionais = p.total - p.kit - p.liquido;
+        const totalMaoDeObraETaxas = totalCustosOperacionais - totalItens;
+
+        const moeda = (valor) =>
+          "R$ " +
+          parseFloat(valor || 0).toLocaleString("pt-BR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+
+        const janelaPdf = window.open("", "_blank");
+        const html = `
+            <html>
+              <head>
+                <title>Fecho de Obra - ${p.cliente}</title>
+                <style>
+                  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; color: #334155; }
+                  .header { border-bottom: 3px solid #2563eb; padding-bottom: 15px; margin-bottom: 25px; }
+                  .title { font-size: 24px; font-weight: bold; color: #1e3a8a; margin: 0; text-transform: uppercase; }
+                  .subtitle { font-size: 12px; color: #64748b; margin-top: 5px; }
+                  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
+                  .box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; background: #f8fafc; }
+                  .box-title { font-size: 12px; font-weight: bold; text-transform: uppercase; color: #475569; margin-bottom: 10px; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+                  .row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+                  .row strong { color: #0f172a; }
+                  table { w-full; width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 20px; }
+                  th { background: #f1f5f9; text-align: left; padding: 8px; border-bottom: 2px solid #cbd5e1; color: #475569; }
+                  .highlight { background: #ecfdf5; border-color: #a7f3d0; }
+                  .highlight .box-title { color: #065f46; border-color: #a7f3d0; }
+                  .lucro-valor { font-size: 20px; font-weight: 900; color: #059669; }
+                  .margem-badge { background: #059669; color: white; padding: 3px 8px; border-radius: 12px; font-size: 12px; margin-left: 10px; }
+                </style>
+              </head>
+              <body>
+                <div class="header">
+                  <h1 class="title">Demonstrativo de Fecho de Obra</h1>
+                  <div class="subtitle">Gerado em: ${new Date().toLocaleString("pt-BR")} | Ref: VENDA-${p.linha}</div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="box">
+                    <div class="box-title">Dados do Contrato</div>
+                    <div class="row"><span>Cliente:</span> <strong>${p.cliente}</strong></div>
+                    <div class="row"><span>Data da Venda:</span> <strong>${p.dataBR}</strong></div>
+                    <div class="row"><span>Dimensionamento:</span> <strong>${qtdPlacas} Placas (${areaPlacas})</strong></div>
+                    <div class="row"><span>Duração da Obra:</span> <strong>${diasObra} dia(s)</strong></div>
+                    <div class="row" style="margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 6px;">
+                      <span>Valor do Contrato:</span> <strong style="font-size: 16px; color: #2563eb;">${moeda(p.total)}</strong>
+                    </div>
+                  </div>
+
+                  <div class="box highlight">
+                    <div class="box-title">Resultado Líquido</div>
+                    <div class="row"><span>Valor do Kit:</span> <strong>- ${moeda(p.kit)}</strong></div>
+                    <div class="row"><span>Mão de Obra e Taxas:</span> <strong>- ${moeda(totalMaoDeObraETaxas)}</strong></div>
+                    <div class="row"><span>Itens (Almoxarifado):</span> <strong>-${moeda(totalItens)}</strong></div>
+                    <div class="row" style="margin-top: 15px; border-top: 1px dashed #a7f3d0; padding-top: 8px;">
+                      <span>Lucro Líquido Real:</span>
+                      <div style="text-align: right;">
+                        <strong class="lucro-valor">${moeda(p.liquido)}</strong>
+                        <span class="margem-badge">${margemPct}% Margem</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="box">
+                    <div class="box-title">Despesas de Mão de Obra e Taxas</div>
+                    <div class="row"><span>Projeto/Engenharia:</span> <strong>${moeda(p.engenharia)}</strong></div>
+                    <div class="row"><span>Equipa (Eletricistas):</span> <strong>${moeda(p.eletricista)}</strong></div>
+                    <div class="row"><span>Equipa (Instaladores):</span> <strong>${moeda(p.instaladorDetalhe)}</strong></div>
+                    <div class="row"><span>Equipa (Pedreiros):</span> <strong>${moeda(p.pedreiro)}</strong></div>
+                    <div class="row"><span>Equipa (Ajudantes):</span> <strong>${moeda(p.ajudante)}</strong></div>
+                    <div class="row" style="margin-top: 5px; border-top: 1px solid #eee; padding-top: 5px;">
+                      <span>Impostos S/ Venda:</span> <strong>${moeda(p.impostos)}</strong>
+                    </div>
+                    <div class="row"><span>Comissões:</span> <strong>${moeda(p.comissao)}</strong></div>
+                    <div class="row"><span>Taxa de Maquininha:</span> <strong>${moeda(p.maquininha)}</strong></div>
+                    <div class="row"><span>Frete / Logística:</span> <strong>${moeda(p.outros - matUsados.reduce((acc, m) => acc + (parseFloat(m.valorTotal) || 0), 0))}</strong></div>
+                  </div>
+
+                  <div class="box">
+                    <div class="box-title">Consumo de Almoxarifado / Estoque</div>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Material</th>
+                          <th style="text-align: center;">Qtd</th>
+                          <th style="text-align: right;">Total Custo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${htmlMateriais}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </body>
+            </html>
+          `;
+
+        janelaPdf.document.write(html);
+        janelaPdf.document.close();
+        setTimeout(() => janelaPdf.print(), 800);
+      };
+
+      // --- LÓGICA DO MODAL (NOVO, EDITAR E SALVAR) ---
+      window.mudarAbaVenda = function (abaAtiva) {
+        // Esconde todas as abas
+        document.getElementById("aba-dados").classList.add("hidden");
+        document.getElementById("aba-custos").classList.add("hidden");
+        document.getElementById("aba-financeiro").classList.add("hidden");
+
+        // Reseta o estilo dos botões
+        ["dados", "custos", "financeiro"].forEach((id) => {
+          const btn = document.getElementById("btn-aba-" + id);
+          if (btn)
+            btn.className =
+              "flex-1 pb-3 text-sm font-bold text-slate-400 hover:text-blue-500 transition-colors flex items-center justify-center gap-2";
+        });
+
+        // Mostra a aba clicada e aplica estilo ativo
+        document.getElementById("aba-" + abaAtiva).classList.remove("hidden");
+        const btnAtivo = document.getElementById("btn-aba-" + abaAtiva);
+        if (btnAtivo) {
+          // Mantemos o ícone preservando o innerHTML, mudamos apenas a classe
+          const htmlIcone = btnAtivo.innerHTML;
+          btnAtivo.className =
+            "flex-1 pb-3 text-sm font-bold text-blue-600 border-b-2 border-blue-600 transition-colors flex items-center justify-center gap-2";
+        }
+      };
+
+      // Variável temporária para segurar as diárias históricas quando estiver a editar uma obra antiga
+      let diariasHistoricasAtivas = null;
+
+      // NOVA FUNÇÃO: Calcula a área em m² automaticamente e atualiza o crachá na Aba 2
+      window.calcularMetragemPlacas = function () {
+        const qtd =
+          parseFloat(document.getElementById("proj-qtd-placas")?.value) || 0;
+        const tam =
+          parseFloat(document.getElementById("proj-tam-placa")?.value) || 0;
+        const areaTotal = qtd * tam;
+
+        const areaFormatada =
+          areaTotal.toLocaleString("pt-BR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }) + " m²";
+
+        const inputArea = document.getElementById("proj-area-total");
+        if (inputArea) inputArea.value = areaFormatada;
+
+        const badgeCustos = document.getElementById("badge-area-custos");
+        if (badgeCustos) {
+          badgeCustos.innerText = `📐 ${qtd} Placas (${areaFormatada})`;
+        }
+      };
+
+      // --------------------------------------------------
+      // 2. Abre o modal limpo para um novo cadastro
+      window.abrirModalProjeto = function () {
+        diariasHistoricasAtivas = null;
+
+        document.getElementById("lista-materiais-obra").innerHTML = "";
+        adicionarLinhaMaterial();
+        document.getElementById("proj-materiais").value = 0;
+        document.getElementById("total-materiais-display").innerText =
+          "R$ 0,00";
+
+        document.getElementById("proj-linha").value = "";
+        document.getElementById("proj-data").value = "";
+        document.getElementById("proj-cliente").value = "";
+        document.getElementById("proj-total").value = "";
+        document.getElementById("proj-kit").value = "";
+        document.getElementById("proj-entrada").value = "";
+        document.getElementById("check-comissao").checked = true;
+        document.getElementById("select-maquininha").value = "12x";
+        document.getElementById("proj-liquido").value = "R$ 0,00";
+        document.getElementById("proj-residual").value = "R$ 0,00";
+
+        // Reset de Placas e Metragem (Padrão: 2.60 m² por placa solar comercial)
+        if (document.getElementById("proj-qtd-placas"))
+          document.getElementById("proj-qtd-placas").value = "";
+
+        if (document.getElementById("proj-tam-placa"))
+          document.getElementById("proj-tam-placa").value = "2.60";
+        calcularMetragemPlacas();
+
+        // AQUI: Zera o KM e o Frete na tela para uma venda nova
+        if (document.getElementById("proj-km")) {
+          document.getElementById("proj-km").value = "";
+        }
+        if (document.getElementById("proj-frete-estimado")) {
+          document.getElementById("proj-frete-estimado").value = "";
+        }
+
+        document.getElementById("proj-dias-obra").value = 1;
+        document.getElementById("proj-qtd-eletricista").value = 0;
+
+        const engPadrao =
+          parametrosProjetos && parametrosProjetos.valorEngenharia
+            ? parametrosProjetos.valorEngenharia
+            : 400;
+        const inputEng = document.getElementById("proj-engenharia");
+        inputEng.value = engPadrao;
+        inputEng.readOnly = perfilUsuarioAtual === "COLABORADOR";
+
+        document.getElementById("proj-dias-obra").value = "1";
+        document.getElementById("proj-qtd-eletricista").value = "0";
+        document.getElementById("proj-qtd-instalador").value = "0";
+        document.getElementById("proj-qtd-pedreiro").value = "0";
+        document.getElementById("proj-qtd-ajudante").value = "0";
+
+        calcularRentabilidade();
+        mudarAbaVenda("dados");
+        document.getElementById("titulo-modal-projeto").innerText =
+          "Cadastrar Venda";
+        document.getElementById("modal-projeto").classList.remove("hidden");
+        lucide.createIcons();
+      };
+
+      // Função para calcular o frete automaticamente se o Renan digitar os KM
+      window.calcularFretePorKm = function () {
+        const km = parseFloat(document.getElementById("proj-km").value) || 0;
+        if (km > 0) {
+          const custoPadraoKM = 1.5; // Exemplo: R$ 1,50 por KM percorrido
+          const custoTotal = km * custoPadraoKM;
+          document.getElementById("proj-frete-estimado").value =
+            custoTotal.toFixed(2);
+        } else {
+          document.getElementById("proj-frete-estimado").value = "";
+        }
+        calcularRentabilidade();
+      };
+
+      // 3. O Motor Matemático: Calcula Diárias, Impostos, Taxas e Lucro Líquido Real
+      function calcularRentabilidade() {
+        if (!parametrosProjetos) return;
+
+        const total =
+          parseFloat(document.getElementById("proj-total").value) || 0;
+        const kit = parseFloat(document.getElementById("proj-kit").value) || 0;
+        const entrada =
+          parseFloat(document.getElementById("proj-entrada").value) || 0;
+
+        const vlrDiariaEle =
+          diariasHistoricasAtivas &&
+          diariasHistoricasAtivas.diariaEle !== undefined
+            ? diariasHistoricasAtivas.diariaEle
+            : parametrosProjetos.diariaEletricista || 0;
+        const vlrDiariaIns =
+          diariasHistoricasAtivas &&
+          diariasHistoricasAtivas.diariaIns !== undefined
+            ? diariasHistoricasAtivas.diariaIns
+            : parametrosProjetos.diariaInstalador || 0;
+        const vlrDiariaPed =
+          diariasHistoricasAtivas &&
+          diariasHistoricasAtivas.diariaPed !== undefined
+            ? diariasHistoricasAtivas.diariaPed
+            : parametrosProjetos.diariaPedreiro || 0;
+        const vlrDiariaAju =
+          diariasHistoricasAtivas &&
+          diariasHistoricasAtivas.diariaAju !== undefined
+            ? diariasHistoricasAtivas.diariaAju
+            : parametrosProjetos.diariaAjudante || 0;
+
+        document.getElementById("label-diaria-ele").innerText =
+          `Diária: R$ ${vlrDiariaEle.toFixed(2)}`;
+        document.getElementById("label-diaria-ins").innerText =
+          `Diária: R$ ${vlrDiariaIns.toFixed(2)}`;
+        document.getElementById("label-diaria-ped").innerText =
+          `Diária: R$ ${vlrDiariaPed.toFixed(2)}`;
+        document.getElementById("label-diaria-aju").innerText =
+          `Diária: R$ ${vlrDiariaAju.toFixed(2)}`;
+
+        const engenharia =
+          parseFloat(document.getElementById("proj-engenharia").value) || 0;
+        const diasObra =
+          parseFloat(document.getElementById("proj-dias-obra").value) || 0;
+        const qtdEle =
+          parseFloat(document.getElementById("proj-qtd-eletricista").value) ||
+          0;
+        const qtdIns =
+          parseFloat(document.getElementById("proj-qtd-instalador").value) || 0;
+        const qtdPed =
+          parseFloat(document.getElementById("proj-qtd-pedreiro").value) || 0;
+        const qtdAju =
+          parseFloat(document.getElementById("proj-qtd-ajudante").value) || 0;
+
+        const somaDiariaEquipe =
+          qtdEle * vlrDiariaEle +
+          qtdIns * vlrDiariaIns +
+          qtdPed * vlrDiariaPed +
+          qtdAju * vlrDiariaAju;
+
+        const custoTotalEle = qtdEle * vlrDiariaEle * diasObra;
+        const custoTotalIns = qtdIns * vlrDiariaIns * diasObra;
+        const custoTotalPed = qtdPed * vlrDiariaPed * diasObra;
+        const custoTotalAju = qtdAju * vlrDiariaAju * diasObra;
+        const maoDeObraTotal = somaDiariaEquipe * diasObra;
+
+        document.getElementById("sub-mo-ele").innerText =
+          `Total: R$ ${custoTotalEle.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
+        document.getElementById("sub-mo-ins").innerText =
+          `Total: R$ ${custoTotalIns.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
+        document.getElementById("sub-mo-ped").innerText =
+          `Total: R$ ${custoTotalPed.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
+        document.getElementById("sub-mo-aju").innerText =
+          `Total: R$ ${custoTotalAju.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
+        document.getElementById("mo-custo-dia-display").innerText =
+          `R$ ${somaDiariaEquipe.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} / dia`;
+        document.getElementById("mo-custo-total-display").innerText =
+          `R$ ${maoDeObraTotal.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
+
+        // Materiais e Frete (Lê diretamente o que está na tela)
+        const materiais =
+          parseFloat(document.getElementById("proj-materiais").value) || 0;
+        const frete =
+          parseFloat(document.getElementById("proj-frete-estimado").value) || 0;
+        const materiaisTotais = materiais + frete;
+
+        // =========================================================================
+        // CORREÇÃO DO BUG PERCENTUAL: Converte números inteiros (6) em dízimas (0.06)
+        // =========================================================================
+        const formatarTaxa = (valor) => (valor > 1 ? valor / 100 : valor || 0);
+
+        const aplicarComissao =
+          document.getElementById("check-comissao").checked;
+        const opcaoMaquininha =
+          document.getElementById("select-maquininha").value;
+
+        const impostos = total * formatarTaxa(parametrosProjetos.imposto);
+        document.getElementById("proj-impostos").value =
+          "R$ " + impostos.toFixed(2);
+
+        const comissao = aplicarComissao
+          ? total * formatarTaxa(parametrosProjetos.comissao)
+          : 0;
+        document.getElementById("proj-comissao").value =
+          "R$ " + comissao.toFixed(2);
+
+        let maquininha = 0;
+        if (opcaoMaquininha === "6x")
+          maquininha = total * formatarTaxa(parametrosProjetos.taxaCartao6x);
+        else if (opcaoMaquininha === "12x")
+          maquininha = total * formatarTaxa(parametrosProjetos.taxaCartao12x);
+        else if (opcaoMaquininha === "18x")
+          maquininha = total * formatarTaxa(parametrosProjetos.taxaCartao18x);
+        else if (opcaoMaquininha === "21x")
+          maquininha = total * formatarTaxa(parametrosProjetos.taxaCartao21x);
+        document.getElementById("proj-maquininha-valor").value =
+          "R$ " + maquininha.toFixed(2);
+
+        // Saldo Líquido Real
+        const liquido =
+          total -
+          kit -
+          engenharia -
+          maoDeObraTotal -
+          materiaisTotais -
+          impostos -
+          comissao -
+          maquininha;
+
+        const campoLiquido = document.getElementById("proj-liquido");
+        if (campoLiquido) {
+          campoLiquido.value =
+            "R$ " +
+            liquido.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+          if (liquido < 0)
+            campoLiquido.classList.replace("text-emerald-700", "text-red-600");
+          else
+            campoLiquido.classList.replace("text-red-600", "text-emerald-700");
+        }
+
+        let margemPercentual = 0;
+        if (total > 0) margemPercentual = (liquido / total) * 100;
+
+        const badgeMargem = document.getElementById("proj-margem-badge");
+        if (badgeMargem) {
+          badgeMargem.innerText = margemPercentual.toFixed(1) + "%";
+          if (liquido < 0)
+            badgeMargem.className =
+              "bg-red-100 text-red-800 px-2 py-0.5 rounded text-xs font-bold";
+          else if (margemPercentual < 15)
+            badgeMargem.className =
+              "bg-amber-100 text-amber-800 px-2 py-0.5 rounded text-xs font-bold";
+          else
+            badgeMargem.className =
+              "bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded text-xs font-bold";
+        }
+
+        const residual = total - entrada;
+        document.getElementById("proj-residual").value =
+          "R$ " +
+          residual.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+      }
+
+      // 4. Salva ou Atualiza o Projeto na Planilha
+      window.salvarNovoProjeto = function () {
+        const clienteDigitado = document
+          .getElementById("proj-cliente")
+          .value.trim()
+          .toUpperCase();
+
+        if (clienteDigitado !== "") {
+          const clienteExiste = clientesGlobais.some((c) => {
+            const nomeLimpo = String(c.nome || "")
+              .trim()
+              .toUpperCase();
+            const cpfLimpo = String(c.cpf || "")
+              .trim()
+              .toUpperCase();
+            const textoCompleto = cpfLimpo
+              ? `${nomeLimpo} - ${cpfLimpo}`
+              : nomeLimpo;
+            return (
+              textoCompleto === clienteDigitado || nomeLimpo === clienteDigitado
+            );
+          });
+
+          if (!clienteExiste) {
+            mostrarToast(
+              "Atenção: Este cliente não está cadastrado ou o formato foi alterado.",
+              "erro",
+            );
+            return;
+          }
+        }
+
+        const vlrDiariaEle =
+          diariasHistoricasAtivas &&
+          diariasHistoricasAtivas.diariaEle !== undefined
+            ? diariasHistoricasAtivas.diariaEle
+            : (parametrosProjetos && parametrosProjetos.diariaEletricista) || 0;
+        const vlrDiariaIns =
+          diariasHistoricasAtivas &&
+          diariasHistoricasAtivas.diariaIns !== undefined
+            ? diariasHistoricasAtivas.diariaIns
+            : (parametrosProjetos && parametrosProjetos.diariaInstalador) || 0;
+        const vlrDiariaPed =
+          diariasHistoricasAtivas &&
+          diariasHistoricasAtivas.diariaPed !== undefined
+            ? diariasHistoricasAtivas.diariaPed
+            : (parametrosProjetos && parametrosProjetos.diariaPedreiro) || 0;
+        const vlrDiariaAju =
+          diariasHistoricasAtivas &&
+          diariasHistoricasAtivas.diariaAju !== undefined
+            ? diariasHistoricasAtivas.diariaAju
+            : (parametrosProjetos && parametrosProjetos.diariaAjudante) || 0;
+
+        const engenharia =
+          parseFloat(document.getElementById("proj-engenharia").value) || 0;
+        const diasObra =
+          parseFloat(document.getElementById("proj-dias-obra").value) || 0;
+        const qtdEle =
+          parseFloat(document.getElementById("proj-qtd-eletricista").value) ||
+          0;
+        const qtdIns =
+          parseFloat(document.getElementById("proj-qtd-instalador").value) || 0;
+        const qtdPed =
+          parseFloat(document.getElementById("proj-qtd-pedreiro").value) || 0;
+        const qtdAju =
+          parseFloat(document.getElementById("proj-qtd-ajudante").value) || 0;
+        // ------------------
+        // 1. Extrair os KM da tela
+        const kmObra =
+          parseFloat(document.getElementById("proj-km").value) || 0;
+        // NOVO: Extrair o valor do Frete da tela antes de tentar guardar
+        const freteObra =
+          parseFloat(document.getElementById("proj-frete-estimado").value) || 0;
+        // Lê os dados de Placas e Metragem
+        const qtdPlacas =
+          parseFloat(document.getElementById("proj-qtd-placas")?.value) || 0;
+        // -------------------
+        const tamPlaca =
+          parseFloat(document.getElementById("proj-tam-placa")?.value) || 2.6;
+
+        const areaTotalM2 = parseFloat((qtdPlacas * tamPlaca).toFixed(2));
+        const eletricistaValor = qtdEle * vlrDiariaEle * diasObra;
+        const instaladorValor = qtdIns * vlrDiariaIns * diasObra;
+        const pedreiroValor = qtdPed * vlrDiariaPed * diasObra;
+        const ajudanteValor = qtdAju * vlrDiariaAju * diasObra;
+
+        const totalMaoDeObra =
+          eletricistaValor + instaladorValor + pedreiroValor + ajudanteValor;
+
+        // Salva Placas, Metragem, Equipe, Dias, Diárias Históricas e KM tudo junto na Coluna U!
+        const equipeJSONString = JSON.stringify({
+          qtdPlacas: qtdPlacas,
+          tamPlaca: tamPlaca,
+          areaTotalM2: areaTotalM2,
+          dias: diasObra,
+          qtdEle: qtdEle,
+          qtdIns: qtdIns,
+          qtdPed: qtdPed,
+          qtdAju: qtdAju,
+          diariaEle: vlrDiariaEle,
+          diariaIns: vlrDiariaIns,
+          diariaPed: vlrDiariaPed,
+          diariaAju: vlrDiariaAju,
+          km: kmObra, // <--- AQUI: O KM é guardado no servidor
+          frete: freteObra, // <--- AQUI: O valor em R$ fica congelado no tempo!
+        });
+
+        const linhasMateriaisDOM = document.querySelectorAll(".linha-material");
+        const arrayMateriaisUsados = [];
+        let totalMateriaisSalvar = 0; // Guardamos o total para a matemática
+
+        linhasMateriaisDOM.forEach((linha) => {
+          const desc = linha.querySelector(".mat-desc").value;
+          const qtd = parseFloat(linha.querySelector(".mat-qtd").value) || 0;
+          const valorTotalMat =
+            parseFloat(linha.querySelector(".mat-valor").value) || 0;
+
+          if (desc.trim() !== "") {
+            arrayMateriaisUsados.push({
+              descricao: desc,
+              quantidade: qtd,
+              valorTotal: valorTotalMat,
+            });
+            totalMateriaisSalvar += valorTotalMat; // Vai somando os materiais
+          }
+        });
+        const materiaisJSONString = JSON.stringify(arrayMateriaisUsados);
+
+        const totalCalc =
+          parseFloat(document.getElementById("proj-total").value) || 0;
+        const kitCalc =
+          parseFloat(document.getElementById("proj-kit").value) || 0;
+        const freteCalc = document.getElementById("proj-frete-estimado")
+          ? parseFloat(document.getElementById("proj-frete-estimado").value) ||
+            0
+          : 0;
+        const entradaCalc =
+          parseFloat(document.getElementById("proj-entrada").value) || 0;
+
+        // === CORREÇÃO: MATEMÁTICA PURA ANTES DE SALVAR (Esquece os formatos de tela) ===
+        const formatarTaxa = (valor) => (valor > 1 ? valor / 100 : valor || 0);
+
+        const impostosCalc =
+          totalCalc * formatarTaxa(parametrosProjetos.imposto);
+
+        const aplicarComissao =
+          document.getElementById("check-comissao").checked;
+        const comissaoCalc = aplicarComissao
+          ? totalCalc * formatarTaxa(parametrosProjetos.comissao)
+          : 0;
+
+        let maquininhaCalc = 0;
+        const opcaoMaquininha =
+          document.getElementById("select-maquininha").value;
+        if (opcaoMaquininha === "6x")
+          maquininhaCalc =
+            totalCalc * formatarTaxa(parametrosProjetos.taxaCartao6x);
+        else if (opcaoMaquininha === "12x")
+          maquininhaCalc =
+            totalCalc * formatarTaxa(parametrosProjetos.taxaCartao12x);
+        else if (opcaoMaquininha === "18x")
+          maquininhaCalc =
+            totalCalc * formatarTaxa(parametrosProjetos.taxaCartao18x);
+        else if (opcaoMaquininha === "21x")
+          maquininhaCalc =
+            totalCalc * formatarTaxa(parametrosProjetos.taxaCartao21x);
+
+        const outrosCustos = totalMateriaisSalvar + freteCalc;
+
+        const liquidoCalc =
+          totalCalc -
+          kitCalc -
+          engenharia -
+          totalMaoDeObra -
+          outrosCustos -
+          impostosCalc -
+          comissaoCalc -
+          maquininhaCalc;
+        const residualCalc = totalCalc - entradaCalc;
+
+        const obj = {
+          linha: document.getElementById("proj-linha").value,
+          data: document.getElementById("proj-data").value,
+          cliente: document.getElementById("proj-cliente").value,
+          total: totalCalc,
+          kit: kitCalc,
+          servico: totalCalc - kitCalc,
+          impostos: impostosCalc, // Envia número limpo
+          maoDeObra: totalMaoDeObra,
+          outros: outrosCustos,
+          comissao: comissaoCalc, // Envia número limpo
+          maquininha: maquininhaCalc, // Envia número limpo
+          liquido: liquidoCalc, // Envia número limpo
+          entrada: entradaCalc,
+          residual: residualCalc, // Envia número limpo
+          status: document.getElementById("proj-status")
+            ? document.getElementById("proj-status").value
+            : "AGUARDANDO KIT",
+          engenharia: engenharia,
+          eletricista: eletricistaValor,
+          instaladorDetalhe: instaladorValor,
+          pedreiro: pedreiroValor,
+          ajudante: ajudanteValor,
+          materiaisJson: materiaisJSONString,
+          equipeJson: equipeJSONString,
+        };
+
+        if (!obj.data || !obj.cliente || !obj.total) {
+          mostrarToast("Preencha Data, Cliente e Valor Total.", "erro");
+          return;
+        }
+
+        mostrarToast(
+          obj.linha ? "Atualizando projeto..." : "A salvar novo projeto...",
+          "info",
+        );
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              mostrarToast(
+                obj.linha
+                  ? "Projeto atualizado com sucesso!"
+                  : "Projeto gravado com sucesso!",
+              );
+              fecharModalProjeto();
+              carregarListaProjetos();
+              carregarCatalogoMateriais();
+            } else {
+              mostrarToast("Erro ao gravar: " + res.mensagem, "erro");
+            }
+          })
+          .salvarProjetoNoServidor(obj);
+      };
+
+      // 5. Carrega os dados do Projeto para Edição
+      window.editarProjeto = function (linha) {
+        const p = projetosGlobais.find((x) => x.linha === linha);
+        if (!p) return;
+
+        document.getElementById("proj-linha").value = p.linha;
+        document.getElementById("proj-data").value = p.dataISO;
+        document.getElementById("proj-cliente").value = p.cliente;
+        document.getElementById("proj-total").value = p.total;
+        document.getElementById("proj-kit").value = p.kit;
+        document.getElementById("proj-entrada").value = p.entrada;
+
+        if (document.getElementById("proj-status")) {
+          document.getElementById("proj-status").value = p.status;
+        }
+
+        if (document.getElementById("proj-impostos"))
+          document.getElementById("proj-impostos").value =
+            "R$ " + parseFloat(p.impostos || 0).toFixed(2);
+        if (document.getElementById("proj-comissao"))
+          document.getElementById("proj-comissao").value =
+            "R$ " + parseFloat(p.comissao || 0).toFixed(2);
+        if (document.getElementById("proj-maquininha-valor"))
+          document.getElementById("proj-maquininha-valor").value =
+            "R$ " + parseFloat(p.maquininha || 0).toFixed(2);
+
+        document.getElementById("check-comissao").checked =
+          parseFloat(p.comissao) > 0;
+        document.getElementById("select-maquininha").value =
+          parseFloat(p.maquininha) > 0 ? "12x" : "0";
+
+        const inputEng = document.getElementById("proj-engenharia");
+        inputEng.value =
+          p.engenharia > 0
+            ? p.engenharia
+            : (parametrosProjetos && parametrosProjetos.valorEngenharia) || 400;
+        inputEng.readOnly = perfilUsuarioAtual === "COLABORADOR";
+
+        // RESTAURAÇÃO DE PLACAS, METRAGEM, QUANTIDADES, DIAS E DIÁRIAS HISTÓRICAS
+        let eq = {};
+        try {
+          eq = JSON.parse(p.equipeJson || "{}");
+        } catch (e) {
+          /* O fallback já foi declarado no 'let eq' acima */
+        }
+
+        if (eq.diariaEle !== undefined) {
+          diariasHistoricasAtivas = {
+            diariaEle: eq.diariaEle,
+            diariaIns: eq.diariaIns,
+            diariaPed: eq.diariaPed,
+            diariaAju: eq.diariaAju,
+          };
+        } else {
+          diariasHistoricasAtivas = null;
+        }
+
+        if (document.getElementById("proj-qtd-placas"))
+          document.getElementById("proj-qtd-placas").value =
+            eq.qtdPlacas !== undefined ? eq.qtdPlacas : "";
+        if (document.getElementById("proj-tam-placa"))
+          document.getElementById("proj-tam-placa").value =
+            eq.tamPlaca !== undefined ? eq.tamPlaca : "2.60";
+        calcularMetragemPlacas();
+
+        // =========================================================
+        // AQUI: Restaura o KM e o Valor do Frete Congelado no Tempo
+        // =========================================================
+        if (document.getElementById("proj-km")) {
+          document.getElementById("proj-km").value =
+            eq.km !== undefined ? eq.km : "";
+        }
+
+        if (document.getElementById("proj-frete-estimado")) {
+          // Injeta o valor exato em R$ que custou na época da obra
+          document.getElementById("proj-frete-estimado").value =
+            eq.frete !== undefined ? eq.frete : "";
+        }
+        // NOTA: Retirámos a chamada 'window.calcularFretePorKm()' daqui propositadamente
+        // para não corromper o preço histórico com taxas futuras!
+
+        document.getElementById("proj-dias-obra").value =
+          eq.dias !== undefined ? eq.dias : 1;
+        document.getElementById("proj-qtd-eletricista").value =
+          eq.qtdEle !== undefined ? eq.qtdEle : 0;
+        document.getElementById("proj-qtd-instalador").value =
+          eq.qtdIns !== undefined ? eq.qtdIns : 0;
+        document.getElementById("proj-qtd-pedreiro").value =
+          eq.qtdPed !== undefined ? eq.qtdPed : 0;
+        document.getElementById("proj-qtd-ajudante").value =
+          eq.qtdAju !== undefined ? eq.qtdAju : 0;
+
+        // RESTAURAÇÃO DOS MATERIAIS DINÂMICOS
+        document.getElementById("lista-materiais-obra").innerHTML = "";
+
+        let matUsados; // 1. Apenas reserva o nome, sem gastar memória
+
+        try {
+          // 2. Tenta preencher com os dados da base de dados
+          matUsados = JSON.parse(p.materiaisJson);
+        } catch (e) {
+          // 3. Se falhar (ex: histórico antigo sem JSON), aí sim cria o array vazio
+          matUsados = [];
+        }
+
+        if (matUsados.length > 0) {
+          matUsados.forEach((m) =>
+            window.adicionarLinhaMaterial(
+              m.descricao,
+              m.quantidade,
+              m.valorTotal,
+            ),
+          );
+          window.calcularTotalMateriais();
+        } else {
+          window.adicionarLinhaMaterial();
+          calcularRentabilidade();
+        }
+
+        document.getElementById("proj-liquido").value =
+          typeof p.liquido === "number"
+            ? "R$ " +
+              p.liquido.toLocaleString("pt-BR", { minimumFractionDigits: 2 })
+            : p.liquido;
+        document.getElementById("proj-residual").value =
+          typeof p.residual === "number"
+            ? "R$ " +
+              p.residual.toLocaleString("pt-BR", { minimumFractionDigits: 2 })
+            : p.residual;
+
+        mudarAbaVenda("dados");
+        document.querySelector("#modal-projeto h3").innerText = "Editar Venda";
+        document.getElementById("modal-projeto").classList.remove("hidden");
+        lucide.createIcons();
+      };
+
+      // Função que faltava para destravar a tela!
+      window.fecharModalProjeto = function () {
+        document.getElementById("modal-projeto").classList.add("hidden");
+      };
+
+      function gerarRelatorioVendasEmAberto() {
+        const inicio = document.getElementById("data-inicio-aberto").value;
+        const fim = document.getElementById("data-fim-aberto").value;
+
+        if (!inicio || !fim) {
+          mostrarToast("Selecione a data inicial e final do período.", "erro");
+          return;
+        }
+        if (inicio > fim) {
+          mostrarToast(
+            "A data inicial não pode ser maior que a final.",
+            "erro",
+          );
+          return;
+        }
+
+        mostrarToast("Processando valores a receber...", "info");
+
+        google.script.run
+          .withSuccessHandler(function (resposta) {
+            if (resposta.sucesso) {
+              if (resposta.dados.length > 0) {
+                let fInicio = inicio.split("-").reverse().join("/");
+                let fFim = fim.split("-").reverse().join("/");
+                let periodo =
+                  fInicio === fFim ? fInicio : `${fInicio} a ${fFim}`;
+                montarEImprimirPDF(resposta.dados, periodo);
+              } else {
+                mostrarToast(
+                  "Nenhum valor a receber encontrado neste período.",
+                  "erro",
+                );
+              }
+            } else {
+              mostrarToast("Erro ao buscar dados do relatório.", "erro");
+            }
+          })
+          .obterDadosRelatorioVendasAbertas(inicio, fim);
+      }
+
+      function montarEImprimirPDF(dados, periodo) {
+        const janelaPdf = window.open("", "_blank");
+        const dataGeracao = new Date().toLocaleString("pt-BR");
+        let totalAberto = 0;
+
+        let htmlString = `
+                <html>
+                  <head>
+                    <title>Relatório de Valores a Receber</title>
+                    <style>
+                      body { font-family: Arial, sans-serif; padding: 20px; }
+                      .header { border-bottom: 2px solid #1e3a8a; padding-bottom: 10px; margin-bottom: 20px; }
+                      .data-geracao { font-size: 11px; color: #666; margin-top: -10px; margin-bottom: 15px; }
+                      table { width: 100%; border-collapse: collapse; }
+                      th { background: #1e3a8a; color: white; padding: 10px; text-align: left; font-size: 12px; }
+                      td { padding: 8px; border-bottom: 1px solid #eee; font-size: 11px; }
+                      .text-right { text-align: right; }
+                      .text-red { color: #dc2626; font-weight: bold; }
+                      .total-box { margin-top: 20px; text-align: right; font-size: 18px; font-weight: bold; color: #1e3a8a; }
+                    </style>
+                  </head>
+                  <body>
+                    <div class="header">
+                      <h1>Valores a Receber: ${periodo}</h1>
+                      <p>MAJB SISTEMAS - Resplendor Solar</p>
+                    </div>
+                    <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>ID Venda</th>
+                          <th>Cliente</th>
+                          <th>Data Venda</th>
+                          <th class="text-right">Valor Total</th>
+                          <th class="text-right">Valor a Receber</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                `;
+
+        dados.forEach((venda) => {
+          totalAberto += parseFloat(venda.saldoDevedor);
+          htmlString += `
+                  <tr>
+                    <td>${venda.idVenda}</td>
+                    <td style="text-transform: uppercase;">${venda.cliente}</td>
+                    <td>${venda.dataVenda}</td>
+                    <td class="text-right">R$ ${parseFloat(venda.valorTotal).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                    <td class="text-right text-red">R$ ${parseFloat(venda.saldoDevedor).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                  </tr>
+                `;
+        });
+
+        htmlString += `
+                      </tbody>
+                    </table>
+                    <div class="total-box">TOTAL A RECEBER: R$ ${totalAberto.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</div>
+                  </body>
+                </html>
+              `;
+
+        janelaPdf.document.write(htmlString);
+        janelaPdf.document.close();
+        setTimeout(() => {
+          janelaPdf.print();
+        }, 500);
+      }
+
+      function gerarRelatorioRecebidosMes() {
+        const inicio = document.getElementById("data-inicio-recebidos").value;
+        const fim = document.getElementById("data-fim-recebidos").value;
+
+        if (!inicio || !fim) {
+          mostrarToast("Selecione a data inicial e final do período.", "erro");
+          return;
+        }
+        if (inicio > fim) {
+          mostrarToast(
+            "A data inicial não pode ser maior que a final.",
+            "erro",
+          );
+          return;
+        }
+
+        mostrarToast("Processando recebimentos...", "info");
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            if (res.sucesso && res.dados.length > 0) {
+              montarEImprimirPDFRecebidos(res.dados, res.periodo);
+            } else {
+              mostrarToast(
+                "Nenhum recebimento encontrado para este período.",
+                "erro",
+              );
+            }
+          })
+          .obterDadosRelatorioRecebidosMes(inicio, fim);
+      }
+
+      function montarEImprimirPDFRecebidos(dados, periodo) {
+        const janela = window.open("", "_blank");
+        const dataGeracao = new Date().toLocaleString("pt-BR");
+        let totalGeral = 0;
+
+        let html = `
+                <html>
+                  <head>
+                    <style>
+                      body { font-family: Arial, sans-serif; padding: 20px; }
+                      .header { border-bottom: 2px solid #059669; padding-bottom: 10px; margin-bottom: 20px; }
+                      .data-geracao { font-size: 11px; color: #666; margin-top: -10px; margin-bottom: 15px; }
+                      table { width: 100%; border-collapse: collapse; }
+                      th { background: #059669; color: white; padding: 10px; text-align: left; font-size: 12px; }
+                      td { padding: 8px; border-bottom: 1px solid #eee; font-size: 11px; }
+                      .total-box { margin-top: 20px; text-align: right; font-size: 18px; font-weight: bold; color: #059669; }
+                    </style>
+                  </head>
+                  <body>
+                    <div class="header">
+                      <h1>Relatório de Recebidos: ${periodo}</h1>
+                      <p>MAJB SISTEMAS - Resplendor Solar</p>
+                    </div>
+                    <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Data Pgto</th>
+                          <th>Cliente</th>
+                          <th>ID Venda</th>
+                          <th>Parcela</th>
+                          <th style="text-align: right;">Valor Recebido</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                `;
+
+        dados.forEach((item) => {
+          totalGeral += parseFloat(item.valor);
+          html += `
+                  <tr>
+                    <td>${item.dataPgto}</td>
+                    <td style="text-transform: uppercase;">${item.cliente}</td>
+                    <td>${item.idVenda}</td>
+                    <td>${item.parcela}º</td>
+                    <td style="text-align: right;">R$ ${parseFloat(item.valor).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                  </tr>
+                `;
+        });
+
+        html += `
+                      </tbody>
+                    </table>
+                    <div class="total-box">TOTAL RECEBIDO: R$ ${totalGeral.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</div>
+                  </body>
+                </html>
+              `;
+
+        janela.document.write(html);
+        janela.document.close();
+        setTimeout(() => {
+          janela.print();
+        }, 500);
+      }
+
+      let parametrosProjetos = null;
+
+      function carregarParametrosProjetos() {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) parametrosProjetos = res;
+          })
+          .obterParametrosProjetos();
+      }
+
+      function aplicarPermissoes(perfil, permissoesJsonStr) {
+        perfilUsuarioAtual = perfil.toUpperCase();
+
+        // 1. Acesso absoluto para a Engenharia e Direção
+        if (
+          perfilUsuarioAtual === "ADMIN" ||
+          perfilUsuarioAtual === "ADMINISTRADOR" ||
+          perfilUsuarioAtual === "PROGRAMADOR"
+        ) {
+          window.permissoesGlobaisAtivas = "ALL";
+          document
+            .querySelectorAll("#menu-lateral button")
+            .forEach((btn) => btn.classList.remove("hidden"));
+          return;
+        }
+
+        // 2. Colaborador: Lê o pacote de acessos
+        let p = { telas: [], kanban: [], especiais: [] };
+        try {
+          if (permissoesJsonStr) p = JSON.parse(permissoesJsonStr);
+        } catch (e) {
+          /* Mantém permissões vazias se o JSON for inválido */
+        }
+
+        window.permissoesGlobaisAtivas = p;
+
+        // Esconde TODAS as rotas mapeáveis inicialmente
+        const telasSeguras = [
+          "dashboard",
+          "clientes",
+          "projetos",
+          "financeiro",
+          "pagamentos",
+          "estoque",
+          "relatorios",
+          "simulador",
+          "execucao",
+        ];
+        telasSeguras.forEach((tela) => {
+          const btn = document.querySelector(
+            `button[onclick="navegarPara('${tela}')"]`,
+          );
+          if (btn) btn.classList.add("hidden");
+        });
+
+        // Configurações e Usuários são SEMPRE bloqueados para Colaboradores
+        if (document.getElementById("btn-menu-usuario"))
+          document.getElementById("btn-menu-usuario").classList.add("hidden");
+        if (document.getElementById("btn-menu-parametros"))
+          document
+            .getElementById("btn-menu-parametros")
+            .classList.add("hidden");
+
+        // Oculta o Kanban por padrão
+        const btnTarefas = document.querySelector(
+          `button[onclick="navegarPara('tarefas')"]`,
+        );
+        if (btnTarefas) btnTarefas.classList.add("hidden");
+
+        // 3. Liberta apenas o que está marcado no JSON
+        if (p.telas) {
+          p.telas.forEach((telaPermitida) => {
+            const btn = document.querySelector(
+              `button[onclick="navegarPara('${telaPermitida}')"]`,
+            );
+            if (btn) btn.classList.remove("hidden");
+          });
+        }
+
+        // Se tiver pelo menos um quadro Kanban libertado, mostra o botão do Kanban
+        if (p.kanban && p.kanban.length > 0) {
+          if (btnTarefas) btnTarefas.classList.remove("hidden");
+        }
+      }
+
+      function fazerLogoff() {
+        // 1. Limpa a memória do navegador
+        sessionStorage.removeItem("usuarioAtivo");
+
+        // 2. Limpa os campos digitados na tela de login
+        document.getElementById("user-login").value = "";
+        document.getElementById("pass-login").value = "";
+
+        // 3. Esconde todas as telas e puxa a cortina do Login de volta
+        document
+          .querySelectorAll(".page-view")
+          .forEach((el) => el.classList.remove("active"));
+        document.getElementById("login-overlay").style.display = "flex";
+
+        mostrarToast("Você saiu do sistema.", "info");
+      }
+
+      function toggleMenu() {
+        const menu = document.getElementById("menu-lateral");
+        menu.classList.toggle("-translate-x-full");
+      }
+
+      // 1. Abre o modal e guarda a linha
+      function confirmarExclusaoProjeto(linha) {
+        document.getElementById("modal-projeto-linha").value = linha;
+        document
+          .getElementById("modal-exclusao-projeto")
+          .classList.remove("hidden");
+        lucide.createIcons(); // Recarrega o ícone de alerta
+      }
+
+      // 2. Fecha o modal se o utilizador cancelar
+      function fecharModalExclusaoProjeto() {
+        document
+          .getElementById("modal-exclusao-projeto")
+          .classList.add("hidden");
+      }
+
+      // 3. Executa a exclusão de verdade
+      function executarExclusaoProjetoModal() {
+        const linha = document.getElementById("modal-projeto-linha").value;
+
+        // Esconde o modal na hora
+        fecharModalExclusaoProjeto();
+        mostrarToast("A excluir venda...", "info");
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              mostrarToast("Venda excluída com sucesso!", "sucesso");
+              // Atualiza a tabela na tela
+              carregarListaProjetos();
+            } else {
+              mostrarToast("Erro ao excluir: " + res.mensagem, "erro");
+            }
+          })
+          .excluirProjetoBackend(linha);
+      }
+
+      function abrirModalRecuperarSenha() {
+        // Aproveita se o login já estiver digitado
+        document.getElementById("recuperar-login").value =
+          document.getElementById("user-login").value;
+        document
+          .getElementById("modal-recuperar-senha")
+          .classList.remove("hidden");
+        lucide.createIcons();
+      }
+
+      function fecharModalRecuperarSenha() {
+        document
+          .getElementById("modal-recuperar-senha")
+          .classList.add("hidden");
+      }
+
+      function enviarRecuperacaoSenha() {
+        const login = document.getElementById("recuperar-login").value.trim();
+        if (!login) {
+          mostrarToast("Digite seu Utilizador.", "erro");
+          return;
+        }
+
+        const btn = document.getElementById("btn-enviar-recuperacao");
+        btn.innerHTML = "A enviar...";
+        btn.disabled = true;
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.innerHTML = "Enviar E-mail";
+            btn.disabled = false;
+            if (res.sucesso) {
+              mostrarToast(res.mensagem, "sucesso");
+              fecharModalRecuperarSenha();
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .recuperarSenhaEmail(login);
+      }
+      /**
+       * ============================================================================
+       * NOVOS RELATÓRIOS DO RENAN
+       * ============================================================================
+       */
+
+      window.gerarRelatorioSaldoTotal = function () {
+        mostrarToast("Processando Saldo a Receber...", "info");
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso && res.dados.length > 0) {
+              imprimirRelatorioUniversal(
+                res.dados,
+                "Relatório Geral: Saldo a Receber",
+                "Saldo Devedor",
+              );
+            } else {
+              mostrarToast("Não há saldos pendentes no sistema.", "erro");
+            }
+          })
+          .obterRelatorioSaldoTotal();
+      };
+
+      window.gerarRelatorioVendasMesAtual = function () {
+        mostrarToast("Processando vendas do mês...", "info");
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso && res.dados.length > 0) {
+              imprimirRelatorioUniversal(
+                res.dados,
+                "Relatório: Vendas do Mês Atual",
+                "Valor do Contrato",
+              );
+            } else {
+              mostrarToast("Nenhuma venda registrada este mês.", "erro");
+            }
+          })
+          .obterRelatorioVendasMesAtual();
+      };
+
+      window.gerarRelatorioVendasPeriodo = function () {
+        const inicio = document.getElementById("data-inicio-vendas").value;
+        const fim = document.getElementById("data-fim-vendas").value;
+
+        if (!inicio || !fim) {
+          mostrarToast("Selecione a data inicial e final do período.", "erro");
+          return;
+        }
+        if (inicio > fim) {
+          mostrarToast(
+            "A data inicial não pode ser maior que a final.",
+            "erro",
+          );
+          return;
+        }
+
+        mostrarToast("Gerando relatório DRE de vendas...", "info");
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso && res.dados.length > 0) {
+              let fInicio = inicio.split("-").reverse().join("/");
+              let fFim = fim.split("-").reverse().join("/");
+              let periodo = fInicio === fFim ? fInicio : `${fInicio} a ${fFim}`;
+
+              // === AQUI: Chama o novo layout de DRE ===
+              imprimirRelatorioVendasDRE(res.dados, periodo);
+            } else {
+              mostrarToast("Nenhuma venda encontrada neste período.", "erro");
+            }
+          })
+          .obterDadosRelatorioVendasPeriodo(inicio, fim);
+      };
+
+      window.gerarRelatorioCliente = function () {
+        const nomeCliente = document
+          .getElementById("filtro-cliente-relatorio")
+          .value.trim();
+        if (!nomeCliente) {
+          mostrarToast("Por favor, digite ou selecione um cliente.", "erro");
+          return;
+        }
+
+        mostrarToast("Buscando histórico do cliente...", "info");
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res.sucesso) {
+              if (res.dados.length > 0) {
+                imprimirExtratoCliente(res.dados, nomeCliente);
+              } else {
+                mostrarToast(
+                  "Nenhum histórico financeiro encontrado para este cliente.",
+                  "erro",
+                );
+              }
+            } else {
+              mostrarToast("Erro: " + res.mensagem, "erro");
+            }
+          })
+          .withFailureHandler((err) => {
+            mostrarToast("Erro de comunicação: " + err.message, "erro");
+          })
+          .obterRelatorioPagamentosCliente(nomeCliente);
+      };
+
+      function imprimirExtratoCliente(dados, nomeCliente) {
+        const janelaPdf = window.open("", "_blank");
+        const dataGeracao = new Date().toLocaleString("pt-BR");
+
+        let totalPago = 0;
+        let totalPendente = 0;
+
+        let htmlString = `
+                  <html>
+                    <head>
+                      <title>Extrato do Cliente - ${nomeCliente}</title>
+                      <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        .header { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 20px; }
+                        .data-geracao { font-size: 11px; color: #666; margin-top: -10px; margin-bottom: 15px; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 20px;}
+                        th { background: #0f172a; color: white; padding: 10px; text-align: left; font-size: 12px; }
+                        td { padding: 8px; border-bottom: 1px solid #eee; font-size: 11px; }
+                        .text-right { text-align: right; }
+                        .text-center { text-align: center; }
+                        .status-pago { color: #059669; font-weight: bold; }
+                        .status-aberto { color: #dc2626; font-weight: bold; }
+                        .resumo-box { display: flex; justify-content: flex-end; gap: 20px; font-size: 14px; font-weight: bold; margin-top: 20px;}
+                        .resumo-item { padding: 10px 15px; border-radius: 8px; border: 1px solid #e2e8f0; }
+                        .bg-pago { background-color: #ecfdf5; color: #059669; border-color: #a7f3d0;}
+                        .bg-aberto { background-color: #fef2f2; color: #dc2626; border-color: #fecaca;}
+                      </style>
+                    </head>
+                    <body>
+                      <div class="header">
+                        <h1>Comprovante de Pagamentos / Extrato</h1>
+                        <h2>Cliente: <span style="text-transform: uppercase; color: #3b82f6;">${nomeCliente}</span></h2>
+                        <p>MAJB SISTEMAS - Resplendor Solar</p>
+                      </div>
+                      <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
+
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Venda</th>
+                            <th class="text-center">Parcela</th>
+                            <th class="text-center">Vencimento</th>
+                            <th class="text-center">Data Pgto</th>
+                            <th>Status</th>
+                            <th class="text-right">Valor</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                  `;
+
+        dados.forEach((item) => {
+          let isPago = item.status === "PAGO";
+          if (isPago) {
+            totalPago += item.valor;
+          } else {
+            totalPendente += item.valor;
+          }
+
+          let classeStatus = isPago ? "status-pago" : "status-aberto";
+
+          htmlString += `
+                    <tr>
+                      <td>${item.idVenda}</td>
+                      <td class="text-center">${item.parcela}º</td>
+                      <td class="text-center">${item.vencimento}</td>
+                      <td class="text-center">${item.pagamento}</td>
+                      <td class="${classeStatus}">${item.status}</td>
+                      <td class="text-right">R$ ${parseFloat(item.valor).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                    </tr>
+                  `;
+        });
+
+        htmlString += `
+                        </tbody>
+                      </table>
+
+                      <div class="resumo-box">
+                         <div class="resumo-item bg-aberto">Total Pendente: R$ ${totalPendente.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</div>
+                         <div class="resumo-item bg-pago">Total Pago: R$ ${totalPago.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</div>
+                      </div>
+                    </body>
+                  </html>
+                  `;
+
+        janelaPdf.document.write(htmlString);
+        janelaPdf.document.close();
+        setTimeout(() => {
+          janelaPdf.print();
+        }, 500);
+      }
+
+      // Gerador Universal de PDF para evitar repetição de código
+      function imprimirRelatorioUniversal(dados, titulo, nomeColunaValor) {
+        const janelaPdf = window.open("", "_blank");
+        const dataGeracao = new Date().toLocaleString("pt-BR");
+        let somaValores = 0;
+
+        let htmlString = `
+                <html>
+                  <head>
+                    <title>${titulo}</title>
+                    <style>
+                      body { font-family: Arial, sans-serif; padding: 20px; }
+                      .header { border-bottom: 2px solid #3b82f6; padding-bottom: 10px; margin-bottom: 20px; }
+                      .data-geracao { font-size: 11px; color: #666; margin-top: -10px; margin-bottom: 15px; }
+                      table { width: 100%; border-collapse: collapse; }
+                      th { background: #3b82f6; color: white; padding: 10px; text-align: left; font-size: 12px; }
+                      td { padding: 8px; border-bottom: 1px solid #eee; font-size: 11px; }
+                      .text-right { text-align: right; }
+                      .total-box { margin-top: 20px; text-align: right; font-size: 18px; font-weight: bold; color: #3b82f6; }
+                    </style>
+                  </head>
+                  <body>
+                    <div class="header">
+                      <h1>${titulo}</h1>
+                      <p>MAJB SISTEMAS - Resplendor Solar</p>
+                    </div>
+                    <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Data</th>
+                          <th>ID Venda</th>
+                          <th>Cliente</th>
+                          <th class="text-right">${nomeColunaValor}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                `;
+
+        dados.forEach((item) => {
+          somaValores += parseFloat(item.valor) || 0;
+          htmlString += `
+                  <tr>
+                    <td>${item.data}</td>
+                    <td>${item.idVenda}</td>
+                    <td style="text-transform: uppercase;">${item.cliente}</td>
+                    <td class="text-right">R$ ${parseFloat(item.valor).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
+                  </tr>
+                `;
+        });
+
+        htmlString += `
+                      </tbody>
+                    </table>
+                    <div class="total-box">TOTAL: R$ ${somaValores.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</div>
+                  </body>
+                </html>
+                `;
+
+        janelaPdf.document.write(htmlString);
+        janelaPdf.document.close();
+        setTimeout(() => {
+          janelaPdf.print();
+        }, 500);
+      }
+
+      function imprimirRelatorioVendasDRE(dados, periodo) {
+        const janelaPdf = window.open("", "_blank");
+        const dataGeracao = new Date().toLocaleString("pt-BR");
+
+        const fmt = (v) =>
+          parseFloat(v).toLocaleString("pt-BR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+
+        let tTotal = 0,
+          tKit = 0,
+          tMo = 0,
+          tMat = 0,
+          tFrete = 0,
+          tComissao = 0,
+          tImposto = 0,
+          tTaxa = 0,
+          tLiquido = 0;
+
+        let linhasHtml = "";
+        dados.forEach((item) => {
+          tTotal += item.total;
+          tKit += item.kit;
+          tMo += item.mo;
+          tMat += item.mat;
+          tFrete += item.frete;
+          tComissao += item.comissao;
+          tImposto += item.imposto;
+          tTaxa += item.taxa;
+          tLiquido += item.liquido;
+
+          // Encurta o nome do cliente para caber no formato Retrato (ex: RENAN ALAN - 133...)
+          let clienteCurto =
+            item.cliente.length > 20
+              ? item.cliente.substring(0, 20) + "..."
+              : item.cliente;
+
+          linhasHtml += `
+              <tr>
+                <td>${item.data}</td>
+                <td style="font-weight: 600;">${clienteCurto}</td>
+                <td class="text-right text-blue-700 font-bold">${fmt(item.total)}</td>
+                <td class="text-right text-red-600">-${fmt(item.kit)}</td>
+                <td class="text-right text-slate-500">-${fmt(item.mo)}</td>
+                <td class="text-right text-slate-500">-${fmt(item.mat)}</td>
+                <td class="text-right text-slate-500">-${fmt(item.frete)}</td>
+                <td class="text-right text-amber-600">-${fmt(item.comissao)}</td>
+                <td class="text-right text-amber-600">-${fmt(item.imposto)}</td>
+                <td class="text-right text-amber-600">-${fmt(item.taxa)}</td>
+                <td class="text-right font-black text-emerald-600">${fmt(item.liquido)}</td>
+              </tr>
+            `;
+        });
+
+        const margemGlobal =
+          tTotal > 0 ? ((tLiquido / tTotal) * 100).toFixed(1) : "0.0";
+
+        let htmlString = `
+            <!DOCTYPE html>
+            <html>
+              <head>
+                <title>DRE Mensal de Vendas</title>
+                <style>
+                  /* O SEGREDO PARA FORÇAR O RETRATO FICA AQUI (Força a largura para 190mm) */
+                  @media print {
+                    @page { size: A4 portrait !important; margin: 10mm; }
+                    body { width: 190mm; margin: 0 auto; }
+                  }
+                  @page { size: A4 portrait; margin: 10mm; }
+
+                  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8px; color: #334155; }
+                  .header { border-bottom: 2px solid #2563eb; padding-bottom: 10px; margin-bottom: 15px; }
+                  h1 { font-size: 16px; color: #1e3a8a; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;}
+                  .data-geracao { font-size: 8px; color: #64748b; margin-top: 2px; }
+                  table { width: 100%; border-collapse: collapse; margin-bottom: 20px; table-layout: fixed;}
+
+                  th:nth-child(1) { width: 7%; }  /* Data */
+                  th:nth-child(2) { width: 18%; } /* Cliente */
+                  th:nth-child(3) { width: 9%; }  /* Contrato */
+                  th:nth-child(4) { width: 9%; }  /* Kit */
+                  th:nth-child(5) { width: 7%; }  /* M.O */
+                  th:nth-child(6) { width: 7%; }  /* Mat */
+                  th:nth-child(7) { width: 7%; }  /* Frete */
+                  th:nth-child(8) { width: 8%; }  /* Comis */
+                  th:nth-child(9) { width: 8%; }  /* Imp */
+                  th:nth-child(10) { width: 8%; } /* Taxa */
+                  th:nth-child(11) { width: 12%;} /* Liquido */
+
+                  th { background: #f1f5f9; color: #0f172a; padding: 6px 2px; text-align: left; font-size: 7.5px; border-bottom: 1px solid #cbd5e1; }
+                  td { padding: 6px 2px; border-bottom: 1px solid #f8fafc; overflow: hidden; white-space: nowrap;}
+
+                  .text-right { text-align: right; }
+                  .font-bold { font-weight: bold; }
+                  .font-black { font-weight: 900; }
+                  .text-blue-700 { color: #1d4ed8; }
+                  .text-emerald-600 { color: #059669; }
+                  .text-red-600 { color: #dc2626; }
+                  .text-amber-600 { color: #d97706; }
+                  .text-slate-500 { color: #64748b; }
+
+                  .resumo-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; page-break-inside: avoid; margin-top: 10px;}
+                  .resumo-title { font-size: 11px; font-weight: bold; color: #0f172a; margin-bottom: 10px; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px;}
+                  .resumo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+                  .r-item { display: flex; flex-direction: column; }
+                  .r-label { font-size: 8px; color: #64748b; text-transform: uppercase; font-weight: bold;}
+                  .r-valor { font-size: 12px; font-weight: bold; color: #0f172a; }
+                  .highlight { background: #ecfdf5; border-color: #a7f3d0; padding: 10px; border-radius: 6px; grid-column: span 4; display: flex; flex-direction: row !important; justify-content: space-between; align-items: center;}
+                  .highlight .r-valor { color: #059669; font-size: 16px; font-weight: 900;}
+                  .badge { background: #059669; color: white; padding: 2px 6px; border-radius: 10px; font-size: 9px; font-weight: normal; margin-left: 5px;}
+                </style>
+              </head>
+              <body>
+                <div class="header">
+                  <h1>Demonstrativo Mensal de Vendas (DRE)</h1>
+                  <p style="margin: 3px 0; font-size: 10px; font-weight: bold; color: #334155;">Período: ${periodo} | MAJB SISTEMAS - Resplendor Solar</p>
+                  <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>DATA</th>
+                      <th>CLIENTE</th>
+                      <th class="text-right">CONTRATO</th>
+                      <th class="text-right">KIT</th>
+                      <th class="text-right">M.O+ENG</th>
+                      <th class="text-right">MAT.</th>
+                      <th class="text-right">FRETE</th>
+                      <th class="text-right">COMIS.</th>
+                      <th class="text-right">IMP.</th>
+                      <th class="text-right">TX.CART</th>
+                      <th class="text-right">LÍQUIDO (R$)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${linhasHtml}
+                  </tbody>
+                </table>
+
+                <div class="resumo-card">
+                  <div class="resumo-title">Consolidado do Período</div>
+                  <div class="resumo-grid">
+                    <div class="r-item"><span class="r-label">Faturamento Total</span><span class="r-valor text-blue-700">R$ ${fmt(tTotal)}</span></div>
+                    <div class="r-item"><span class="r-label">Custo de Kits</span><span class="r-valor text-red-600">R$ ${fmt(tKit)}</span></div>
+                    <div class="r-item"><span class="r-label">Mão de Obra + Eng.</span><span class="r-valor">R$ ${fmt(tMo)}</span></div>
+                    <div class="r-item"><span class="r-label">Materiais + Frete</span><span class="r-valor">R$ ${fmt(tMat + tFrete)}</span></div>
+
+                    <div class="r-item" style="grid-column: span 2;"><span class="r-label">Impostos S/ Venda</span><span class="r-valor text-amber-600">R$ ${fmt(tImposto)}</span></div>
+                    <div class="r-item" style="grid-column: span 2;"><span class="r-label">Comissões e Taxas Cartão</span><span class="r-valor text-amber-600">R$ ${fmt(tComissao + tTaxa)}</span></div>
+
+                    <div class="r-item highlight">
+                      <span class="r-label" style="font-size: 11px; color: #065f46;">LUCRO LÍQUIDO CONSOLIDADO DO MÊS</span>
+                      <span class="r-valor text-emerald-600">R$ ${fmt(tLiquido)} <span class="badge">${margemGlobal}% Margem Global</span></span>
+                    </div>
+                  </div>
+                </div>
+              </body>
+            </html>
+          `;
+        janelaPdf.document.write(htmlString);
+        janelaPdf.document.close();
+        setTimeout(() => {
+          janelaPdf.print();
+        }, 800);
+      }
+      // ==========================================
+      // MOTOR DE PERMISSÕES GRANULARES (RBAC)
+      // ==========================================
+
+      window.permissoesGlobaisAtivas = null;
+
+      window.temPermissaoEspecial = function (acao) {
+        if (window.permissoesGlobaisAtivas === "ALL") return true;
+        if (
+          window.permissoesGlobaisAtivas &&
+          Array.isArray(window.permissoesGlobaisAtivas.especiais)
+        ) {
+          return window.permissoesGlobaisAtivas.especiais.includes(acao);
+        }
+        return false;
+      };
+
+      window.abrirModalPermissoes = function (login, nome) {
+        document.getElementById("perm-login").value = login;
+        document.getElementById("perm-nome-display").innerText =
+          "Colaborador: " + nome;
+
+        // Limpa todas as checkboxes
+        document
+          .querySelectorAll("#modal-permissoes input[type='checkbox']")
+          .forEach((chk) => (chk.checked = false));
+
+        // Busca o utilizador e o seu JSON na memória
+        const u = listaUsuariosGlobais.find((user) => user.login === login);
+        if (u && u.permissoesJson) {
+          try {
+            const p = JSON.parse(u.permissoesJson);
+
+            // 1. Telas
+            if (p.telas) {
+              if (p.telas.includes("dashboard"))
+                document.getElementById("chk-tela-dashboard").checked = true;
+              if (p.telas.includes("clientes"))
+                document.getElementById("chk-tela-clientes").checked = true;
+              if (p.telas.includes("projetos"))
+                document.getElementById("chk-tela-vendas").checked = true;
+              if (p.telas.includes("financeiro"))
+                document.getElementById("chk-tela-financeiro").checked = true;
+              if (p.telas.includes("pagamentos"))
+                document.getElementById("chk-tela-pagamentos").checked = true;
+              if (p.telas.includes("estoque"))
+                document.getElementById("chk-tela-estoque").checked = true;
+              if (p.telas.includes("relatorios"))
+                document.getElementById("chk-tela-relatorios").checked = true;
+              if (p.telas.includes("simulador"))
+                document.getElementById("chk-tela-simulador").checked = true;
+              if (p.telas.includes("execucao"))
+                document.getElementById("chk-tela-execucao").checked = true;
+            }
+            // 2. Kanban
+            if (p.kanban) {
+              if (p.kanban.includes("comercial"))
+                document.getElementById("chk-kanban-comercial").checked = true;
+              if (p.kanban.includes("obras"))
+                document.getElementById("chk-kanban-obras").checked = true;
+            }
+            // 3. Especiais
+            if (p.especiais) {
+              if (p.especiais.includes("editar"))
+                document.getElementById("chk-esp-editar").checked = true;
+              if (p.especiais.includes("excluir"))
+                document.getElementById("chk-esp-excluir").checked = true;
+              if (p.especiais.includes("lucro"))
+                document.getElementById("chk-esp-ver-lucro").checked = true;
+            }
+          } catch (e) {
+            /* JSON vazio ou inválido, mantém checkboxes desmarcadas */
+          }
+        }
+
+        document.getElementById("modal-permissoes").classList.remove("hidden");
+        lucide.createIcons();
+      };
+
+      window.fecharModalPermissoes = function () {
+        document.getElementById("modal-permissoes").classList.add("hidden");
+      };
+
+      window.salvarPermissoesAtuais = function () {
+        const login = document.getElementById("perm-login").value;
+        const obj = { telas: [], kanban: [], especiais: [] };
+
+        if (document.getElementById("chk-tela-dashboard").checked)
+          obj.telas.push("dashboard");
+        if (document.getElementById("chk-tela-clientes").checked)
+          obj.telas.push("clientes");
+        if (document.getElementById("chk-tela-vendas").checked)
+          obj.telas.push("projetos");
+        if (document.getElementById("chk-tela-financeiro").checked)
+          obj.telas.push("financeiro");
+        if (document.getElementById("chk-tela-pagamentos").checked)
+          obj.telas.push("pagamentos");
+        if (document.getElementById("chk-tela-estoque").checked)
+          obj.telas.push("estoque");
+        if (document.getElementById("chk-tela-relatorios").checked)
+          obj.telas.push("relatorios");
+
+        if (document.getElementById("chk-kanban-comercial").checked)
+          obj.kanban.push("comercial");
+        if (document.getElementById("chk-kanban-obras").checked)
+          obj.kanban.push("obras");
+
+        if (document.getElementById("chk-esp-editar").checked)
+          obj.especiais.push("editar");
+        if (document.getElementById("chk-esp-excluir").checked)
+          obj.especiais.push("excluir");
+        if (document.getElementById("chk-esp-ver-lucro").checked)
+          obj.especiais.push("lucro");
+        if (document.getElementById("chk-tela-simulador").checked)
+          obj.telas.push("simulador");
+        if (document.getElementById("chk-tela-execucao").checked)
+          obj.telas.push("execucao");
+
+        const btnSalvar = document.getElementById("btn-salvar-permissoes");
+        btnSalvar.innerHTML = "A processar...";
+        btnSalvar.disabled = true;
+
+        mostrarToast("A guardar acessos no servidor...", "info");
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            btnSalvar.innerHTML =
+              '<i data-lucide="save" class="w-4 h-4"></i> Guardar Acessos';
+            btnSalvar.disabled = false;
+            lucide.createIcons();
+
+            if (res.sucesso) {
+              mostrarToast(res.mensagem, "sucesso");
+              fecharModalPermissoes();
+              carregarListaUsuarios();
+            } else {
+              mostrarToast(res.mensagem, "erro");
+            }
+          })
+          .salvarPermissoesUsuario(login, obj);
+      };
+    </script>
+  </body>
+</html>
+<!-- 26.11.25 2046 tela para Lançamento dos materiais -->

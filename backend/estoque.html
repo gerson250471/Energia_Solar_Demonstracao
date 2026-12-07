@@ -1,0 +1,348 @@
+<section id="view-estoque" class="page-view">
+  <div
+    class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+  >
+    <div>
+      <h2 class="text-2xl font-bold text-slate-800">
+        Catálogo & Estoque de Materiais
+      </h2>
+      <p class="text-slate-500 text-sm">
+        Gerencie os preços de custo unitário, saldos e lance as compras de
+        materiais.
+      </p>
+    </div>
+    <button
+      onclick="abrirModalCompraEstoque()"
+      class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-bold shadow-md transition-all flex items-center gap-2 shrink-0"
+    >
+      <i data-lucide="shopping-cart" class="w-5 h-5"></i> Lançar Compra
+      (Entrada)
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Formulário de Cadastro / Atualização de Item -->
+    <div class="finance-card lg:col-span-1 h-fit">
+      <h3
+        class="text-lg font-bold text-slate-800 mb-4 border-b pb-2 flex items-center gap-2"
+        id="titulo-form-estoque"
+      >
+        <i data-lucide="package-plus" class="w-5 h-5 text-blue-600"></i>
+        Cadastrar / Atualizar Item
+      </h3>
+
+      <input type="hidden" id="est-id" />
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+            >Descrição do Material</label
+          >
+          <input
+            type="text"
+            id="est-descricao"
+            class="input-field uppercase font-semibold"
+            placeholder="Ex: CABO SOLAR 4MM PRETO (METRO)"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+              >Unidade</label
+            >
+            <select id="est-unidade" class="input-field bg-white font-semibold">
+              <option value="METRO">METRO</option>
+              <option value="UNID">UNIDADE</option>
+              <option value="PAR">PAR</option>
+              <option value="KIT">KIT</option>
+              <option value="CAIXA">CAIXA</option>
+              <option value="ROLO">ROLO</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-blue-700 uppercase mb-1"
+              >Custo Unitário (R$)</label
+            >
+            <input
+              type="number"
+              step="0.01"
+              id="est-valor"
+              class="input-field font-bold text-blue-700 border-blue-200 bg-blue-50/30"
+              placeholder="0.00"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+          <div>
+            <label
+              id="label-est-qtd"
+              class="block text-xs font-bold text-emerald-700 uppercase mb-1"
+            >
+              Saldo em Estoque
+            </label>
+            <input
+              type="number"
+              step="0.01"
+              id="est-qtd"
+              class="input-field font-bold text-center text-emerald-800 bg-emerald-50/40 border-emerald-200"
+              placeholder="0"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+              >Estoque Mínimo</label
+            >
+            <input
+              type="number"
+              id="est-minimo"
+              class="input-field text-center"
+              placeholder="10"
+              value="5"
+            />
+          </div>
+        </div>
+
+        <div
+          id="box-somar-compra"
+          class="hidden bg-amber-50 p-3 rounded-lg border border-amber-200"
+        >
+          <label
+            class="flex items-center gap-2 text-xs font-bold text-amber-900 cursor-pointer"
+          >
+            <input
+              type="checkbox"
+              id="est-somar-entrada"
+              class="w-4 h-4 text-amber-600 rounded"
+              onchange="alternarLabelSomaEstoque()"
+            />
+            <span>Somar quantidade como nova Compra (Entrada)</span>
+          </label>
+        </div>
+
+        <div class="pt-2 flex flex-col gap-2">
+          <button
+            onclick="salvarItemEstoque()"
+            id="btn-salvar-estoque"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow-md transition-all flex items-center justify-center gap-2"
+          >
+            <i data-lucide="save" class="w-4 h-4"></i> Salvar Material
+          </button>
+          <button
+            onclick="limparFormularioEstoque()"
+            id="btn-cancelar-estoque"
+            class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-2.5 rounded-lg transition-all text-xs hidden"
+          >
+            Cancelar Edição / Novo Item
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela de Materiais -->
+    <div class="finance-card lg:col-span-2">
+      <div
+        class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4 pb-3 border-b"
+      >
+        <div class="relative w-full sm:w-72">
+          <i
+            data-lucide="search"
+            class="w-4 h-4 text-slate-400 absolute left-3 top-3"
+          ></i>
+          <input
+            type="text"
+            id="filtro-estoque"
+            onkeyup="renderizarTabelaEstoque()"
+            class="input-field pl-9 py-2 text-sm"
+            placeholder="Buscar material ou código..."
+          />
+        </div>
+        <button
+          onclick="carregarCatalogoMateriais()"
+          class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1"
+        >
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Atualizar Lista
+        </button>
+      </div>
+
+      <div class="overflow-x-auto max-h-[55vh]">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr
+              class="border-b text-[11px] font-bold text-slate-400 uppercase bg-slate-50"
+            >
+              <th class="p-3">Código</th>
+              <th class="p-3">Material</th>
+              <th class="p-3 text-right">Custo Unit.</th>
+              <th class="p-3 text-center">Saldo Atual</th>
+              <th class="p-3 text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-estoque-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Histórico de Compras Realizadas -->
+  <div class="finance-card mt-6">
+    <div class="flex justify-between items-center mb-4 border-b pb-2">
+      <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+        <i data-lucide="history" class="w-5 h-5 text-emerald-600"></i>
+        Histórico Recente de Compras (Entradas de Material)
+      </h3>
+    </div>
+    <div class="overflow-x-auto max-h-60">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr
+            class="border-b text-[10px] font-bold text-slate-400 uppercase bg-slate-50"
+          >
+            <th class="p-2.5">Data</th>
+            <th class="p-2.5">Cód. Compra</th>
+            <th class="p-2.5">Fornecedor / NF</th>
+            <th class="p-2.5">Material Comprado</th>
+            <th class="p-2.5 text-center">Qtd. Entrada</th>
+            <th class="p-2.5 text-right">Custo Unit.</th>
+            <th class="p-2.5 text-right">Total Pago</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-historico-compras-body">
+          <tr>
+            <td colspan="7" class="p-4 text-center text-xs text-slate-400">
+              Nenhuma compra registada ainda.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL DE LANÇAMENTO DE COMPRA (ENTRADA DE ESTOQUE) -->
+<div
+  id="modal-compra-estoque"
+  class="fixed inset-0 bg-slate-900/80 hidden z-[10002] flex items-center justify-center backdrop-blur-sm p-4"
+>
+  <div
+    class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]"
+  >
+    <div class="flex justify-between items-center mb-4 border-b pb-3 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div
+          class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"
+        >
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-800">
+            Lançar Compra de Materiais (Entrada)
+          </h3>
+          <p class="text-xs text-slate-500">
+            Os itens abaixo terão o saldo somado automaticamente ao estoque e o
+            custo unitário atualizado.
+          </p>
+        </div>
+      </div>
+      <button
+        onclick="fecharModalCompraEstoque()"
+        class="text-slate-400 hover:text-red-500 transition-colors"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="overflow-y-auto flex-1 pr-1 space-y-4">
+      <div
+        class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200"
+      >
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">
+            Data da Compra
+          </label>
+          <input
+            type="date"
+            id="cmp-data"
+            class="input-field bg-white font-semibold"
+          />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">
+            Fornecedor / Nº da Nota ou Observação
+          </label>
+          <input
+            type="text"
+            id="cmp-fornecedor"
+            class="input-field bg-white uppercase font-semibold"
+            placeholder="Ex: DISTRIBUIDORA SOLAR / NF 4580"
+          />
+        </div>
+      </div>
+
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <h4 class="text-xs font-bold text-slate-600 uppercase">
+            Itens Comprados na Nota
+          </h4>
+          <button
+            type="button"
+            onclick="adicionarLinhaCompra()"
+            class="text-xs font-bold text-emerald-700 hover:text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors"
+          >
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Adicionar Item
+          </button>
+        </div>
+
+        <div
+          class="grid grid-cols-12 gap-2 mb-1 px-1 text-[10px] font-bold text-slate-500 uppercase"
+        >
+          <div class="col-span-5">Material (Selecione ou Digite Novo)</div>
+          <div class="col-span-2 text-center">Qtd. Comprada</div>
+          <div class="col-span-2 text-right">Custo Unit. (R$)</div>
+          <div class="col-span-2 text-right">Subtotal (R$)</div>
+          <div class="col-span-1"></div>
+        </div>
+
+        <div
+          id="lista-itens-compra"
+          class="space-y-2 max-h-52 overflow-y-auto pr-1"
+        >
+          <!-- Linhas geradas via JS -->
+        </div>
+
+        <div
+          class="flex justify-end items-center mt-4 pt-3 border-t border-slate-200"
+        >
+          <span class="text-xs font-bold text-slate-500 uppercase mr-3">
+            Valor Total da Compra:
+          </span>
+          <span
+            id="cmp-total-display"
+            class="text-xl font-black text-emerald-700"
+          >
+            R$ 0,00
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex gap-3 pt-4 border-t border-slate-100 shrink-0 mt-4">
+      <button
+        onclick="fecharModalCompraEstoque()"
+        class="flex-1 bg-slate-100 py-3 rounded-xl font-bold text-slate-600 hover:bg-slate-200 transition-colors text-sm"
+      >
+        Cancelar
+      </button>
+      <button
+        onclick="confirmarLancamentoCompra()"
+        id="btn-confirmar-compra"
+        class="flex-1 bg-emerald-600 py-3 rounded-xl font-bold text-white shadow-lg hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 text-sm"
+      >
+        <i data-lucide="check-circle" class="w-5 h-5"></i> Confirmar Entrada no
+        Estoque
+      </button>
+    </div>
+  </div>
+</div>
+<!-- 26-10-14 0953 -->
