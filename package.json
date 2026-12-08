@@ -1,7 +1,7 @@
 {
   "name": "Controle_Financeiro",
-  "version": "1.21.0",
-  "description": "CRM Gestão da Empresa",
+  "version": "1.0.0",
+  "description": "CRM Gestão da Empresa Solar",
   "main": "codigo,js",
   "author": "Gerson Bernardo",
   "license": "MIT",

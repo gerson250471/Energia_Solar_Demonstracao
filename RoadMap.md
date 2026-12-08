@@ -1,4 +1,4 @@
-Cronograma de implementação — Resplendor Solar
+Cronograma de implementação — Energia Solar Apresentação
 
 Base: reunião com Renan de 03/09/2026, com aproximadamente 37 minutos. Planejamento preparado em 23/09/2026, considerando a informação de que as atividades ainda vão começar.
 
@@ -11,17 +11,17 @@ Base: reunião com Renan de 03/09/2026, com aproximadamente 37 minutos. Planejam
 
 ## Cronograma principal
 
-| Período | Atividade sob sua responsabilidade | Entrega e critério de conclusão | Dependência |
-|---|---|---|---|
-| D1–D2 | Confirmar o escopo e atualizar as taxas do cartão | Parcelamentos de 6, 12, 18 e 21 vezes disponíveis nos parâmetros e nos fluxos aplicáveis de venda/simulação; conferir um exemplo de cada opção | Tabela atualizada das taxas enviada por Renan |
-| D3–D4 | Revisar o simulador de precificação | Conferir soma de custos, margem, frete, mão de obra, custos diretos e tratamento do ISS; comparar exemplos com a referência de Renan; manter estimativas pré-venda separadas dos custos reais da obra | Referência de cálculo de Renan e confirmação dos parâmetros fiscais com o contador |
-| D5 | Apresentar e validar o protótipo dos custos por projeto | Renan aprova a organização dos campos, o fluxo de preenchimento no celular e quem pode editar preços ou informar quantidades | Disponibilidade de Renan para validação |
-| D6–D8 | Implementar o registro dos custos reais | Registrar custo do kit, profissionais/diárias, materiais/acessórios e serviço de engenharia vinculados ao cliente/projeto; conferir o resultado de uma obra de exemplo | Protótipo aprovado e dados de exemplo |
-| D9–D12 | Implementar o estoque virtual e sua ligação com as obras | Cadastro de itens e variações, itens ativos/inativos, compras/entradas, quantidades consumidas/baixas, preço unitário e aviso de reposição; testar uma entrada e um consumo vinculado a uma obra | Lista inicial de materiais, quantidades, preços e limites mínimos |
-| D13–D14 | Ajustar o relatório financeiro por cliente e período | Exibir valor do contrato, custo do kit, outros custos agrupados e lucro líquido; mostrar o total líquido do período e conferir com os lançamentos detalhados | Custos reais e regras de cálculo funcionando |
-| D15–D16 | Disponibilizar anexos de orçamento no Kanban | Anexar e consultar PDFs das tabelas de orçamento; identificar a referência temporal dos arquivos para comparar preços anteriores | PDFs de exemplo e confirmação de onde os anexos ficarão no Kanban |
-| D17–D18 | Testar o fluxo completo com Renan | Validar no computador e no celular: simulação, venda, custos, consumo de estoque, permissões, relatório e consulta aos PDFs | Uma obra de exemplo e participação de Renan/usuário operacional |
-| D19–D20 | Corrigir ajustes finais e entregar | Resolver os problemas encontrados, obter aceite de Renan e orientar o uso do sistema; combinar o início dos registros e a conferência do estoque | Validação final e ambiente de entrega disponível |
+| Período | Atividade sob sua responsabilidade                       | Entrega e critério de conclusão                                                                                                                                                                       | Dependência                                                                        |
+| ------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| D1–D2   | Confirmar o escopo e atualizar as taxas do cartão        | Parcelamentos de 6, 12, 18 e 21 vezes disponíveis nos parâmetros e nos fluxos aplicáveis de venda/simulação; conferir um exemplo de cada opção                                                        | Tabela atualizada das taxas enviada por Renan                                      |
+| D3–D4   | Revisar o simulador de precificação                      | Conferir soma de custos, margem, frete, mão de obra, custos diretos e tratamento do ISS; comparar exemplos com a referência de Renan; manter estimativas pré-venda separadas dos custos reais da obra | Referência de cálculo de Renan e confirmação dos parâmetros fiscais com o contador |
+| D5      | Apresentar e validar o protótipo dos custos por projeto  | Renan aprova a organização dos campos, o fluxo de preenchimento no celular e quem pode editar preços ou informar quantidades                                                                          | Disponibilidade de Renan para validação                                            |
+| D6–D8   | Implementar o registro dos custos reais                  | Registrar custo do kit, profissionais/diárias, materiais/acessórios e serviço de engenharia vinculados ao cliente/projeto; conferir o resultado de uma obra de exemplo                                | Protótipo aprovado e dados de exemplo                                              |
+| D9–D12  | Implementar o estoque virtual e sua ligação com as obras | Cadastro de itens e variações, itens ativos/inativos, compras/entradas, quantidades consumidas/baixas, preço unitário e aviso de reposição; testar uma entrada e um consumo vinculado a uma obra      | Lista inicial de materiais, quantidades, preços e limites mínimos                  |
+| D13–D14 | Ajustar o relatório financeiro por cliente e período     | Exibir valor do contrato, custo do kit, outros custos agrupados e lucro líquido; mostrar o total líquido do período e conferir com os lançamentos detalhados                                          | Custos reais e regras de cálculo funcionando                                       |
+| D15–D16 | Disponibilizar anexos de orçamento no Kanban             | Anexar e consultar PDFs das tabelas de orçamento; identificar a referência temporal dos arquivos para comparar preços anteriores                                                                      | PDFs de exemplo e confirmação de onde os anexos ficarão no Kanban                  |
+| D17–D18 | Testar o fluxo completo com Renan                        | Validar no computador e no celular: simulação, venda, custos, consumo de estoque, permissões, relatório e consulta aos PDFs                                                                           | Uma obra de exemplo e participação de Renan/usuário operacional                    |
+| D19–D20 | Corrigir ajustes finais e entregar                       | Resolver os problemas encontrados, obter aceite de Renan e orientar o uso do sistema; combinar o início dos registros e a conferência do estoque                                                      | Validação final e ambiente de entrega disponível                                   |
 
 ## Checklist do escopo extraído da reunião
 
