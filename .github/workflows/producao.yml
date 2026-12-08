@@ -7,27 +7,27 @@ on:
 
 jobs:
   # 1. Envia APENAS o Frontend para a Hostinger (Domínio Principal)
-  deploy-hostinger-producao:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout do código
-        uses: actions/checkout@v4
+  # deploy-hostinger-producao:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Checkout do código
+  #       uses: actions/checkout@v4
 
-      - name: Deploy via FTP para Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{secrets.FTP_SERVER}}
-          username: ${{secrets.FTP_USER_PROD}}
-          password: ${{secrets.FTP_PASS_PROD}}
-          timeout: 600000 # Dá 10 minutos de tolerância para a Hostinger não derrubar
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/node_modules/**
-            readme.md
-          local-dir: ./frontend/
-          server-dir: /public_html/
+  #     - name: Deploy via FTP para Hostinger
+  #       uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+  #       with:
+  #         server: ${{secrets.FTP_SERVER}}
+  #         username: ${{secrets.FTP_USER_PROD}}
+  #         password: ${{secrets.FTP_PASS_PROD}}
+  #         timeout: 600000 # Dá 10 minutos de tolerância para a Hostinger não derrubar
+  #         exclude: |
+  #           **/.git*
+  #           **/.git*/**
+  #           **/.github/**
+  #           **/node_modules/**
+  #           readme.md
+  #         local-dir: ./frontend/
+  #         server-dir: /public_html/
 
   # 2. Envia APENAS o Backend para o Google Apps Script
   deploy-google-producao:
