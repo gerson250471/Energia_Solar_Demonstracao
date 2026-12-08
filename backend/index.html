@@ -68,9 +68,10 @@
       }
     </style>
   </head>
-  <body class="flex flex-col md:flex-row h-screen overflow-hidden relative">
+  <body class="flex flex-col h-screen overflow-hidden relative">
     <? if (config.isDev) { ?>
     <div
+      class="shrink-0"
       style="
         background-color: #fef3c7;
         color: #92400e;
@@ -78,9 +79,6 @@
         padding: 8px;
         font-weight: bold;
         border-bottom: 2px solid #f59e0b;
-        position: absolute;
-        top: 0;
-        left: 0;
         width: 100%;
         z-index: 10000;
       "
@@ -88,7 +86,9 @@
       <?= config.ambiente ?>
     </div>
     <? } ?>
-
+    <div
+      class="flex flex-col md:flex-row flex-1 overflow-hidden relative"
+    ></div>
     <div id="login-overlay">
       <div
         class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md text-center"
@@ -155,7 +155,7 @@
     <!--  -->
     <aside
       id="menu-lateral"
-      class="w-64 bg-slate-900 text-white h-screen fixed md:relative top-0 left-0 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 shrink-0"
+      class="w-64 bg-slate-900 text-white h-full fixed md:relative top-0 left-0 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 shrink-0"
     >
       <button
         onclick="toggleMenu()"
@@ -339,7 +339,7 @@
       include('usuario'); ?><?!= include('projetos'); ?><?!=
       include('relatorios'); ?><?!= include('simulador'); ?><?!=
       include('parametros'); ?><?!= include('tarefas'); ?><?!=
-      include('estoque'); ?>;<?!= include('execucao') ?>
+      include('estoque'); ?><?!= include('execucao') ?>
 
       <!-- TELA DE ESPERA PARA USUÁRIOS SEM PERMISSÃO -->
       <section id="view-boas-vindas" class="page-view active">
@@ -416,7 +416,7 @@
       <datalist id="clientes-list"></datalist>
       <datalist id="materiais-list"></datalist>
     </main>
-
+  </div>
     <div
       id="modal-baixa"
       class="fixed inset-0 bg-slate-900/80 z-[10000] hidden flex items-center justify-center backdrop-blur-sm transition-all"
