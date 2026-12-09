@@ -22,7 +22,7 @@ function doGet(e) {
   }
   
   const output = template.evaluate();
-  output.setTitle('Resplendor Solar - Gestão Centralizada')
+  output.setTitle('Energia Solar Apresentação - Gestão Centralizada')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 
@@ -36,12 +36,12 @@ function getConfig() {
   const scriptIdAtual = ScriptApp.getScriptId();
 
   // 2. Seus IDs de Projeto (Scripts)
-  const ID_SCRIPT_PRODUCAO = "1casqogw0NifsUgTKevWq-2MpcN7tOTCTh4NWsaTt1YQyrr9T-9k6rQna";
-  const ID_SCRIPT_HOMOLOGACAO = "1YfngKUJegdWbga7NYJzWlVSsjzZmXzYliyQGlowGyH__t7kTDVis0R54";
+  const ID_SCRIPT_PRODUCAO = "1aCuhONdlaLj_FJkI0mqYNUuXhrws466tYh9fbvHjMS-hNrFp19OBNJVg";
+  const ID_SCRIPT_HOMOLOGACAO = "1W3xqJJFW4oZa--FwLIOa7DrQa1t7_UYSQAPK7IeqO0mgJ6JiBPIDu3cg";
 
   // 3. IDs das Planilhas (Banco de Dados)
-  const ID_PLANILHA_PRODUCAO = "1GY1tukFd1mOwhbwyZTvEXApHdktL5SuzaOKsqHHEEr8";
-  const ID_PLANILHA_HOMOLOGACAO = "1WWzsJIpwx8JE7yt6WKwDVt0OU3Mg_gQ3RY5ILH3yrlM";
+  const ID_PLANILHA_PRODUCAO = "1EXpGOrMX_GEpQgk7tj1rsN0aDDiS4WoOmOaRrml8VeU";
+  const ID_PLANILHA_HOMOLOGACAO = "1OxuDb4QLLdowfKlEA4ydGN-8z0pVKzFkVGzSwSkjO-I";
 
   // 4. Variáveis padrão assumindo que seja Homologação
   let idPlanilha = ID_PLANILHA_HOMOLOGACAO;
@@ -1253,7 +1253,7 @@ function recuperarSenhaEmail(login) {
         sheet.getRange(i + 1, 5).setValue("SIM");    // Força a troca no primeiro acesso
 
         // 3. Disparo do E-mail
-        const assunto = "Resplendor Solar - Recuperação de Acesso";
+        const assunto = "Energia Solar Apresentação - Recuperação de Acesso";
         const corpo = `Olá, ${nome}.\n\nA sua senha provisória foi gerada com sucesso: ${senhaTemp}\n\nAo acessar o sistema com esta credencial, você será redirecionado para cadastrar uma nova senha definitiva e exclusiva.\n\nEquipe MAJB Sistemas.`;
 
         MailApp.sendEmail(emailDestino, assunto, corpo);

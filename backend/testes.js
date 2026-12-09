@@ -280,3 +280,171 @@ function testeLancamentoFinanceiroParcelas() {
   const parcelasAposExclusao = obterListaParcelas().dados.filter(p => p.idVenda === idVendaTeste);
   assertEqual(parcelasAposExclusao.length, 0, "ALERTA: O sistema disse que apagou a venda, mas as parcelas continuam como 'fantasma' na base de dados!");
 }
+
+/**
+ * ============================================================================
+ * CARGA DE DADOS FICTÍCIOS PARA DEMONSTRAÇÃO COMERCIAL (ISSUE #4)
+ * ============================================================================
+ */
+function popularDadosDemonstracao() {
+  const ss = SpreadsheetApp.openById(getSpreadsheetId());
+  const config = getConfig();
+  const hoje = new Date();
+  const anoAtual = hoje.getFullYear();
+  const mesAtual = hoje.getMonth();
+
+  // 1. PARÂMETROS COMERCIAIS E DIÁRIAS (ControleVersao)
+  const abaControle = ss.getSheetByName("ControleVersao");
+  if (abaControle) {
+    abaControle.getRange("F1").setValue(5);     // Último ID Cliente
+    abaControle.getRange("F3").setValue(4);     // Último ID Venda
+    abaControle.getRange("F5").setValue(anoAtual);
+    abaControle.getRange("F7").setValue(0.03);  // Comissão 3%
+    abaControle.getRange("F9").setValue(0.115); // Maquininha 12x
+    abaControle.getRange("F11").setValue(0.06); // Imposto 6%
+    abaControle.getRange("F13").setValue(3500); // MO acima 20k
+    abaControle.getRange("F15").setValue(2200); // MO abaixo 20k
+    abaControle.getRange("F17").setValue(0.05); // Custos diretos 5%
+    abaControle.getRange("F19").setValue(350);  // Frete base
+    abaControle.getRange("F21").setValue(0.25); // Margem padrão 25%
+    abaControle.getRange("F23").setValue(0);    // PIX 0%
+    abaControle.getRange("F25").setValue(0.065);// Cartão 6x
+    abaControle.getRange("F27").setValue(0.115);// Cartão 12x
+    abaControle.getRange("F29").setValue(0.025);// Financiamento
+    abaControle.getRange("F31").setValue(0.155);// Cartão 18x
+    abaControle.getRange("F33").setValue(0.18); // Cartão 21x
+    abaControle.getRange("F35").setValue(400);  // Engenharia
+    abaControle.getRange("F37").setValue(180);  // Diária Eletricista
+    abaControle.getRange("F39").setValue(150);  // Diária Instalador
+    abaControle.getRange("F41").setValue(160);  // Diária Pedreiro
+    abaControle.getRange("F43").setValue(100);  // Diária Ajudante
+  }
+
+  // 2. USUÁRIOS DE DEMONSTRAÇÃO (Senha padrão: 1234)
+  const abaUsuarios = ss.getSheetByName("Usuarios");
+  if (abaUsuarios && abaUsuarios.getLastRow() <= 1) {
+    const permObras = JSON.stringify({
+      telas: ["execucao", "estoque"],
+      kanban: ["obras"],
+      especiais: []
+    });
+    const permComercial = JSON.stringify({
+      telas: ["clientes", "simulador", "projetos"],
+      kanban: ["comercial"],
+      especiais: ["editar"]
+    });
+
+    abaUsuarios.appendRow(["Diretor Comercial (Demo)", "admin", gerarHashSeguro("admin", "1234"), "ADMIN", "NAO", "diretoria@energiasolardemo.com.br", ""]);
+    abaUsuarios.appendRow(["Líder de Obras (Restrito)", "obras", gerarHashSeguro("obras", "1234"), "COLABORADOR", "NAO", "obras@energiasolardemo.com.br", permObras]);
+    abaUsuarios.appendRow(["Consultor de Vendas", "comercial", gerarHashSeguro("comercial", "1234"), "COLABORADOR", "NAO", "vendas@energiasolardemo.com.br", permComercial]);
+  }
+
+  // 3. CLIENTES FICTÍCIOS
+  const abaClientes = ss.getSheetByName("Clientes");
+  const clientesDemo = [
+    ["CLI-1", "CARLOS EDUARDO MENDES", "(12) 99123-4501", "Taubaté", "Quiririm", "Rua das Palmeiras, 140", "123.456.789-01"],
+    ["CLI-2", "PADARIA E CONFEITARIA PÃO DOURADO LTDA", "(12) 99234-5602", "São José dos Campos", "Jardim Aquárius", "Av. Cassiano Ricardo, 890", "12.345.678/0001-90"],
+    ["CLI-3", "MARIANA COSTA FERREIRA", "(12) 99345-6703", "Pindamonhangaba", "Centro", "Rua Bicudo Leme, 312", "234.567.890-12"],
+    ["CLI-4", "AGROPECUÁRIA VALE VERDE S/A", "(12) 99456-7804", "Tremembé", "Zona Rural", "Estrada Municipal do Paiol, Km 4", "23.456.789/0001-11"],
+    ["CLI-5", "ROBERTO ALMEIDA SANTOS", "(12) 99567-8905", "Caçapava", "Vila Resende", "Rua Coronel João Dias, 55", "345.678.901-23"]
+  ];
+  if (abaClientes && abaClientes.getLastRow() <= 1) {
+    abaClientes.getRange(2, 1, clientesDemo.length, 7).setValues(clientesDemo);
+  }
+
+  // 4. ESTOQUE INICIAL
+  inicializarAbaEstoque(ss);
+
+  // 5. PROJETOS / VENDAS (21 Colunas: A até U)
+  const abaProjetos = ss.getSheetByName("Projetos");
+  if (abaProjetos && abaProjetos.getLastRow() <= 1) {
+    const dataMesPassado = new Date(anoAtual, mesAtual - 1, 14);
+    const dataMesAtual1 = new Date(anoAtual, mesAtual, 2);
+    const dataMesAtual2 = new Date(anoAtual, mesAtual, 6);
+
+    const matObra1 = JSON.stringify([
+      { descricao: "CABO SOLAR 6MM PRETO (METRO)", quantidade: 40, valorTotal: 220 },
+      { descricao: "CABO SOLAR 6MM VERMELHO (METRO)", quantidade: 40, valorTotal: 220 },
+      { descricao: "CONECTOR MC4 (PAR)", quantidade: 6, valorTotal: 72 }
+    ]);
+    const eqObra1 = JSON.stringify({
+      qtdPlacas: 10, tamPlaca: 2.6, areaTotalM2: 26.0,
+      dias: 2, qtdEle: 1, qtdIns: 2, qtdPed: 0, qtdAju: 1,
+      diariaEle: 180, diariaIns: 150, diariaPed: 0, diariaAju: 100,
+      km: 30, frete: 45
+    });
+
+    const matObra2 = JSON.stringify([
+      { descricao: "CABO SOLAR 6MM PRETO (METRO)", quantidade: 90, valorTotal: 495 },
+      { descricao: "CABO SOLAR 6MM VERMELHO (METRO)", quantidade: 90, valorTotal: 495 },
+      { descricao: "DISJUNTOR CC 32A", quantidade: 2, valorTotal: 170 }
+    ]);
+    const eqObra2 = JSON.stringify({
+      qtdPlacas: 28, tamPlaca: 2.6, areaTotalM2: 72.8,
+      dias: 4, qtdEle: 1, qtdIns: 3, qtdPed: 1, qtdAju: 1,
+      diariaEle: 180, diariaIns: 150, diariaPed: 160, diariaAju: 100,
+      km: 80, frete: 120
+    });
+
+    const eqObra3 = JSON.stringify({
+      qtdPlacas: 64, tamPlaca: 2.6, areaTotalM2: 166.4,
+      dias: 7, qtdEle: 2, qtdIns: 4, qtdPed: 1, qtdAju: 2,
+      diariaEle: 180, diariaIns: 150, diariaPed: 160, diariaAju: 100,
+      km: 50, frete: 75
+    });
+
+    const projetosDemo = [
+      [dataMesPassado, "CARLOS EDUARDO MENDES - 123.456.789-01", 18500, 9200, 9300, 1110, 1160, 555, 0, 5518, 8500, 10000, "CONCLUÍDO", 557, 400, 360, 600, 0, 200, matObra1, eqObra1],
+      [dataMesAtual1, "PADARIA E CONFEITARIA PÃO DOURADO LTDA - 12.345.678/0001-90", 46000, 23500, 22500, 2760, 3560, 1380, 5290, 7830, 16000, 30000, "EM INSTALAÇÃO", 1280, 400, 720, 1800, 640, 400, matObra2, eqObra2],
+      [dataMesAtual2, "AGROPECUÁRIA VALE VERDE S/A - 23.456.789/0001-11", 98000, 51000, 47000, 5880, 8820, 2940, 0, 28885, 38000, 60000, "AGUARDANDO KIT", 75, 400, 2520, 4200, 1120, 1400, "[]", eqObra3]
+    ];
+    abaProjetos.getRange(2, 1, projetosDemo.length, 21).setValues(projetosDemo);
+  }
+
+  // 6. VENDAS E PARCELAS FINANCEIRAS
+  const abaVendas = ss.getSheetByName("Vendas");
+  const abaParcelas = ss.getSheetByName("Parcelas");
+  if (abaVendas && abaParcelas && abaVendas.getLastRow() <= 1) {
+    const vendasDemo = [
+      ["VND-" + anoAtual + "-001", "CARLOS EDUARDO MENDES", new Date(anoAtual, mesAtual - 1, 14), 10000, "BOLETO BANCÁRIO", 5000, "EM ABERTO"],
+      ["VND-" + anoAtual + "-002", "PADARIA E CONFEITARIA PÃO DOURADO LTDA", new Date(anoAtual, mesAtual, 2), 30000, "BOLETO BANCÁRIO", 30000, "EM ABERTO"],
+      ["VND-" + anoAtual + "-003", "AGROPECUÁRIA VALE VERDE S/A", new Date(anoAtual, mesAtual, 6), 60000, "ESPECIE / PIX", 60000, "EM ABERTO"]
+    ];
+    abaVendas.getRange(2, 1, vendasDemo.length, 7).setValues(vendasDemo);
+
+    const dPago = new Date(anoAtual, mesAtual, 1);
+    const dAtraso = new Date(hoje.getTime() - 12 * 86400000);
+    const dUrgente = new Date(hoje.getTime() + 4 * 86400000);
+    const dAberto1 = new Date(hoje.getTime() + 34 * 86400000);
+    const dAberto2 = new Date(hoje.getTime() + 64 * 86400000);
+
+    const parcelasDemo = [
+      ["VND-" + anoAtual + "-001", 1, new Date(anoAtual, mesAtual - 1, 28), 5000, dPago, "PAGO"],
+      ["VND-" + anoAtual + "-001", 2, dAtraso, 5000, "", "EM ABERTO"],
+      ["VND-" + anoAtual + "-002", 1, dUrgente, 10000, "", "EM ABERTO"],
+      ["VND-" + anoAtual + "-002", 2, dAberto1, 10000, "", "EM ABERTO"],
+      ["VND-" + anoAtual + "-002", 3, dAberto2, 10000, "", "EM ABERTO"],
+      ["VND-" + anoAtual + "-003", 1, dAberto1, 30000, "", "EM ABERTO"],
+      ["VND-" + anoAtual + "-003", 2, dAberto2, 30000, "", "EM ABERTO"]
+    ];
+    abaParcelas.getRange(2, 1, parcelasDemo.length, 6).setValues(parcelasDemo);
+    atualizarStatusParcelas();
+  }
+
+  // 7. QUADROS E CARTÕES KANBAN
+  obterQuadrosKanban();
+  const abaTarefas = ss.getSheetByName("Tarefas");
+  if (abaTarefas && abaTarefas.getLastRow() <= 1) {
+    const dataStr = Utilities.formatDate(hoje, "America/Sao_Paulo", "dd/MM/yyyy");
+    const tarefasDemo = [
+      ["TK-100001", "Vistoria Técnica - Padaria Pão Dourado", "Verificar estrutura metálica e passagem de eletrodutos.", "EM ANDAMENTO", dataStr, "", "OBRAS & PROJETOS"],
+      ["TK-100002", "Homologação Concessionária - Agro Vale Verde", "Protocolar ART e diagrama unifilar da usina de 64 módulos.", "A FAZER", dataStr, "", "OBRAS & PROJETOS"],
+      ["TK-100003", "Proposta Comercial - Clínica Odontológica", "Enviar simulação de 18x no cartão e opção via financiamento.", "A FAZER", dataStr, "", "AGENDA"],
+      ["TK-100004", "Monitoramento Geração - Carlos Mendes", "Conferir curva de geração no inversor após 30 dias.", "CONCLUÍDO", dataStr, "", "PÓS-VENDA"]
+    ];
+    abaTarefas.getRange(2, 1, tarefasDemo.length, 7).setValues(tarefasDemo);
+  }
+
+  Logger.log("✅ Dados fictícios carregados com sucesso em: " + config.ambiente);
+}
+// 261208 2129 Dados fictícios para demonstração

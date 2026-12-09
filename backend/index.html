@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resplendor Solar - Master</title>
+    <title>Energia Solar Apresentação - Master</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -68,9 +68,10 @@
       }
     </style>
   </head>
-  <body class="flex flex-col md:flex-row h-screen overflow-hidden relative">
+  <body class="flex flex-col h-screen overflow-hidden relative">
     <? if (config.isDev) { ?>
     <div
+      class="shrink-0"
       style="
         background-color: #fef3c7;
         color: #92400e;
@@ -78,9 +79,6 @@
         padding: 8px;
         font-weight: bold;
         border-bottom: 2px solid #f59e0b;
-        position: absolute;
-        top: 0;
-        left: 0;
         width: 100%;
         z-index: 10000;
       "
@@ -88,333 +86,342 @@
       <?= config.ambiente ?>
     </div>
     <? } ?>
+    <div class="flex flex-col md:flex-row flex-1 overflow-hidden relative">
+      <div id="login-overlay">
+        <div
+          class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md text-center"
+        >
+          <div
+            class="bg-blue-600 w-16 h-16 rounded-xl flex items-center justify-center text-white font-bold text-2xl mx-auto mb-6 shadow-lg"
+          >
+            MAJB
+          </div>
+          <h2 class="text-2xl font-bold mb-2 text-slate-800">
+            Energia Solar Apresentação
+          </h2>
+          <p class="text-slate-500 mb-8 text-sm italic">
+            Ambiente de Gestão Centralizada
+          </p>
 
-    <div id="login-overlay">
+          <div class="text-left space-y-4">
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Utilizador</label
+              >
+              <input
+                type="text"
+                id="user-login"
+                class="input-field"
+                placeholder="Ex: gerson"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Senha</label
+              >
+              <input
+                type="password"
+                id="pass-login"
+                class="input-field"
+                placeholder="••••••••"
+              />
+            </div>
+            <button
+              onclick="fazerLogin()"
+              class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-all shadow-md mt-2"
+            >
+              ACESSAR SISTEMA
+            </button>
+            <button
+              onclick="abrirModalRecuperarSenha()"
+              class="text-sm font-medium text-slate-500 hover:text-blue-600 transition-colors mt-4 mx-auto block"
+            >
+              Esqueci a minha senha
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Menu Lateral para celular -->
       <div
-        class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md text-center"
+        class="md:hidden w-full flex items-center justify-between bg-slate-900 text-white p-4 shrink-0 z-40"
+      >
+        <span class="font-bold">Energia Solar Apresentação</span>
+        <button onclick="toggleMenu()" class="p-2 bg-slate-800 rounded">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+      <!--  -->
+      <aside
+        id="menu-lateral"
+        class="w-64 bg-slate-900 text-white h-full fixed md:relative top-0 left-0 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 shrink-0"
+      >
+        <button
+          onclick="toggleMenu()"
+          class="md:hidden absolute top-4 right-4 p-2 text-slate-400 hover:text-white"
+        >
+          <i data-lucide="x"></i>
+        </button>
+        <div class="p-6">
+          <h1 class="text-xl font-bold text-blue-400">MAJB CRM</h1>
+          <!-- VERSÃO DO SISTEMA -->
+          <p class="text-xs text-slate-500 mt-1">V 1.21.0 Modular</p>
+        </div>
+        <nav class="flex-1 px-4 space-y-1">
+          <button
+            onclick="navegarPara('clientes')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="users" class="w-4 h-4 text-green-400"></i> Clientes
+          </button>
+
+          <button
+            onclick="navegarPara('projetos')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="sun" class="w-4 h-4 text-orange-400"></i> Vendas
+          </button>
+
+          <button
+            onclick="navegarPara('execucao')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="hard-hat" class="w-4 h-4 text-amber-400"></i>
+            Execução de Obra
+          </button>
+
+          <button
+            onclick="navegarPara('tarefas')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="trello" class="w-4 h-4 text-purple-400"></i> Quadro
+            (Kanban)
+          </button>
+
+          <button
+            onclick="navegarPara('simulador')"
+            class="w-full flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-lg transition-colors group text-left text-sm font-medium"
+          >
+            <i
+              data-lucide="calculator"
+              class="w-4 h-4 text-slate-400 group-hover:text-amber-500 transition-colors"
+            ></i>
+            Simulador de Preços
+          </button>
+
+          <button
+            id="btn-menu-dashboard"
+            onclick="navegarPara('dashboard')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium mt-4 border-t border-slate-800 pt-4"
+          >
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-blue-400"></i>
+            Dashboard
+          </button>
+
+          <button
+            id="btn-menu-financeiro"
+            onclick="navegarPara('financeiro')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i
+              data-lucide="circle-dollar-sign"
+              class="w-4 h-4 text-yellow-400"
+            ></i>
+            Lançamentos
+          </button>
+
+          <button
+            id="btn-menu-pagamentos"
+            onclick="navegarPara('pagamentos')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+            Baixas
+          </button>
+
+          <button
+            id="btn-menu-relatorios"
+            onclick="navegarPara('relatorios')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="file-bar-chart" class="w-4 h-4 text-blue-400"></i>
+            Relatórios
+          </button>
+
+          <button
+            id="btn-menu-usuario"
+            onclick="navegarPara('usuarios')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="user-cog" class="w-4 h-4 text-purple-400"></i>
+            Usuários
+          </button>
+
+          <button
+            id="btn-menu-estoque"
+            onclick="navegarPara('estoque')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="package" class="w-4 h-4 text-cyan-400"></i> Estoque
+          </button>
+
+          <button
+            id="btn-menu-parametros"
+            onclick="navegarPara('parametros')"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>
+            Parâmetros
+          </button>
+        </nav>
+
+        <div class="p-4 mt-auto border-t border-slate-800">
+          <button
+            onclick="fazerLogoff()"
+            class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-red-500/10 text-red-400 transition-colors text-left text-sm font-medium"
+          >
+            <i data-lucide="log-out" class="w-4 h-4"></i> Sair do Sistema
+          </button>
+        </div>
+      </aside>
+      <!-- MODAL DE RECUPERAÇÃO DE SENHA -->
+      <div
+        id="modal-recuperar-senha"
+        class="fixed inset-0 bg-slate-900/90 z-[10005] hidden flex items-center justify-center backdrop-blur-sm"
       >
         <div
-          class="bg-blue-600 w-16 h-16 rounded-xl flex items-center justify-center text-white font-bold text-2xl mx-auto mb-6 shadow-lg"
+          class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm text-center"
         >
-          MAJB
-        </div>
-        <h2 class="text-2xl font-bold mb-2 text-slate-800">Resplendor Solar</h2>
-        <p class="text-slate-500 mb-8 text-sm italic">
-          Ambiente de Gestão Centralizada
-        </p>
+          <div
+            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <i data-lucide="mail" class="w-6 h-6 text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">
+            Recuperar Acesso
+          </h3>
+          <p class="text-sm text-slate-500 mb-6">
+            Digite seu Utilizador. Enviaremos uma senha provisória para o seu
+            e-mail cadastrado.
+          </p>
 
-        <div class="text-left space-y-4">
-          <div>
+          <div class="text-left mb-6">
             <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
               >Utilizador</label
             >
             <input
               type="text"
-              id="user-login"
+              id="recuperar-login"
               class="input-field"
               placeholder="Ex: gerson"
             />
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
-              >Senha</label
-            >
-            <input
-              type="password"
-              id="pass-login"
-              class="input-field"
-              placeholder="••••••••"
-            />
-          </div>
-          <button
-            onclick="fazerLogin()"
-            class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-all shadow-md mt-2"
-          >
-            ACESSAR SISTEMA
-          </button>
-          <button
-            onclick="abrirModalRecuperarSenha()"
-            class="text-sm font-medium text-slate-500 hover:text-blue-600 transition-colors mt-4 mx-auto block"
-          >
-            Esqueci a minha senha
-          </button>
-        </div>
-      </div>
-    </div>
-    <!-- Menu Lateral para celular -->
-    <div
-      class="md:hidden w-full flex items-center justify-between bg-slate-900 text-white p-4 shrink-0 z-40"
-    >
-      <span class="font-bold">Resplendor Solar</span>
-      <button onclick="toggleMenu()" class="p-2 bg-slate-800 rounded">
-        <i data-lucide="menu"></i>
-      </button>
-    </div>
-    <!--  -->
-    <aside
-      id="menu-lateral"
-      class="w-64 bg-slate-900 text-white h-screen fixed md:relative top-0 left-0 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 shrink-0"
-    >
-      <button
-        onclick="toggleMenu()"
-        class="md:hidden absolute top-4 right-4 p-2 text-slate-400 hover:text-white"
-      >
-        <i data-lucide="x"></i>
-      </button>
-      <div class="p-6">
-        <h1 class="text-xl font-bold text-blue-400">MAJB CRM</h1>
-        <!-- VERSÃO DO SISTEMA -->
-        <p class="text-xs text-slate-500 mt-1">V 1.21.0 Modular</p>
-      </div>
-      <nav class="flex-1 px-4 space-y-1">
-        <button
-          onclick="navegarPara('clientes')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="users" class="w-4 h-4 text-green-400"></i> Clientes
-        </button>
 
-        <button
-          onclick="navegarPara('projetos')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="sun" class="w-4 h-4 text-orange-400"></i> Vendas
-        </button>
-
-        <button
-          onclick="navegarPara('execucao')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="hard-hat" class="w-4 h-4 text-amber-400"></i> Execução
-          de Obra
-        </button>
-
-        <button
-          onclick="navegarPara('tarefas')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="trello" class="w-4 h-4 text-purple-400"></i> Quadro
-          (Kanban)
-        </button>
-
-        <button
-          onclick="navegarPara('simulador')"
-          class="w-full flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-lg transition-colors group text-left text-sm font-medium"
-        >
-          <i
-            data-lucide="calculator"
-            class="w-4 h-4 text-slate-400 group-hover:text-amber-500 transition-colors"
-          ></i>
-          Simulador de Preços
-        </button>
-
-        <button
-          id="btn-menu-dashboard"
-          onclick="navegarPara('dashboard')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium mt-4 border-t border-slate-800 pt-4"
-        >
-          <i data-lucide="layout-dashboard" class="w-4 h-4 text-blue-400"></i>
-          Dashboard
-        </button>
-
-        <button
-          id="btn-menu-financeiro"
-          onclick="navegarPara('financeiro')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i
-            data-lucide="circle-dollar-sign"
-            class="w-4 h-4 text-yellow-400"
-          ></i>
-          Lançamentos
-        </button>
-
-        <button
-          id="btn-menu-pagamentos"
-          onclick="navegarPara('pagamentos')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-          Baixas
-        </button>
-
-        <button
-          id="btn-menu-relatorios"
-          onclick="navegarPara('relatorios')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="file-bar-chart" class="w-4 h-4 text-blue-400"></i>
-          Relatórios
-        </button>
-
-        <button
-          id="btn-menu-usuario"
-          onclick="navegarPara('usuarios')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="user-cog" class="w-4 h-4 text-purple-400"></i>
-          Usuários
-        </button>
-
-        <button
-          id="btn-menu-estoque"
-          onclick="navegarPara('estoque')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="package" class="w-4 h-4 text-cyan-400"></i> Estoque
-        </button>
-
-        <button
-          id="btn-menu-parametros"
-          onclick="navegarPara('parametros')"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>
-          Parâmetros
-        </button>
-      </nav>
-
-      <div class="p-4 mt-auto border-t border-slate-800">
-        <button
-          onclick="fazerLogoff()"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-red-500/10 text-red-400 transition-colors text-left text-sm font-medium"
-        >
-          <i data-lucide="log-out" class="w-4 h-4"></i> Sair do Sistema
-        </button>
-      </div>
-    </aside>
-    <!-- MODAL DE RECUPERAÇÃO DE SENHA -->
-    <div
-      id="modal-recuperar-senha"
-      class="fixed inset-0 bg-slate-900/90 z-[10005] hidden flex items-center justify-center backdrop-blur-sm"
-    >
-      <div
-        class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm text-center"
-      >
-        <div
-          class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
-        >
-          <i data-lucide="mail" class="w-6 h-6 text-blue-600"></i>
-        </div>
-        <h3 class="text-xl font-bold text-slate-800 mb-2">Recuperar Acesso</h3>
-        <p class="text-sm text-slate-500 mb-6">
-          Digite seu Utilizador. Enviaremos uma senha provisória para o seu
-          e-mail cadastrado.
-        </p>
-
-        <div class="text-left mb-6">
-          <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
-            >Utilizador</label
-          >
-          <input
-            type="text"
-            id="recuperar-login"
-            class="input-field"
-            placeholder="Ex: gerson"
-          />
-        </div>
-
-        <div class="flex gap-3">
-          <button
-            onclick="fecharModalRecuperarSenha()"
-            class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-200 transition-colors text-sm"
-          >
-            Cancelar
-          </button>
-          <button
-            id="btn-enviar-recuperacao"
-            onclick="enviarRecuperacaoSenha()"
-            class="flex-1 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 shadow-md transition-colors text-sm"
-          >
-            Enviar E-mail
-          </button>
-        </div>
-      </div>
-    </div>
-    <main class="flex-1 overflow-y-auto p-6 md:p-10">
-      <?!= include('dashboard'); ?> <?!= include('clientes'); ?> <?!=
-      include('financeiro'); ?> <?!= include('pagamentos'); ?><?!=
-      include('usuario'); ?><?!= include('projetos'); ?><?!=
-      include('relatorios'); ?><?!= include('simulador'); ?><?!=
-      include('parametros'); ?><?!= include('tarefas'); ?><?!=
-      include('estoque'); ?>;<?!= include('execucao') ?>
-
-      <!-- TELA DE ESPERA PARA USUÁRIOS SEM PERMISSÃO -->
-      <section id="view-boas-vindas" class="page-view active">
-        <div
-          class="flex flex-col items-center justify-center h-full text-center p-6 mt-20"
-        >
-          <div
-            class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mb-6 shadow-sm border border-slate-200"
-          >
-            <i data-lucide="shield-alert" class="w-12 h-12 text-slate-400"></i>
-          </div>
-          <h2 class="text-3xl font-bold text-slate-800 mb-4">
-            Bem-vindo ao MAJB CRM
-          </h2>
-          <p class="text-slate-500 max-w-md text-lg leading-relaxed">
-            O seu perfil foi autenticado, mas a sua conta ainda
-            <strong>não possui acessos atribuídos</strong> aos módulos do
-            sistema.
-          </p>
-          <p
-            class="text-blue-600 max-w-md mt-6 font-medium bg-blue-50 p-4 rounded-lg border border-blue-100"
-          >
-            Por favor, contacte o Administrador (Renan) para que ele configure
-            as permissões do seu perfil.
-          </p>
-        </div>
-      </section>
-
-      <!--  -->
-      <section id="view-troca-senha" class="page-view">
-        <div class="finance-card max-w-md mx-auto mt-10">
-          <h2 class="text-2xl font-bold text-slate-800 mb-2 text-center">
-            Nova Senha
-          </h2>
-          <p class="text-slate-500 text-sm text-center mb-6 italic">
-            Primeiro acesso detectado. Por segurança corporativa, escolha uma
-            senha definitiva.
-          </p>
-
-          <div class="space-y-4 text-left">
-            <div>
-              <label
-                class="block text-xs font-bold text-slate-500 uppercase mb-1"
-                >Nova Senha</label
-              >
-              <input
-                type="password"
-                id="nova-senha"
-                class="input-field"
-                placeholder="Mínimo 4 caracteres"
-              />
-            </div>
-            <div>
-              <label
-                class="block text-xs font-bold text-slate-500 uppercase mb-1"
-                >Confirmar Senha</label
-              >
-              <input
-                type="password"
-                id="confirma-senha"
-                class="input-field"
-                placeholder="Repita a nova senha"
-              />
-            </div>
+          <div class="flex gap-3">
             <button
-              onclick="salvarNovaSenha()"
-              class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition-all shadow-lg"
+              onclick="fecharModalRecuperarSenha()"
+              class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-200 transition-colors text-sm"
             >
-              ATUALIZAR E ENTRAR
+              Cancelar
+            </button>
+            <button
+              id="btn-enviar-recuperacao"
+              onclick="enviarRecuperacaoSenha()"
+              class="flex-1 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 shadow-md transition-colors text-sm"
+            >
+              Enviar E-mail
             </button>
           </div>
         </div>
-      </section>
-      <datalist id="clientes-list"></datalist>
-      <datalist id="materiais-list"></datalist>
-    </main>
+      </div>
+      <main class="flex-1 overflow-y-auto p-6 md:p-10">
+        <?!= include('dashboard'); ?> <?!= include('clientes'); ?> <?!=
+        include('financeiro'); ?> <?!= include('pagamentos'); ?><?!=
+        include('usuario'); ?><?!= include('projetos'); ?><?!=
+        include('relatorios'); ?><?!= include('simulador'); ?><?!=
+        include('parametros'); ?><?!= include('tarefas'); ?><?!=
+        include('estoque'); ?><?!= include('execucao') ?>
 
+        <!-- TELA DE ESPERA PARA USUÁRIOS SEM PERMISSÃO -->
+        <section id="view-boas-vindas" class="page-view active">
+          <div
+            class="flex flex-col items-center justify-center h-full text-center p-6 mt-20"
+          >
+            <div
+              class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mb-6 shadow-sm border border-slate-200"
+            >
+              <i
+                data-lucide="shield-alert"
+                class="w-12 h-12 text-slate-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">
+              Bem-vindo ao MAJB CRM
+            </h2>
+            <p class="text-slate-500 max-w-md text-lg leading-relaxed">
+              O seu perfil foi autenticado, mas a sua conta ainda
+              <strong>não possui acessos atribuídos</strong> aos módulos do
+              sistema.
+            </p>
+            <p
+              class="text-blue-600 max-w-md mt-6 font-medium bg-blue-50 p-4 rounded-lg border border-blue-100"
+            >
+              Por favor, contacte o Administrador (Renan) para que ele configure
+              as permissões do seu perfil.
+            </p>
+          </div>
+        </section>
+
+        <!--  -->
+        <section id="view-troca-senha" class="page-view">
+          <div class="finance-card max-w-md mx-auto mt-10">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2 text-center">
+              Nova Senha
+            </h2>
+            <p class="text-slate-500 text-sm text-center mb-6 italic">
+              Primeiro acesso detectado. Por segurança corporativa, escolha uma
+              senha definitiva.
+            </p>
+
+            <div class="space-y-4 text-left">
+              <div>
+                <label
+                  class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                  >Nova Senha</label
+                >
+                <input
+                  type="password"
+                  id="nova-senha"
+                  class="input-field"
+                  placeholder="Mínimo 4 caracteres"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                  >Confirmar Senha</label
+                >
+                <input
+                  type="password"
+                  id="confirma-senha"
+                  class="input-field"
+                  placeholder="Repita a nova senha"
+                />
+              </div>
+              <button
+                onclick="salvarNovaSenha()"
+                class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition-all shadow-lg"
+              >
+                ATUALIZAR E ENTRAR
+              </button>
+            </div>
+          </div>
+        </section>
+        <datalist id="clientes-list"></datalist>
+        <datalist id="materiais-list"></datalist>
+      </main>
+    </div>
     <div
       id="modal-baixa"
       class="fixed inset-0 bg-slate-900/80 z-[10000] hidden flex items-center justify-center backdrop-blur-sm transition-all"
@@ -3320,7 +3327,7 @@
                   <body>
                     <div class="header">
                       <h1>Valores a Receber: ${periodo}</h1>
-                      <p>MAJB SISTEMAS - Resplendor Solar</p>
+                      <p>MAJB SISTEMAS - Energia Solar Apresentação</p>
                     </div>
                     <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
                     <table>
@@ -3417,7 +3424,7 @@
                   <body>
                     <div class="header">
                       <h1>Relatório de Recebidos: ${periodo}</h1>
-                      <p>MAJB SISTEMAS - Resplendor Solar</p>
+                      <p>MAJB SISTEMAS - Energia Solar Apresentação</p>
                     </div>
                     <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
                     <table>
@@ -3782,7 +3789,7 @@
                       <div class="header">
                         <h1>Comprovante de Pagamentos / Extrato</h1>
                         <h2>Cliente: <span style="text-transform: uppercase; color: #3b82f6;">${nomeCliente}</span></h2>
-                        <p>MAJB SISTEMAS - Resplendor Solar</p>
+                        <p>MAJB SISTEMAS - Energia Solar Apresentação</p>
                       </div>
                       <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
 
@@ -3865,7 +3872,7 @@
                   <body>
                     <div class="header">
                       <h1>${titulo}</h1>
-                      <p>MAJB SISTEMAS - Resplendor Solar</p>
+                      <p>MAJB SISTEMAS - Energia Solar Apresentação</p>
                     </div>
                     <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
                     <table>
@@ -4022,7 +4029,7 @@
               <body>
                 <div class="header">
                   <h1>Demonstrativo Mensal de Vendas (DRE)</h1>
-                  <p style="margin: 3px 0; font-size: 10px; font-weight: bold; color: #334155;">Período: ${periodo} | MAJB SISTEMAS - Resplendor Solar</p>
+                  <p style="margin: 3px 0; font-size: 10px; font-weight: bold; color: #334155;">Período: ${periodo} | MAJB SISTEMAS - Energia Solar Apresentação</p>
                   <div class="data-geracao">Relatório gerado em: ${dataGeracao}</div>
                 </div>
 
@@ -4217,4 +4224,4 @@
     </script>
   </body>
 </html>
-<!-- 26.11.25 2046 tela para Lançamento dos materiais -->
+<!-- 26.12.08 1700 Ambiente de Apresentação -->
