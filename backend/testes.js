@@ -281,7 +281,7 @@ function testeLancamentoFinanceiroParcelas() {
   assertEqual(parcelasAposExclusao.length, 0, "ALERTA: O sistema disse que apagou a venda, mas as parcelas continuam como 'fantasma' na base de dados!");
 }
 
-**
+/**
  * ============================================================================
  * CARGA DE DADOS FICTÍCIOS PARA DEMONSTRAÇÃO COMERCIAL (ISSUE #4)
  * ============================================================================
